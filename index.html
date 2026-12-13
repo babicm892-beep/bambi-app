@@ -305,6 +305,8 @@ details[open]>:not(summary){animation:dopen .35s var(--ease)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ===== iPhone ===== */
+.cts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.cts button{min-width:0;padding-left:6px;padding-right:6px;overflow-wrap:anywhere}
 main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 @media(max-width:480px){
 header{padding:calc(env(safe-area-inset-top) + 16px) 18px 50px}
@@ -331,11 +333,10 @@ main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env
 .hb button{font-size:13px;padding:8px 10px}
 .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sgb{min-height:76px;padding:12px}
-.cts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cts button{min-width:0}
 nav a{font-size:10.5px;min-height:52px;padding-top:8px}
 #sheet .shc{padding-left:16px;padding-right:16px}
 }
+@media(max-width:600px){.adj,.sapj{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.adj button,.sapj button{min-width:0;min-height:46px;font-size:16px;padding:0}}
 @media(max-width:360px){.qs{grid-template-columns:1fr}.sg{grid-template-columns:1fr}}
 </style>
 </head>
@@ -931,7 +932,7 @@ addEventListener('hashchange',()=>render(true));render(true);
 <div id="sheet" hidden><div class="shb" data-x="1"></div><div class="shc" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shg"></div><h2 id="shT">Podešavanja</h2><div id="shBody"></div><button class="shx" data-x="1">Zatvori</button></div></div>
 <style>
 header .in{padding-right:52px}
-#gear{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:16px;z-index:20;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:.5px solid color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink)}
+#gear{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:16px;z-index:20;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:.5px solid color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink)}
 #gdot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:transparent}
 #gdot.ok{background:#39ff14}#gdot.err{background:#ff3b5c}#gdot.sync{background:#ffc94d}
 #sheet{position:fixed;inset:0;z-index:50}
