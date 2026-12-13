@@ -15,3 +15,6 @@ begin new.updated_at = now(); return new; end $$;
 drop trigger if exists kv_touch on public.kv;
 create trigger kv_touch before insert or update on public.kv
   for each row execute function public.kv_touch();
+-- Dozvole za prijavljene korisnike (novi Supabase projekti ih ne daju sami)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.kv to authenticated;
