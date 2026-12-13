@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#3a2a10"/><stop offset=".55" stop-color="#15130f"/><stop offset="1" stop-color="#0a0b10"/></radialGradient>
+<linearGradient id="fus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f4fa"/><stop offset="1" stop-color="#9aa3b8"/></linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98443"/><stop offset="1" stop-color="#9a5a26"/></linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffc94d" stop-opacity=".22"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient><circle cx="256" cy="200" r="190" fill="url(#gl)"/>
+<!-- speed lines -->
+<g stroke="#ffc94d" stroke-width="7" stroke-linecap="round" opacity=".55">
+<line x1="40" y1="352" x2="110" y2="346"/><line x1="58" y1="392" x2="120" y2="386"/><line x1="30" y1="430" x2="88" y2="425"/>
+</g>
+<!-- plane -->
+<g transform="rotate(-8 256 390)">
+<path d="M150 330 L120 262 L150 262 L200 336 Z" fill="#c3cad9"/>
+<path d="M118 352 C118 334 150 326 190 326 L400 326 C440 326 478 342 486 360 C478 378 440 392 400 392 L190 392 C150 392 118 372 118 352 Z" fill="url(#fus)"/>
+<path d="M430 336 C452 338 468 348 474 358 L436 358 Z" fill="#2b3550"/>
+<path d="M250 372 L330 372 L250 456 L214 456 Z" fill="#aeb6c8"/>
+<path d="M130 360 L104 392 L134 392 L160 366 Z" fill="#aeb6c8"/>
+<rect x="210" y="350" width="170" height="6" rx="3" fill="#ffc94d"/>
+</g>
+<!-- leg over fuselage -->
+<path d="M248 318 C270 312 318 318 336 338 C348 352 340 366 326 366 L300 352 C286 344 262 344 246 342 Z" fill="url(#fur)"/>
+<path d="M306 344 C330 350 342 362 336 392 L330 420 L304 420 L308 392 C310 376 300 366 292 360 Z" fill="url(#fur)"/>
+<path d="M302 414 L334 414 L338 434 L298 434 Z" fill="#2a1a10"/>
+<!-- torso -->
+<path d="M196 196 C200 170 312 170 316 196 L300 312 C296 340 216 340 212 312 Z" fill="url(#fur)"/>
+<path d="M222 200 C230 188 282 188 290 200 L282 280 C276 300 236 300 230 280 Z" fill="#efcf9f"/>
+<path d="M256 204 L256 250 M228 232 C240 240 250 240 256 236 C262 240 272 240 284 232 M238 262 L274 262 M240 282 L272 282" stroke="#c98443" stroke-width="5" fill="none" stroke-linecap="round"/>
+<!-- arms (double biceps) -->
+<g fill="url(#fur)">
+<path d="M204 196 C176 192 140 194 122 200 C108 206 108 226 124 228 C146 230 178 226 206 224 Z"/>
+<path d="M118 214 C106 190 104 160 110 138 C116 124 136 124 140 138 C146 160 146 188 142 216 Z"/>
+<ellipse cx="160" cy="198" rx="30" ry="22"/>
+<path d="M308 196 C336 192 372 194 390 200 C404 206 404 226 388 228 C366 230 334 226 306 224 Z"/>
+<path d="M394 214 C406 190 408 160 402 138 C396 124 376 124 372 138 C366 160 366 188 370 216 Z"/>
+<ellipse cx="352" cy="198" rx="30" ry="22"/>
+</g>
+<circle cx="124" cy="128" r="20" fill="#9a5a26"/><circle cx="388" cy="128" r="20" fill="#9a5a26"/>
+<!-- spots -->
+<g fill="#f6e3c4" opacity=".9"><circle cx="208" cy="210" r="5"/><circle cx="304" cy="210" r="5"/><circle cx="160" cy="194" r="4"/><circle cx="352" cy="194" r="4"/><circle cx="176" cy="206" r="3.5"/><circle cx="336" cy="206" r="3.5"/></g>
+<!-- head -->
+<path d="M218 120 C178 96 160 104 168 118 C176 130 198 132 220 134 Z" fill="#b06a2f"/>
+<path d="M294 120 C334 96 352 104 344 118 C336 130 314 132 292 134 Z" fill="#b06a2f"/>
+<path d="M214 118 C190 106 176 110 180 117 C186 124 200 126 214 126 Z" fill="#f0b8a0"/>
+<path d="M298 118 C322 106 336 110 332 117 C326 124 312 126 298 126 Z" fill="#f0b8a0"/>
+<path d="M232 82 C226 60 220 50 210 44 M226 66 L214 64 M280 82 C286 60 292 50 302 44 M286 66 L298 64" stroke="#e7d2a8" stroke-width="9" stroke-linecap="round" fill="none"/>
+<ellipse cx="256" cy="124" rx="48" ry="50" fill="url(#fur)"/>
+<ellipse cx="256" cy="158" rx="30" ry="22" fill="#efcf9f"/>
+<ellipse cx="256" cy="146" rx="11" ry="8" fill="#1d120b"/>
+<path d="M240 164 C250 174 262 174 272 164" stroke="#1d120b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="236" cy="116" rx="11" ry="13" fill="#1d120b"/><ellipse cx="276" cy="116" rx="11" ry="13" fill="#1d120b"/>
+<circle cx="240" cy="111" r="4" fill="#fff"/><circle cx="280" cy="111" r="4" fill="#fff"/>
+<path d="M222 96 L248 102 M290 96 L264 102" stroke="#5a3214" stroke-width="5" stroke-linecap="round"/>
+</svg>
