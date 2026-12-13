@@ -46,5 +46,5 @@ window.BSync={
  exportAll(){const o={};for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k&&k.startsWith(P))o[k]=LS.getItem(k)}return JSON.stringify({bambi:1,at:new Date().toISOString(),data:o})},
  importAll(txt){const j=JSON.parse(txt);if(!j||!j.data)throw new Error('Ovo nije Bambi izvoz.');Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith(P))LS.setItem(k,v)});return Object.keys(j.data).length}
 };
-if(on()&&sess){addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},60000);setTimeout(sync,300)}
+if(on()){addEventListener('online',sync);addEventListener('focus',sync);addEventListener('pageshow',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},20000);setTimeout(sync,300)}
 })();
