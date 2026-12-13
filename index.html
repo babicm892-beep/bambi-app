@@ -304,6 +304,13 @@ details[open]>:not(summary){animation:dopen .35s var(--ease)}
 .scr circle+circle{transition:stroke-dashoffset .8s var(--ease)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* jednaka polja: vreme i broj */
+input[type=time],input[type=date],input[type=number]{-webkit-appearance:none;appearance:none;height:48px;min-height:48px;line-height:1.2;margin:0;display:block;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=number]{-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.row>div{display:flex;flex-direction:column;justify-content:flex-end}
+.row{align-items:end}
+.dsw input[type=date]{height:42px;min-height:42px}.tpl input[type=time]{height:40px;min-height:40px}.vzf input{height:46px;min-height:46px}
 /* ===== iPhone ===== */
 .cts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
 .cts button{min-width:0;padding-left:6px;padding-right:6px;overflow-wrap:anywhere}
