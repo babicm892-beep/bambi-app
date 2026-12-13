@@ -303,6 +303,40 @@ details[open]>:not(summary){animation:dopen .35s var(--ease)}
 .ck2.on,.sd.on{animation:none}
 .scr circle+circle{transition:stroke-dashoffset .8s var(--ease)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== iPhone ===== */
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+@media(max-width:480px){
+header{padding:calc(env(safe-area-inset-top) + 16px) 18px 50px}
+h1{font-size:30px}
+main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.card{padding:16px 14px;border-radius:20px}
+.grid,.dos{gap:12px}
+.shf button{flex:1 1 0;font-size:13px;padding:6px 4px;min-height:44px}
+.shf button small{display:block;font-size:11px}
+.nowc{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.nowc .nt{font-size:24px}
+.scr,.scr svg{width:78px;height:78px}.scr b{font-size:21px}.scr b small{font-size:10px}
+.qs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qs a,.qs div.q{padding:10px 12px;border-radius:14px}
+.qs .v{font-size:19px}.qs .v small{font-size:12px}.qs .k{font-size:11px}
+.tl li{grid-template-columns:44px 12px minmax(0,1fr) auto;gap:8px}
+.tl li .tm{font-size:13px}
+.tl li .dt{width:12px;height:12px}
+.tl li .ab{flex-direction:column;gap:4px}
+.tl li .ab button{min-height:34px;min-width:34px}
+.tl li.cur{margin:0 -6px;padding:8px 6px}
+.row2 button{font-size:14px;padding:8px 6px}
+.hb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hb button{font-size:13px;padding:8px 10px}
+.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sgb{min-height:76px;padding:12px}
+.cts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cts button{min-width:0}
+nav a{font-size:10.5px;min-height:52px;padding-top:8px}
+#sheet .shc{padding-left:16px;padding-right:16px}
+}
+@media(max-width:360px){.qs{grid-template-columns:1fr}.sg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
