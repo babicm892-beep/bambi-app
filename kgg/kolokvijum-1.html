@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KGG – sve za prvi kolokvijum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6F7; --sheet:#FFFFFF; --ink:#18222E; --muted:#56636F; --rule:rgba(24,34,46,.14);
+  --grid:rgba(36,89,168,.075); --grid2:rgba(36,89,168,.14);
+  --h:#C2353F; --f:#2459A8; --p:#1C8A57; --aux:#1C8A57; --mark:#E2A915; --violet:#7A4FB5;
+  --h-t:rgba(194,53,63,.10); --f-t:rgba(36,89,168,.10); --p-t:rgba(28,138,87,.10);
+  --body:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --cond:'Barlow Condensed','Arial Narrow','Roboto Condensed',system-ui,sans-serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121A22; --sheet:#18222C; --ink:#E3E9EF; --muted:#97A5B2; --rule:rgba(227,233,239,.14);
+    --grid:rgba(140,180,230,.05); --grid2:rgba(140,180,230,.10);
+    --h:#F0727C; --f:#74A3EE; --p:#4CC48C; --aux:#4CC48C; --mark:#F2C94C; --violet:#B897E8;
+    --h-t:rgba(240,114,124,.13); --f-t:rgba(116,163,238,.13); --p-t:rgba(76,196,140,.13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121A22; --sheet:#18222C; --ink:#E3E9EF; --muted:#97A5B2; --rule:rgba(227,233,239,.14);
+  --grid:rgba(140,180,230,.05); --grid2:rgba(140,180,230,.10);
+  --h:#F0727C; --f:#74A3EE; --p:#4CC48C; --aux:#4CC48C; --mark:#F2C94C; --violet:#B897E8;
+  --h-t:rgba(240,114,124,.13); --f-t:rgba(116,163,238,.13); --p-t:rgba(76,196,140,.13);
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:50px 50px,50px 50px,10px 10px,10px 10px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+a{color:var(--f)}
+h1,h2,h3{font-family:var(--cond);line-height:1.1;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:700;margin-bottom:.35em}
+h3{font-size:26px;font-weight:600;margin:1.6em 0 .4em}
+p{margin:.6em 0}
+sup{font-size:.68em;line-height:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.prose{max-width:72ch}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sheet);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top b{font-family:var(--cond);font-size:20px;margin-right:10px;white-space:nowrap}
+nav.top a{font-family:var(--cond);font-weight:600;font-size:16px;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:4px;white-space:nowrap}
+nav.top a:hover,nav.top a:focus-visible{color:var(--ink);background:var(--grid2)}
+
+/* hero */
+header.hero{padding:36px 0 10px}
+.hero h1{font-size:clamp(42px,7.4vw,84px);font-weight:700;letter-spacing:-.005em}
+.hero h1 .line2{display:block;color:var(--muted);font-weight:500;font-size:.48em;margin-top:.25em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.board{background:var(--sheet);border:1.5px solid var(--ink);border-radius:2px;position:relative}
+.board .title-block{display:flex;justify-content:space-between;border-top:1.5px solid var(--ink);font-family:var(--cond);font-size:15px}
+.board .title-block span{padding:6px 10px;border-right:1px solid var(--rule)}
+.board .title-block span:last-child{border-right:0;flex:1;text-align:right;color:var(--muted)}
+#hero3d{display:block;width:100%;height:auto;touch-action:none;cursor:grab;user-select:none}
+#hero3d:active{cursor:grabbing}
+.ctrl{padding:16px 18px;background:var(--sheet);border:1px solid var(--rule)}
+.ctrl label{display:block;font-family:var(--cond);font-weight:600;font-size:17px;margin:10px 0 4px}
+.ctrl select,.ctrl input[type=range]{width:100%}
+select{font:inherit;font-size:16px;padding:6px 8px;border-radius:4px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+input[type=range]{accent-color:var(--f)}
+.row3{display:grid;grid-template-columns:auto 1fr 3ch;gap:8px;align-items:center;font-size:16px}
+.row3 b{font-family:var(--cond)}
+.btn{font-family:var(--cond);font-weight:600;font-size:17px;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);padding:7px 14px;border-radius:4px;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--sheet)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn:disabled{opacity:.35;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;margin-top:12px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.coordread{font-family:var(--cond);font-size:18px;margin-top:10px;line-height:1.45}
+
+section{padding:56px 0 8px}
+section>.wrap>.lead{font-size:20px;color:var(--muted);max-width:66ch;margin-top:0}
+
+/* plan */
+.plan{list-style:none;padding:0;margin:20px 0 0;counter-reset:s;border-left:2px solid var(--ink)}
+.plan li{counter-increment:s;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:baseline;padding:10px 0 10px 0;border-bottom:1px solid var(--rule)}
+.plan li::before{content:counter(s);font-family:var(--cond);font-weight:700;font-size:24px;text-align:center}
+.plan li label{cursor:pointer}
+.plan li small{color:var(--muted);font-family:var(--cond);font-size:16px}
+.plan input{width:20px;height:20px;accent-color:var(--p);margin-right:8px;vertical-align:-3px}
+.plan li.done label{color:var(--muted);text-decoration:line-through}
+.note{border-left:4px solid var(--mark);background:var(--sheet);padding:12px 16px;margin:18px 0;max-width:76ch}
+.note b{font-family:var(--cond);font-size:18px}
+
+/* tables */
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--rule);background:var(--sheet)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--cond);font-size:17px;font-weight:600;background:var(--grid2)}
+td .tag{font-family:var(--cond);font-weight:600}
+.cH{color:var(--h)} .cF{color:var(--f)} .cP{color:var(--p)}
+td button.link{font:inherit;font-family:var(--cond);font-weight:600;color:var(--f);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+
+/* golden */
+.golden{background:var(--ink);color:var(--sheet);padding:22px 24px;margin:22px 0;border-radius:2px}
+.golden h3{margin:0 0 .3em;color:var(--sheet)}
+.golden p{margin:.3em 0;font-size:19px;max-width:70ch}
+.golden .big{font-family:var(--cond);font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.25}
+.golden .big em{font-style:normal;color:var(--mark)}
+
+/* constructions */
+.con{background:var(--sheet);border:1px solid var(--rule);margin:22px 0 30px;border-radius:2px}
+.con .head{padding:14px 18px 10px;border-bottom:1px solid var(--rule)}
+.con .head h4{font-family:var(--cond);font-size:22px;margin:0;font-weight:700}
+.con .head .task{font-size:16px;color:var(--muted);margin:.3em 0 0;max-width:80ch}
+.con .head select{margin-top:8px}
+.con .stage{overflow-x:auto;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:10px 10px}
+.con svg.fig{display:block;width:100%;height:auto;min-width:520px;max-height:640px}
+.con .foot{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:12px 18px 16px;border-top:1px solid var(--rule)}
+@media (max-width:640px){.con .foot{grid-template-columns:1fr}}
+.con .cap{font-size:17px;min-height:3.2em}
+.con .cap b{font-family:var(--cond);font-size:18px;margin-right:6px}
+.con .nav{display:flex;gap:8px;align-items:center}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dots i{width:22px;height:4px;background:var(--rule);border-radius:2px}
+.dots i.on{background:var(--ink)}
+
+/* svg drawing styles */
+svg.fig text,#hero3d text,svg.mini text{font-family:var(--body);fill:var(--ink)}
+.fig .ax{stroke:var(--ink);stroke-width:.4;fill:none}
+.fig .axl{font-size:3.6px;fill:var(--muted)}
+.fig .ord{stroke:var(--muted);stroke-width:.17;fill:none;opacity:.85}
+.fig .obj{stroke:var(--ink);stroke-width:.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .thin{stroke:var(--muted);stroke-width:.3;fill:none}
+.fig .hid{stroke-dasharray:1.5 1.1;stroke-width:.4}
+.fig .pv{stroke:var(--aux);stroke-width:.85;fill:none;stroke-linecap:round}
+.fig .pvd{stroke:var(--aux);stroke-width:.75;fill:none;stroke-dasharray:4 1 .6 1}
+.fig .redl{stroke:var(--h);stroke-width:.7;fill:none}
+.fig .bluel{stroke:var(--f);stroke-width:.7;fill:none}
+.fig .vio{stroke:var(--violet);stroke-width:.65;fill:none}
+.fig .t1{stroke:var(--h);stroke-width:.55;fill:none}
+.fig .t2{stroke:var(--f);stroke-width:.55;fill:none}
+.fig .t3{stroke:var(--violet);stroke-width:.55;fill:none}
+.fig .fillF{fill:var(--f-t);stroke:none}
+.fig .fillH{fill:var(--h-t);stroke:none}
+.fig .fillP{fill:var(--p-t);stroke:none}
+.fig .arc{stroke:var(--ink);stroke-width:.3;fill:none}
+.fig .pt{fill:var(--sheet);stroke:var(--ink);stroke-width:.35}
+.fig .lab{font-size:4px}
+.fig .lab tspan.s{font-size:2.7px}
+.fig .note-t{font-size:3.6px;fill:var(--muted);font-style:italic}
+.fig .ang{font-size:3.8px;font-weight:600}
+.fig .new{filter:drop-shadow(0 0 .9px var(--mark)) drop-shadow(0 0 .6px var(--mark))}
+.fig .newfade{animation:fin .5s ease-out}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.fig .newfade{animation:none}}
+
+/* cards of principles */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;border:1px solid var(--rule);background:var(--sheet);margin-top:18px}
+.pgrid div{padding:14px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pgrid h4{font-family:var(--cond);font-size:20px;margin:0 0 .2em}
+.pgrid h4 span{display:inline-block;min-width:1.6em;color:var(--muted)}
+.pgrid p{margin:0;font-size:16px}
+
+.steps{padding-left:1.3em;max-width:74ch}
+.steps li{margin:.35em 0}
+.mistakes{list-style:none;padding:0;max-width:78ch}
+.mistakes li{padding:10px 0 10px 34px;border-bottom:1px solid var(--rule);position:relative}
+.mistakes li::before{content:"✕";position:absolute;left:6px;top:9px;color:var(--h);font-weight:700}
+
+/* rotation widget */
+.rotui{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 18px 16px;border-top:1px solid var(--rule)}
+.rotui input{width:100%}
+
+/* quiz */
+.quiz{background:var(--sheet);border:1px solid var(--rule);padding:20px;margin-top:16px;max-width:820px}
+.quiz .q{font-size:20px;font-weight:600;margin:.2em 0 .7em}
+.quiz .opts{display:grid;gap:8px}
+.quiz .opts button{text-align:left;font:inherit;font-size:17px;padding:10px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+.quiz .opts button.ok{border-color:var(--p);background:var(--p-t)}
+.quiz .opts button.bad{border-color:var(--h);background:var(--h-t)}
+.quiz .ex{margin-top:12px;font-size:17px;min-height:1.5em}
+.quiz .meta{font-family:var(--cond);color:var(--muted);font-size:16px;display:flex;justify-content:space-between}
+footer{padding:50px 0 60px;color:var(--muted);font-size:15px}
+.mini{width:100%;height:auto;display:block}
+.minigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.mini .lab{font-size:6px}.mini .lab tspan.s{font-size:4px}
+.minigrid figure{margin:0;background:var(--sheet);border:1px solid var(--rule);padding:8px}
+.minigrid figcaption{font-family:var(--cond);font-weight:600;font-size:17px;padding:2px 4px 0}
+.minigrid figcaption small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sadržaj">
+  <div class="wrap">
+    <b>KGG · K1</b>
+    <a href="#plan">Plan</a><a href="#osnove">Osnove</a><a href="#duzi">Položaji duži</a><a href="#principi">11 principa</a><a href="#grupa1">Grupa I</a><a href="#transf">Transformacija</a><a href="#rotacija">Rotacija</a><a href="#grupa3">Grupa III</a><a href="#greske">Greške</a><a href="#kviz">Kviz</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Konstruktivna geometrija i grafika<span class="line2">Sve za prvi kolokvijum: projekcije, položaji, transformacija i rotacija</span></h1>
+    <div class="hero-grid">
+      <div class="board">
+        <svg id="hero3d" viewBox="-150 -132 300 264" role="img" aria-label="Trodimenzionalni prikaz projekcijskih ravni H, F i P sa objektom i njegovim projekcijama"></svg>
+        <div class="title-block"><span>Prevuci da okreneš</span><span>Razmera 1:1</span><span>Projekcijske ravni H · F · P</span></div>
+      </div>
+      <div class="ctrl">
+        <p style="margin-top:0">Ovo je cela ideja predmeta: telo u prostoru „bacimo“ na tri ravni, pa ravni rasklopimo u papir. Taj crtež se zove <b>epura</b>.</p>
+        <label for="mode">Šta da prikažem</label>
+        <select id="mode">
+          <option value="tacka">Tačka A (pomeri je)</option>
+          <option value="vert">Vertikalna duž</option>
+          <option value="front">Frontalna duž</option>
+          <option value="horiz">Horizontalna duž</option>
+          <option value="prof">Profilna duž</option>
+          <option value="opsta">Duž opšteg položaja</option>
+          <option value="trougao">Frontalni trougao</option>
+          <option value="kvadrat">Horizontalni kvadrat</option>
+        </select>
+        <div id="sliders">
+          <label>Koordinate tačke A</label>
+          <div class="row3"><b>x</b><input type="range" id="sx" min="5" max="100" value="60" aria-label="x koordinata"><span id="vx">60</span></div>
+          <div class="row3"><b>y</b><input type="range" id="sy" min="0" max="100" value="40" aria-label="y koordinata"><span id="vy">40</span></div>
+          <div class="row3"><b>z</b><input type="range" id="sz" min="0" max="100" value="55" aria-label="z koordinata"><span id="vz">55</span></div>
+        </div>
+        <label for="unf">Rasklapanje ravni</label>
+        <input type="range" id="unf" min="0" max="100" value="0">
+        <div class="btns">
+          <button class="btn primary" id="bUnf">Rasklopi u epuru</button>
+          <button class="btn" id="b3d">Vrati u 3D</button>
+        </div>
+        <div class="legend"><span><i style="background:var(--h)"></i>H – horizontalna</span><span><i style="background:var(--f)"></i>F – frontalna</span><span><i style="background:var(--p)"></i>P – profilna</span></div>
+        <div class="coordread" id="read"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="plan">
+  <div class="wrap">
+    <h2>Plan za danas</h2>
+    <p class="lead">Idi redom. Svaki korak se oslanja na prethodni, a štikliranje se pamti u ovom pregledaču.</p>
+    <ol class="plan" id="planlist">
+      <li><label><input type="checkbox">Osnove: koordinate, epura, ordinale</label><small>20 min</small></li>
+      <li><label><input type="checkbox">Šest položaja duži i šta se gde vidi</label><small>25 min</small></li>
+      <li><label><input type="checkbox">11 principa, a najviše zlatno pravilo</label><small>30 min</small></li>
+      <li><label><input type="checkbox">Grupa I: figure pod uglom (Domaći 1)</label><small>60 min</small></li>
+      <li><label><input type="checkbox">Transformacija ravni (Domaći 2)</label><small>60 min</small></li>
+      <li><label><input type="checkbox">Rotacija duži i trougla</label><small>40 min</small></li>
+      <li><label><input type="checkbox">Grupa III: mimoilazne prave, prava veličina trougla (Domaći 3)</label><small>45 min</small></li>
+      <li><label><input type="checkbox">Kviz, pa ponovo na papiru po jedan zadatak iz svakog domaćeg</label><small>60 min</small></li>
+    </ol>
+    <div class="note"><b>Šta pretpostavljam da je na prvom kolokvijumu.</b> Tvoji domaći 1, 2 i 3 prate prve tri grupe zadataka iz praktikuma: položaji i figure pod uglom, transformacija i rotacija, mimoilazne prave i prava veličina ravnih figura. Tela, preseci i mreže su u kasnijim poglavljima, pa su verovatno za drugi kolokvijum. Ako vam je profesor rekao drugačije, javi mi.</div>
+  </div>
+</section>
+
+<section id="osnove">
+  <div class="wrap">
+    <h2>Osnove: od tačke u prostoru do epure</h2>
+    <div class="prose">
+      <p>Tačka je zadata sa tri koordinate u milimetrima: <b>A (x; y; z)</b>.</p>
+      <ul class="steps">
+        <li><b>x</b> se meri duž ose levo od koordinatnog početka O (rastojanje od profilne ravni P).</li>
+        <li><b>y</b> je rastojanje ispred frontalne ravni F.</li>
+        <li><b>z</b> je visina iznad horizontalne ravni H.</li>
+      </ul>
+      <p>Svaka projekcija „vidi“ samo dve koordinate:</p>
+    </div>
+    <div class="tbl"><table>
+      <tr><th>Projekcija</th><th>Gledamo</th><th>Vidi koordinate</th><th>Gde je na papiru</th></tr>
+      <tr><td class="cH"><b>A<sup>H</sup></b> horizontalna</td><td>odozgo</td><td>x i y</td><td>ispod ose, y se meri <b>nadole</b></td></tr>
+      <tr><td class="cF"><b>A<sup>F</sup></b> frontalna</td><td>spreda</td><td>x i z</td><td>iznad ose, z se meri <b>nagore</b></td></tr>
+      <tr><td class="cP"><b>A<sup>P</sup></b> profilna</td><td>sa strane</td><td>y i z</td><td>desno od O, y se meri <b>udesno</b></td></tr>
+    </table></div>
+    <div class="con" id="c-tacka"></div>
+    <div class="note"><b>Tri stvari koje se uvek proveravaju.</b> A<sup>H</sup> i A<sup>F</sup> su uvek na istoj vertikali (ordinala). A<sup>F</sup> i A<sup>P</sup> su uvek na istoj visini. „U paru ortogonalnih projekcija“ znači crtaš samo H i F, a „u sve tri“ znači i P. O<sub>1</sub> (290; 200) nije tačka u prostoru, to je mesto koordinatnog početka na listu A3, mereno od gornjeg levog ugla.</div>
+  </div>
+</section>
+
+<section id="duzi">
+  <div class="wrap">
+    <h2>Položaji duži</h2>
+    <p class="lead">Duž se vidi u <b>pravoj veličini (PV)</b> samo u ravni sa kojom je paralelna. Ako je upravna na ravan, vidi se <b>zračno</b>, kao tačka.</p>
+    <div class="tbl"><table>
+      <tr><th>Duž</th><th>Uslov</th><th>Prava veličina</th><th>Zračno (tačka)</th><th>Izgled u epuri</th><th></th></tr>
+      <tr><td class="tag">Horizontalna</td><td>z<sub>A</sub> = z<sub>B</sub></td><td class="cH">u H</td><td>–</td><td>u F paralelna osi</td><td><button class="link" data-show="horiz">prikaži</button></td></tr>
+      <tr><td class="tag">Frontalna</td><td>y<sub>A</sub> = y<sub>B</sub></td><td class="cF">u F</td><td>–</td><td>u H paralelna osi</td><td><button class="link" data-show="front">prikaži</button></td></tr>
+      <tr><td class="tag">Profilna</td><td>x<sub>A</sub> = x<sub>B</sub></td><td class="cP">u P</td><td>–</td><td>u H i F upravna na osu</td><td><button class="link" data-show="prof">prikaži</button></td></tr>
+      <tr><td class="tag">Vertikalna</td><td>x i y isti</td><td><span class="cF">F</span> i <span class="cP">P</span></td><td class="cH">u H</td><td>u H jedna tačka A<sup>H</sup>=B<sup>H</sup></td><td><button class="link" data-show="vert">prikaži</button></td></tr>
+      <tr><td class="tag">⊥ na F</td><td>x i z isti</td><td><span class="cH">H</span> i <span class="cP">P</span></td><td class="cF">u F</td><td>u F jedna tačka</td><td></td></tr>
+      <tr><td class="tag">⊥ na P</td><td>y i z isti</td><td><span class="cH">H</span> i <span class="cF">F</span></td><td class="cP">u P</td><td>u H i F paralelna osi</td><td></td></tr>
+      <tr><td class="tag">Opšta</td><td>sve različito</td><td>nigde, treba transformacija ili rotacija</td><td>nigde</td><td>kosa u obe projekcije</td><td><button class="link" data-show="opsta">prikaži</button></td></tr>
+    </table></div>
+    <div class="minigrid" id="minis"></div>
+    <div class="note"><b>Trik za figure.</b> Isto važi za trouglove, kvadrate i krugove. Frontalni kvadrat (sve tačke imaju isti y) je u F u pravoj veličini, a u H i P je samo duž. Frontalni krug je u F krug, a u H prečnik.</div>
+  </div>
+</section>
+
+<section id="principi">
+  <div class="wrap">
+    <h2>11 principa na jednom mestu</h2>
+    <div class="golden">
+      <h3>Zlatno pravilo</h3>
+      <p class="big">Skoro svaki zadatak je isto pitanje: <em>u kojoj projekciji je nešto zračno</em>, a <em>u kojoj u pravoj veličini</em>?</p>
+      <p>Ako to nemaš u H ili F, napraviš novu projekciju (transformacija) ili zarotiraš objekat (rotacija) dok ga ne dobiješ.</p>
+    </div>
+    <div class="tbl"><table>
+      <tr><th>Tražim pravu veličinu…</th><th>Potrebno je da u istoj projekciji vidim</th><th>Princip</th></tr>
+      <tr><td>duži ili figure</td><td>da je paralelna sa projekcijskom ravni</td><td>5</td></tr>
+      <tr><td>rastojanja tačke od prave</td><td>pravu zračno (kao tačku)</td><td>6</td></tr>
+      <tr><td>rastojanja tačke od ravni</td><td>ravan zračno (kao liniju)</td><td>6</td></tr>
+      <tr><td>rastojanja dve paralelne prave</td><td>obe prave zračno</td><td>6</td></tr>
+      <tr><td>ugla dve prave</td><td>obe prave u PV</td><td>7</td></tr>
+      <tr><td>ugla prave i ravni</td><td>pravu u PV, a ravan zračno</td><td>7</td></tr>
+      <tr><td>ugla dve ravni</td><td>obe ravni zračno (zajednička ivica kao tačka)</td><td>7</td></tr>
+      <tr><td>rastojanja mimoilaznih pravih</td><td>jednu pravu zračno</td><td>8</td></tr>
+      <tr><td>ugla mimoilaznih pravih</td><td>obe prave u PV</td><td>8</td></tr>
+      <tr><td>pravog ugla</td><td>dovoljno je da je <b>jedan krak</b> u PV</td><td>9</td></tr>
+      <tr><td>prodora prave kroz ravan</td><td>pravu ili ravan zračno</td><td>11</td></tr>
+    </table></div>
+    <div class="pgrid">
+      <div><h4><span>1</span>Par projekcija</h4><p>Objekat je potpuno određen tek sa dve ortogonalne projekcije. Jedna sama gubi treću dimenziju.</p></div>
+      <div><h4><span>2</span>Šta se u šta projektuje</h4><p>Tačka u tačku. Prava u pravu ili tačku (zračno). Ravan u ravan ili pravu (zračno).</p></div>
+      <div><h4><span>3</span>Paralelnost</h4><p>Prava ∥ ravni ako je ∥ nekoj pravoj u toj ravni. Dve ravni su ∥ ako imaju po dve odgovarajuće ∥ prave.</p></div>
+      <div><h4><span>4</span>Ortogonalnost</h4><p>Prava ⊥ ravni ako je ⊥ na dve prave te ravni u tački prodora. Ravan ⊥ ravni ako sadrži pravu ⊥ na drugu.</p></div>
+      <div><h4><span>5</span>Prava veličina</h4><p>Duž i figura se vide neskraćeno samo u ravni sa kojom su paralelne.</p></div>
+      <div><h4><span>6</span>Rastojanja</h4><p>Čitaju se tamo gde se prava ili ravan vidi zračno.</p></div>
+      <div><h4><span>7</span>Uglovi</h4><p>Prave u PV, ravni zračno. Ugao ravni vidiš kad je presečna prava tačka.</p></div>
+      <div><h4><span>8</span>Mimoilazne prave</h4><p>Ne seku se i nisu paralelne. Rastojanje: jedna zračno. Ugao: obe u PV.</p></div>
+      <div><h4><span>9</span>Pravi ugao</h4><p>„Samo prava veličina može da se seče pod pravim uglom!“ Jedan krak u PV je dovoljan.</p></div>
+      <div><h4><span>10</span>Vidljivost</h4><p>Vidi se ono što je dalje od projekcijske ravni. Za H gledaš ko je viši u F, za F ko je ispred u H. Nevidljivo se crta isprekidano.</p></div>
+      <div><h4><span>11</span>Preseci i prodori</h4><p>Prodor prave kroz ravan vidiš direktno gde je jedna od njih zračna, pa ga ordinalom preneseš u drugu projekciju.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="grupa1">
+  <div class="wrap">
+    <h2>Grupa I: figure u posebnim položajima</h2>
+    <p class="lead">Ovde nema transformacije. Iskoristiš to što je jedna ivica zračna ili u PV, pa ugao ili figuru konstruišeš direktno. Svaki zadatak prođi korak po korak.</p>
+    <div class="note"><b>Recept za „figure pod uglom sa ravni“.</b> Ugao između dve ravni vidiš samo tamo gde su obe zračne. Vertikalna ivica je zračna u H, a u H su zračne i F (osa) i P (vertikalna linija kroz O). Zato se ugao sa F ili P uvek crta u H. Horizontalna ivica nije zračna nigde, pa za ugao sa H treba transformacija (Grupa II).</div>
+    <div class="con" id="c-trougao"></div>
+    <div class="con" id="c-kvadratH"></div>
+    <div class="con" id="c-krug"></div>
+    <div class="con" id="c-normala"></div>
+    <div class="con" id="c-kvadrati45"></div>
+    <div class="con" id="c-sestougao"></div>
+  </div>
+</section>
+
+<section id="transf">
+  <div class="wrap">
+    <h2>Transformacija: nova projekcijska ravan</h2>
+    <p class="lead">Kad objekat nije zgodno postavljen, dodaš novu ravan 1 koja je upravna na H (ili na F) i postaviš je kako ti treba. Objekat se ne pomera, menjaš samo pogled.</p>
+    <div class="golden">
+      <h3>Pravilo prenošenja</h3>
+      <p class="big">Rastojanje od <em>stare ose</em> u projekciji koju <em>preskačeš</em> prenosiš od <em>nove ose</em> u novu projekciju.</p>
+      <p>Kad praviš 1 iz H, prenosiš z koordinate iz F (rastojanja od ose H/F). Kad praviš 2 iz 1, prenosiš rastojanja tačaka u H od ose H/1.</p>
+    </div>
+    <ol class="steps">
+      <li>Odluči šta hoćeš da vidiš: PV duži ⇒ nova osa <b>paralelna</b> sa duži. Duž zračno ⇒ nova osa <b>upravna</b> na duž u PV.</li>
+      <li>Nacrtaj novu osu (H/1) u projekciji iz koje kreneš, na čistom mestu pored crteža.</li>
+      <li>Iz svake tačke povuci ordinalu <b>upravno na novu osu</b>.</li>
+      <li>Šestarom ili lenjirom prenesi rastojanje iz „preskočene“ projekcije.</li>
+      <li>Proveri: tačke sa istim z (u H→1) moraju biti na istoj udaljenosti od nove ose.</li>
+    </ol>
+    <div class="tbl"><table>
+      <tr><th>Šta tražiš</th><th>Broj transformacija</th><th>Kako postaviš osu</th></tr>
+      <tr><td>PV duži opšteg položaja i ugao sa H</td><td>1 (iz H)</td><td>osa H/1 ∥ A<sup>H</sup>B<sup>H</sup>, ugao sa osom = ugao sa H</td></tr>
+      <tr><td>PV duži i ugao sa F</td><td>1 (iz F)</td><td>osa F/1 ∥ A<sup>F</sup>B<sup>F</sup></td></tr>
+      <tr><td>Duž zračno</td><td>2</td><td>prvo PV, pa osa 1/2 ⊥ A<sup>1</sup>B<sup>1</sup></td></tr>
+      <tr><td>Ravan zračno, ugao ravni sa H</td><td>1</td><td>nacrtaj horizontalu h, pa osa H/1 ⊥ h<sup>H</sup></td></tr>
+      <tr><td>PV trougla</td><td>2</td><td>ravan zračno, pa osa 1/2 ∥ toj liniji</td></tr>
+      <tr><td>Ugao dve ravni</td><td>2</td><td>zajednička ivica u PV, pa zračno</td></tr>
+      <tr><td>Pogled u pravcu zraka ST</td><td>2</td><td>ST u PV, pa ST zračno</td></tr>
+    </table></div>
+    <div class="con" id="c-tduz"></div>
+    <div class="con" id="c-kv60P"></div>
+    <div class="con" id="c-kv45H"></div>
+    <div class="con" id="c-ugao"></div>
+    <div class="con" id="c-zrak"></div>
+  </div>
+</section>
+
+<section id="rotacija">
+  <div class="wrap">
+    <h2>Rotacija: pomeraš objekat, ne ravan</h2>
+    <p class="lead">Kod rotacije oko ose upravne na F, svaka tačka u F ide po krugu, a u H se kreće paralelno osi (y se ne menja). Kod ose upravne na H je obrnuto: u H krug, a z ostaje isti.</p>
+    <div class="con" id="c-rotduz">
+      <div class="head"><h4>Rotacija duži (Domaći 2, grupa 2, zadatak 2)</h4><p class="task">Profilna duž AB: A je 70 mm ispred P, 10 mm ispred F i 10 mm iznad H. B je 50 mm ispred F i 70 mm iznad H. Rotacijom odredi PV, ugao prema F i tačku M (AM : MB = 1 : 3).</p></div>
+      <div class="stage"><svg class="fig" id="rotsvg" viewBox="0 0 10 10"></svg></div>
+      <div class="rotui">
+        <div><label for="rotr" style="font-family:var(--cond);font-weight:600">Ugao rotacije oko ose kroz A, upravne na F: <span id="rotv">0°</span></label><input type="range" id="rotr" min="0" max="90" value="0"></div>
+        <button class="btn primary" id="rotgo">Zarotiraj do PV</button>
+      </div>
+      <div class="foot" style="grid-template-columns:1fr"><div class="cap" id="rotcap"></div></div>
+    </div>
+    <div class="con" id="c-rottrougao"></div>
+  </div>
+</section>
+
+<section id="grupa3">
+  <div class="wrap">
+    <h2>Grupa III: mimoilazne prave i prava veličina trougla</h2>
+    <p class="lead">Ovo su najduži zadaci, ali su samo dve ili tri transformacije zaredom. Ako znaš pravilo prenošenja, znaš i ovo.</p>
+    <div class="con" id="c-mimo"></div>
+    <div class="con" id="c-pvtrougla"></div>
+    <h3>Prodor prave kroz trougao (princip 11)</h3>
+    <ol class="steps">
+      <li>Napravi ravan trougla zračnom: horizontala h u trouglu, osa H/1 ⊥ h<sup>H</sup>.</li>
+      <li>U projekciji 1 trougao je linija. Prava PQ je seče u tački R<sup>1</sup>: to je prodor.</li>
+      <li>Ugao prave i ravni: treba još jedna projekcija u kojoj je PQ u PV, a ravan i dalje zračna.</li>
+      <li>Vrati R ordinalama u H, pa u F.</li>
+      <li>Vidljivost: u projekciji 1 vidiš koji deo prave je iznad ravni. Taj deo je u H vidljiv, deo ispod je isprekidan do prodora.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="greske">
+  <div class="wrap">
+    <h2>Najčešće greške na kolokvijumu</h2>
+    <ul class="mistakes">
+      <li>y nanet nagore. U H se y meri <b>nadole</b> od ose, u P <b>udesno</b> od O.</li>
+      <li>Ugao sa H nacrtan u H projekciji. U H se H ne vidi zračno, ugao sa H čitaš u F (za frontalne objekte) ili u projekciji 1 ⊥ H.</li>
+      <li>Pogrešno rastojanje pri transformaciji. Prenosi se iz projekcije pre poslednje, ne iz one u kojoj crtaš novu osu.</li>
+      <li>Ordinale nisu upravne na novu osu. Koristi trougaonik, ne odokativno.</li>
+      <li>Zaboravljena dva rešenja. „Kvadrati ABCD i ABEF“ znači oba, sa obe strane ivice.</li>
+      <li>Nema vidljivosti. Kod tela i figura koje se preklapaju uvek odredi šta je isprekidano.</li>
+      <li>Nisu obeležene projekcije (A<sup>H</sup>, A<sup>F</sup>, A<sup>1</sup>…) i ose (H/F, H/1). Bez oznaka se gube poeni.</li>
+      <li>Ugao šestougla: ugao sa ravni gledaš preko <b>male dijagonale</b> (h = a√3), a u F se u PV vide stranice i velike dijagonale.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="kviz">
+  <div class="wrap">
+    <h2>Kviz za proveru</h2>
+    <p class="lead">Ako znaš svih 15 bez gledanja, teorija ti je spremna. Posle toga uradi na papiru po jedan zadatak iz svakog domaćeg.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Napravljeno iz tvojih materijala: praktikum (grupe I–III), Vežbe 1, Domaći 1–3, rešeni zadaci sa transformacijom i snimak rotacije trougla. Koordinate su iz zadataka, a crteži se računaju direktno iz njih.</div></footer>
+
+<script>
+(function(){
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+/* ---------- vector helpers ---------- */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], mul=(a,k)=>[a[0]*k,a[1]*k];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1], len=a=>Math.hypot(a[0],a[1]), norm=a=>{const l=Math.hypot(a[0],a[1])||1;return [a[0]/l,a[1]/l]}, perp=a=>[-a[1],a[0]];
+const add3=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], mul3=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], len3=a=>Math.hypot(a[0],a[1],a[2]), norm3=a=>mul3(a,1/(len3(a)||1));
+const lerp3=(a,b,t)=>add3(a,mul3(sub3(b,a),t));
+const rot=(v,t)=>[v[0]*Math.cos(t)-v[1]*Math.sin(t),v[0]*Math.sin(t)+v[1]*Math.cos(t)];
+const deg=r=>r*180/Math.PI;
+const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
+
+/* ---------- projection chain ---------- */
+function Chain(){
+  this.proj={H:X=>[-X[0],X[1]],F:X=>[-X[0],-X[2]],P:X=>[X[1],-X[2]]};
+  this.link={H:{partner:'F',q:[0,0],nAway:[0,-1]},F:{partner:'H',q:[0,0],nAway:[0,1]}};
+  this.ax={};
+}
+Chain.prototype.p=function(v,X){return this.proj[v](X)};
+Chain.prototype.add=function(name,from,u,pts,opt){
+  opt=opt||{}; u=norm(u); let n=perp(u);
+  const cur=pts.map(X=>this.p(from,X)), par=pts.map(X=>this.p(this.link[from].partner,X));
+  const cen=a=>mul(a.reduce((s,p)=>add(s,p),[0,0]),1/a.length);
+  let dir=opt.away?sub(cen(cur),opt.away):sub(cen(cur),cen(par));
+  if(opt.side) n=mul(n,opt.side); else if(dot(n,dir)<0) n=mul(n,-1);
+  const c=Math.max(...cur.map(P=>dot(P,n)))+(opt.gap||14);
+  const q=mul(n,c); const L=this.link[from]; const self=this;
+  this.proj[name]=X=>{const Pk=self.p(from,X),Pp=self.p(L.partner,X);const d=dot(sub(Pp,L.q),L.nAway);const foot=add(q,mul(u,dot(sub(Pk,q),u)));return add(foot,mul(n,d));};
+  this.link[name]={partner:from,q:q,nAway:mul(n,-1)};
+  this.ax[name]={from:from,name:name,q:q,u:u,n:n,oldLink:L};
+  return this.ax[name];
+};
+Chain.prototype.depth=function(v,X){if(v==='P')return X[0];const L=this.link[v];return dot(sub(this.p(L.partner,X),L.q),L.nAway)};
+const footOn=(P,ax)=>add(ax.q,mul(ax.u,dot(sub(P,ax.q),ax.u)));
+
+/* ---------- figure with steps ---------- */
+function Fig(svg){this.svg=svg;this.items=[];this.bb=[1e9,1e9,-1e9,-1e9];}
+Fig.prototype.ext=function(p,m){m=m||0;const b=this.bb;b[0]=Math.min(b[0],p[0]-m);b[1]=Math.min(b[1],p[1]-m);b[2]=Math.max(b[2],p[0]+m);b[3]=Math.max(b[3],p[1]+m)};
+Fig.prototype.mk=function(tag,attrs,step){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);e._step=step||0;this.items.push(e);return e};
+Fig.prototype.seg=function(a,b,cls,step){this.ext(a);this.ext(b);return this.mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:cls||'obj'},step)};
+Fig.prototype.poly=function(pts,cls,step,closed){pts.forEach(p=>this.ext(p));return this.mk(closed===false?'polyline':'polygon',{points:pts.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(' '),class:cls||'obj'},step)};
+Fig.prototype.path=function(d,cls,step,pts){(pts||[]).forEach(p=>this.ext(p));return this.mk('path',{d:d,class:cls||'obj'},step)};
+Fig.prototype.circle=function(c,r,cls,step){this.ext(c,r);return this.mk('circle',{cx:c[0],cy:c[1],r:r,class:cls||'obj'},step)};
+Fig.prototype.dot=function(p,step){this.ext(p,1);return this.mk('circle',{cx:p[0],cy:p[1],r:.75,class:'pt'},step)};
+Fig.prototype.text=function(p,str,cls,step,anchor){this.ext(p,3);const t=this.mk('text',{x:p[0],y:p[1],class:cls||'lab','text-anchor':anchor||'start'},step);t.textContent=str;return t};
+/* label: parts = [['A','H'],['B','H']] -> A^H=B^H */
+Fig.prototype.lab=function(p,parts,step,off,cls){
+  off=off||[1.6,-1.8];const q=add(p,off);this.ext(q,4);
+  const t=this.mk('text',{x:q[0],y:q[1],class:cls||'lab','text-anchor':off[0]<0?'end':'start'},step);
+  let shift=0;const put=(txt,c,target)=>{const s=document.createElementNS(NS,'tspan');if(c)s.setAttribute('class',c);const dy=target-shift;if(dy)s.setAttribute('dy',dy);shift=target;s.textContent=txt;t.appendChild(s);};
+  parts.forEach((pr,i)=>{if(i)put('=',null,0);put(pr[0],null,0);if(pr[1])put(pr[1],'s',-1.2);});
+  return t;
+};
+Fig.prototype.pt=function(p,parts,step,off){this.dot(p,step);this.lab(p,parts,step,off);};
+Fig.prototype.angle=function(V,d1,d2,r,label,step,cls){
+  d1=norm(d1);d2=norm(d2);let a0=Math.atan2(d1[1],d1[0]),a1=Math.atan2(d2[1],d2[0]);let dl=a1-a0;while(dl>Math.PI)dl-=2*Math.PI;while(dl<-Math.PI)dl+=2*Math.PI;
+  const P0=add(V,mul(d1,r)),P1=add(V,mul(d2,r));
+  this.path(`M${P0[0]},${P0[1]} A${r},${r} 0 0 ${dl>0?1:0} ${P1[0]},${P1[1]}`,cls||'arc',step,[P0,P1]);
+  if(label){const bis=norm(rot(d1,dl/2));const L=add(V,mul(bis,r+3.2));this.text([L[0],L[1]+1.3],label,'ang',step,'middle');}
+};
+Fig.prototype.right=function(V,d1,d2,s,step){d1=mul(norm(d1),s);d2=mul(norm(d2),s);const a=add(V,d1),b=add(add(V,d1),d2),c=add(V,d2);this.poly([a,b,c],'arc',step,false);};
+Fig.prototype.render=function(){
+  const b=this.bb,pad=7;const w=b[2]-b[0]+2*pad,h=b[3]-b[1]+2*pad;
+  this.svg.setAttribute('viewBox',`${b[0]-pad} ${b[1]-pad} ${w} ${h}`);
+  this.svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  this.svg.style.aspectRatio=`${w} / ${h}`;
+  while(this.svg.firstChild)this.svg.removeChild(this.svg.firstChild);
+  this.items.forEach(e=>this.svg.appendChild(e));
+};
+Fig.prototype.show=function(cur){this.items.forEach(e=>{e.style.display=e._step<=cur?'':'none';e.classList.toggle('new',e._step===cur&&cur>0);e.classList.toggle('newfade',e._step===cur&&cur>0);})};
+
+/* common drawing helpers */
+function baseAxis(fig,x0,x1,opt){opt=opt||{};
+  fig.seg([x0,0],[x1,0],'ax',0);
+  fig.lab([x0,0],[['H','F']],0,[0,-1.6],'lab axl');fig.lab([x0,0],[['F','H']],0,[0,4.6],'lab axl');
+  if(opt.P){fig.seg([0,opt.P[0]],[0,opt.P[1]],'ax',0);}else{fig.seg([0,-4],[0,4],'ax',0);}
+  fig.text([1.2,4.4],'O','lab',0);
+}
+function drawAxis(fig,ch,name,ptsV,step,lbl){
+  const ax=ch.ax[name];const ts=ptsV.map(P=>dot(sub(P,ax.q),ax.u));
+  const t0=Math.min(...ts)-10,t1=Math.max(...ts)+10;
+  const A=add(ax.q,mul(ax.u,t0)),B=add(ax.q,mul(ax.u,t1));
+  fig.seg(A,B,'ax',step);
+  const E=add(ax.q,mul(ax.u,t1-3));
+  const f=lbl?lbl[0]:ax.from,nn=lbl?lbl[1]:name;
+  fig.text(add(E,mul(ax.n,-2.4)),f,'lab axl',step,'middle');
+  fig.text(add(E,mul(ax.n,4.4)),nn,'lab axl',step,'middle');
+}
+// draw point in H and F with ordinal
+function ptHF(fig,ch,X,nm,step,offH,offF){const h=ch.p('H',X),f=ch.p('F',X);fig.seg(h,f,'ord',step);if(offH===null)fig.dot(h,step);else fig.pt(h,[[nm,'H']],step,offH);if(offF===null)fig.dot(f,step);else fig.pt(f,[[nm,'F']],step,offF);}
+function ordHP(fig,ch,X,step){const h=ch.p('H',X),p=ch.p('P',X);const y=X[1];
+  fig.path(`M${h[0]},${h[1]} L0,${y} A${y},${y} 0 0 0 ${y},0 L${p[0]},${p[1]}`,'ord',step,[h,p]);
+  fig.seg(ch.p('F',X),p,'ord',step);}
+function transfer(fig,ch,name,X,cls,step){ // rastojanje: in partner view from old axis, and in new view from new axis
+  const ax=ch.ax[name];const L=ax.oldLink;const Pp=ch.p(L.partner,X);
+  let oldAx; if(L.partner==='F'||L.partner==='H'){if(ax.from==='H'||ax.from==='F'){oldAx={q:[0,0],u:[1,0]};}}
+  if(!oldAx){const prev=ch.ax[ax.from];oldAx={q:prev.q,u:prev.u};}
+  fig.seg(Pp,footOn(Pp,oldAx),cls,step);
+  const Pn=ch.p(name,X);fig.seg(footOn(Pn,ax),Pn,cls,step);
+}
+function ordTo(fig,ch,name,X,step){fig.seg(ch.p(ch.ax[name].from,X),ch.p(name,X),'ord',step);}
+
+/* visibility */
+function pip(P,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a[1]>P[1])!==(b[1]>P[1]))&&(P[0]<(b[0]-a[0])*(P[1]-a[1])/(b[1]-a[1])+a[0]))c=!c;}return c;}
+function distSeg(P,a,b){const ab=sub(b,a);const t=Math.max(0,Math.min(1,dot(sub(P,a),ab)/(dot(ab,ab)||1)));return len(sub(P,add(a,mul(ab,t))));}
+function faceModel(ch,v,face){const P=face.map(X=>ch.p(v,X)),D=face.map(X=>ch.depth(v,X));
+  let best=null,ba=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)for(let k=j+1;k<P.length;k++){const ar=Math.abs((P[j][0]-P[i][0])*(P[k][1]-P[i][1])-(P[k][0]-P[i][0])*(P[j][1]-P[i][1]));if(ar>ba){ba=ar;best=[i,j,k];}}
+  if(ba<1e-3)return null;const [i,j,k]=best;
+  const M=[[P[i][0],P[i][1],1],[P[j][0],P[j][1],1],[P[k][0],P[k][1],1]],r=[D[i],D[j],D[k]];
+  const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+  const d0=det(M);const sol=[0,1,2].map(c=>det(M.map((row,ri)=>row.map((x,ci)=>ci===c?r[ri]:x)))/d0);
+  return {P:P,face:face,f:(p)=>sol[0]*p[0]+sol[1]*p[1]+sol[2]};}
+function drawSolid(fig,ch,v,solid,step,cls,noVis){
+  const V=solid.V;const faces=solid.F.map(f=>f.map(k=>V[k]));const models=noVis?[]:solid.F.map((f,i)=>{const m=faceModel(ch,v,faces[i]);if(m)m.keys=f;return m;}).filter(Boolean);
+  const edges={};solid.F.forEach(f=>f.forEach((k,i)=>{const a=k,b=f[(i+1)%f.length];const key=[a,b].sort().join('|');edges[key]=[a,b];}));
+  Object.values(edges).forEach(([a,b])=>{
+    const N=60;let runs=[];let prev=null,start=0;
+    for(let i=0;i<N;i++){const t=(i+.5)/N;const X=lerp3(V[a],V[b],t);const P=ch.p(v,X),d=ch.depth(v,X);
+      let hid=false;for(const m of models){if(m.keys.includes(a)&&m.keys.includes(b))continue;if(!pip(P,m.P))continue;
+        let md=1e9;for(let q=0;q<m.P.length;q++)md=Math.min(md,distSeg(P,m.P[q],m.P[(q+1)%m.P.length]));if(md<.25)continue;
+        if(m.f(P)>d+.05){hid=true;break;}}
+      if(prev===null){prev=hid;start=0;}else if(hid!==prev){runs.push([start,i,prev]);start=i;prev=hid;}}
+    runs.push([start,N,prev]);
+    runs.forEach(([s,e,h])=>{const A=ch.p(v,lerp3(V[a],V[b],s/N)),B=ch.p(v,lerp3(V[a],V[b],e/N));fig.seg(A,B,(cls||'obj')+(h?' hid thin':''),step);});
+  });
+}
+
+/* stepper component */
+function stepper(id,title,task,builder,variants){
+  const box=document.getElementById(id);if(!box)return;
+  box.innerHTML=`<div class="head"><h4>${title}</h4><p class="task">${task}</p>${variants?'<select aria-label="Varijanta"></select>':''}</div><div class="stage"><svg class="fig"></svg></div><div class="foot"><div><div class="cap"></div><div class="dots"></div></div><div class="nav"><button class="btn" data-a="prev">Nazad</button><button class="btn primary" data-a="next">Dalje</button><button class="btn" data-a="all">Ceo crtež</button></div></div>`;
+  const svg=box.querySelector('svg'),cap=box.querySelector('.cap'),dots=box.querySelector('.dots');let fig,caps,cur=0,vi=0;
+  const sel=box.querySelector('select');
+  if(sel){variants.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v;sel.appendChild(o);});sel.onchange=()=>{vi=+sel.value;make();};}
+  function make(){fig=new Fig(svg);caps=builder(fig,vi);fig.render();cur=0;dots.innerHTML=caps.map(()=>'<i></i>').join('');show();}
+  function show(){fig.show(cur);cap.innerHTML=`<b>Korak ${cur+1}/${caps.length}</b>${caps[cur]}`;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=cur));
+    box.querySelector('[data-a=prev]').disabled=cur===0;box.querySelector('[data-a=next]').disabled=cur===caps.length-1;}
+  box.querySelector('.nav').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;if(a==='prev')cur=Math.max(0,cur-1);if(a==='next')cur=Math.min(caps.length-1,cur+1);if(a==='all')cur=caps.length-1;show();});
+  make();
+}
+
+/* ================== EXAMPLES ================== */
+
+// tačka
+stepper('c-tacka','Primer: tačka A (60; 35; 45) u sve tri projekcije','Prati kako se iz tri broja dobijaju tri tačke na papiru.',fig=>{
+  const ch=new Chain(),A=[60,35,45];baseAxis(fig,-80,55,{P:[-60,55]});
+  fig.text([-78,-52],'F (iznad ose)','note-t',0);fig.text([-78,52],'H (ispod ose)','note-t',0);fig.text([8,-52],'P (desno od O)','note-t',0);
+  const f=ch.p('F',A),h=ch.p('H',A),p=ch.p('P',A);
+  fig.seg([-60,0],[0,0],'t3',1);fig.text([-30,-1.5],'x = 60','ang',1,'middle');
+  fig.seg([-60,0],f,'t2',2);fig.text([-61.5,-22],'z = 45','ang',2,'end');fig.pt(f,[['A','F']],2);
+  fig.seg([-60,0],h,'t1',3);fig.text([-61.5,18],'y = 35','ang',3,'end');fig.pt(h,[['A','H']],3,[1.6,4]);fig.seg(h,f,'ord',3);
+  ordHP(fig,ch,A,4);fig.pt(p,[['A','P']],4);fig.text([p[0]/2,-1.5],'y = 35','ang',4,'middle');
+  return ['Nacrtaj osu i koordinatni početak O. Levo od O je x, desno od O je profilna projekcija.','Odmeri x = 60 levo od O. Kroz tu tačku ide ordinala, vertikalna linija na kojoj su A<sup>F</sup> i A<sup>H</sup>.','Frontalna projekcija: z = 45 nagore od ose.','Horizontalna projekcija: y = 35 nadole od ose. A<sup>H</sup> i A<sup>F</sup> su na istoj ordinali.','Profilna projekcija: na visini A<sup>F</sup>, a udesno od O odmeriš y. Vidi se i četvrtina kruga kojom se y „prebacuje“ iz H u P.'];
+});
+
+// frontalni jednakostranicni trougao (Vezbe 2)
+stepper('c-trougao','Frontalni jednakostranični trougao nad vertikalnom duži','O<sub>2</sub> (290; 150), A (15; 30; 5), AB = 60 mm vertikalna. Konstruiši frontalni jednakostranični trougao ABC u sve tri projekcije. (Vežbe 1, zadatak 2)',fig=>{
+  const ch=new Chain();const A=[15,30,5],B=[15,30,65],C=[15+60*Math.sqrt(3)/2,30,35];baseAxis(fig,-85,45,{P:[-72,40]});
+  ptHF(fig,ch,A,'A',0,[1.6,4.5],[1.6,4]);ordHP(fig,ch,A,0);fig.pt(ch.p('P',A),[['A','P']],0,[1.6,4]);
+  fig.seg(ch.p('F',A),ch.p('F',B),'obj',1);fig.pt(ch.p('F',B),[['B','F']],1);fig.lab(ch.p('H',A),[['A','H'],['B','H']],1,[1.6,4.5]);
+  fig.seg(ch.p('P',A),ch.p('P',B),'obj',1);fig.seg(ch.p('F',B),ch.p('P',B),'ord',1);fig.pt(ch.p('P',B),[['B','P']],1);
+  fig.poly([ch.p('F',A),ch.p('F',B),ch.p('F',C)],'fillF',2);fig.seg(ch.p('F',A),ch.p('F',C),'pv',2);fig.seg(ch.p('F',B),ch.p('F',C),'pv',2);fig.seg(ch.p('F',A),ch.p('F',B),'pv',2);
+  fig.seg(ch.p('F',C),ch.p('F',[15,30,35]),'bluel',2);fig.pt(ch.p('F',C),[['C','F']],2,[-1.6,-1.8]);fig.text(add(ch.p('F',C),[14,-3]),'PV','ang',2,'middle');
+  fig.seg(ch.p('H',C),ch.p('F',C),'ord',3);fig.seg(ch.p('H',A),ch.p('H',C),'bluel',3);fig.pt(ch.p('H',C),[['C','H']],3,[-1.6,4.5]);
+  fig.seg(ch.p('F',C),ch.p('P',C),'ord',3);fig.pt(ch.p('P',C),[['C','P']],3);
+  return ['Nacrtaj A u sve tri projekcije: x = 15 levo, z = 5 gore, y = 30 dole i desno.','Vertikalna AB: u F i P je u pravoj veličini (60 mm), a u H je zračna, pa je A<sup>H</sup> = B<sup>H</sup>.','Trougao je frontalan, pa je u F u pravoj veličini. Konstruiši ga kao u osnovnoj školi: C<sup>F</sup> je na visini sredine AB, udaljen 60·√3/2 ≈ 52 mm.','U H je ceo trougao zračan, vidi se kao duž (visina trougla). U P se vidi kao duž AB, jer je ravan trougla upravna na P.'];
+});
+
+// horizontalni kvadrat 45 sa F (Vezbe 3)
+stepper('c-kvadratH','Horizontalni kvadrat preko dijagonale pod 45° sa F','O<sub>3</sub> (200; 150), C (120; 20; 30). Horizontalna dijagonala AC = 60 mm zaklapa 45° sa F. Konstruiši kvadrat ABCD u sve tri projekcije. (Vežbe 1, zadatak 3)',fig=>{
+  const ch=new Chain();const s=60/Math.SQRT2;const C=[120,20,30],A=[120-s,20+s,30],M=[120-s/2,20+s/2,30],B=[120,20+s,30],D=[120-s,20,30];baseAxis(fig,-135,80,{P:[-45,75]});
+  ptHF(fig,ch,C,'C',0,[-1.6,-1.8],[-1.6,-1.8]);
+  const cH=ch.p('H',C);fig.seg(cH,add(cH,[0,-12]),'thin',1);fig.angle(cH,[0,-1],sub(ch.p('H',A),cH),10,'45°',1);
+  fig.seg(cH,ch.p('H',A),'redl',1);fig.pt(ch.p('H',A),[['A','H']],1,[1.6,4]);fig.text(add(mul(add(cH,ch.p('H',A)),.5),[3,-1]),'60 mm','ang',1);
+  fig.seg(ch.p('H',B),ch.p('H',D),'redl',2);fig.right(ch.p('H',M),sub(ch.p('H',A),ch.p('H',M)),sub(ch.p('H',D),ch.p('H',M)),3,2);
+  fig.poly([A,B,C,D].map(X=>ch.p('H',X)),'pv',2);fig.poly([A,B,C,D].map(X=>ch.p('H',X)),'fillH',2);fig.pt(ch.p('H',B),[['B','H']],2,[-1.6,4]);fig.pt(ch.p('H',D),[['D','H']],2);
+  [A,B,D].forEach(X=>fig.seg(ch.p('H',X),ch.p('F',X),'ord',3));fig.seg(ch.p('F',D),ch.p('F',C),'obj',3);fig.pt(ch.p('F',C),[['C','F'],['B','F']],3,[-1.6,-1.8]);fig.pt(ch.p('F',A),[['A','F'],['D','F']],3);
+  [C,A].forEach(X=>ordHP(fig,ch,X,3));fig.seg(ch.p('P',C),ch.p('P',A),'obj',3);fig.pt(ch.p('P',C),[['C','P'],['D','P']],3);fig.pt(ch.p('P',A),[['A','P'],['B','P']],3,[-1.6,-1.8]);
+  return ['Nacrtaj tačku C. Kvadrat je horizontalan (svi z = 30), pa će u H biti u pravoj veličini.','Ugao sa F se vidi u H, jer je F tu zračna (osa). Od C<sup>H</sup> nanesi 45° i odmeri 60 mm, pa dobiješ A<sup>H</sup>.','Dijagonale kvadrata: jednake su, polove se i stoje pod 90°. Kroz sredinu M povuci BD upravno na AC, po 30 mm na svaku stranu.','U F i P kvadrat je zračan (duž na visini z = 30). Pazi koje tačke se poklapaju: C<sup>F</sup>=B<sup>F</sup> i A<sup>F</sup>=D<sup>F</sup>.'];
+});
+
+// frontalni krug
+stepper('c-krug','Frontalni krug koji dodiruje H','O<sub>4</sub> (220; 180), centar S (140; 45; 45). U paru projekcija nacrtaj frontalni krug koji dodiruje H. (Vežbe 1, zadatak 4)',fig=>{
+  const ch=new Chain();const S=[140,45,45],A=[185,45,45],B=[95,45,45];baseAxis(fig,-200,20);
+  ptHF(fig,ch,S,'S',0,[1.6,4.5],[1.2,-2]);
+  fig.circle(ch.p('F',S),45,'pv',1);fig.seg(ch.p('F',S),[-140,0],'t2',1);fig.text([-137,-22],'r = 45','ang',1);
+  fig.seg(ch.p('F',A),ch.p('F',B),'bluel',2);fig.pt(ch.p('F',A),[['A','F']],2,[-1.6,-1.8]);fig.pt(ch.p('F',B),[['B','F']],2);
+  [A,B].forEach(X=>fig.seg(ch.p('F',X),ch.p('H',X),'ord',2));fig.seg(ch.p('H',A),ch.p('H',B),'redl',2);fig.pt(ch.p('H',A),[['A','H']],2,[-1.6,4.5]);fig.pt(ch.p('H',B),[['B','H']],2,[1.6,4.5]);
+  return ['Krug je frontalan (svi y = 45), pa je u F u pravoj veličini.','Dodiruje H znači da je najniža tačka na osi: r = z<sub>S</sub> = 45 mm.','U H se frontalni krug vidi kao duž: njegov horizontalni prečnik AB (90 mm). Krug je linija, a disk je površina unutar nje.'];
+});
+
+// prava n normalna na frontalnu duz
+stepper('c-normala','Prava n kroz N, upravna na frontalnu duž AB','O<sub>5</sub> (200; 200), A (120; 50; 15), B (25; ?; 100), N (130; 75; 60). (Praktikum, primer 5)',fig=>{
+  const ch=new Chain();const A=[120,50,15],B=[25,50,100],N=[130,75,60];baseAxis(fig,-150,15);
+  ptHF(fig,ch,A,'A',0,[-1.6,-1.8],[-2,-1.8]);ptHF(fig,ch,B,'B',0,[1.6,4.5]);ptHF(fig,ch,N,'N',0,[1.6,4.5]);
+  fig.seg(ch.p('F',A),ch.p('F',B),'pv',0);fig.seg(ch.p('H',A),ch.p('H',B),'obj',0);
+  const fa=ch.p('F',A),fb=ch.p('F',B),fn=ch.p('F',N);const u=norm(sub(fb,fa));const mF=add(fa,mul(u,dot(sub(fn,fa),u)));const t=dot(sub(fn,fa),u)/len(sub(fb,fa));const M=lerp3(A,B,t);
+  const ext=add(mF,mul(sub(mF,fn),.4));fig.seg(fn,ext,'bluel',1);fig.right(mF,sub(fb,mF),sub(fn,mF),3.5,1);fig.pt(mF,[['M','F']],1,[1.6,4.5]);fig.text(add(fn,[3,8]),'n','ang',1);
+  fig.seg(ch.p('H',M),mF,'ord',2);fig.pt(ch.p('H',M),[['M','H']],2,[1.6,4.5]);const hn=ch.p('H',N),hm=ch.p('H',M);fig.seg(hn,add(hm,mul(sub(hm,hn),.4)),'bluel',2);
+  return ['AB je frontalna (y = 50 za obe tačke), pa je u F u pravoj veličini.','Princip 9: pravi ugao se vidi kao prav kad je bar jedan krak u PV. Zato iz N<sup>F</sup> spustiš normalu na A<sup>F</sup>B<sup>F</sup> direktno u F. Presek je M<sup>F</sup>.','M<sup>H</sup> nađeš ordinalom na A<sup>H</sup>B<sup>H</sup>. Prava n = NM. U H ugao nije 90° i n nije u PV ni u jednoj projekciji.'];
+});
+
+// kvadrati 45 sa F vertikalna ivica (praktikum primer 6)
+stepper('c-kvadrati45','Dva kvadrata na vertikalnoj ivici, 45° sa F','O<sub>6</sub> (290; 150), A (80; 70; 10), B (?; ?; 100). Kvadrati ABCD i ABEF zaklapaju 45° sa F, temena C, D, E, F su bliže F. (Praktikum primer 6, isti tip kao Domaći 1)',fig=>{
+  const ch=new Chain();const a=90,c=a*Math.SQRT1_2;const A=[80,70,10],B=[80,70,100];const D=[80-c,70-c,10],C=[80-c,70-c,100],F=[80+c,70-c,10],E=[80+c,70-c,100];baseAxis(fig,-185,15);
+  ptHF(fig,ch,A,'A',0,null,[1.6,4.5]);fig.pt(ch.p('F',B),[['B','F']],0);fig.seg(ch.p('F',A),ch.p('F',B),'redl',0);fig.lab(ch.p('H',A),[['A','H'],['B','H']],0,[1.6,4.5]);
+  const h=ch.p('H',A);fig.seg(h,ch.p('H',D),'redl',1);fig.seg(h,ch.p('H',F),'redl',1);
+  fig.angle(ch.p('H',D),[1,0],sub(h,ch.p('H',D)),9,'45°',1);fig.angle(ch.p('H',F),[-1,0],sub(h,ch.p('H',F)),9,'45°',1);
+  fig.pt(ch.p('H',D),[['C','H'],['D','H']],1,[1.6,-1.8]);fig.pt(ch.p('H',F),[['E','H'],['F','H']],1,[-1.6,-1.8]);
+  [C,D,E,F].forEach(X=>fig.seg(ch.p('H',X),ch.p('F',X),'ord',2));
+  fig.poly([A,B,C,D].map(X=>ch.p('F',X)),'obj',2);fig.poly([A,B,E,F].map(X=>ch.p('F',X)),'obj',2);
+  [['C',C],['D',D],['E',E],['F',F]].forEach(([n,X])=>fig.pt(ch.p('F',X),[[n,'F']],2,X[2]>50?[1.6,-1.8]:[1.6,4.5]));
+  return ['AB je vertikalna: u F je u PV (90 mm), u H je tačka.','U H su zračne i ravni kvadrata i F (osa), pa se ugao vidi tu. Pod 45° prema osi, ka F (nagore na crtežu), odmeri a = 90 mm.','U F se kvadrati vide skraćeno kao pravougaonici širine a·cos45°. Za pravu veličinu treba transformacija paralelna ravni kvadrata.'];
+});
+
+// sestouglovi 60 sa P
+stepper('c-sestougao','Dva pravilna šestougla, 60° sa P','O<sub>7</sub> (250; 180), A (120; 70; 30), B (?; ?; 80). Šestouglovi ABC₁D₁E₁F₁ i ABC₂D₂E₂F₂ zaklapaju 60° sa P. (Praktikum primer 7)',fig=>{
+  const ch=new Chain();const a=50,h=a*Math.sqrt(3);const A=[120,70,30];const d1=[-Math.cos(Math.PI/6),-Math.sin(Math.PI/6)],d2=[-Math.cos(Math.PI/6),Math.sin(Math.PI/6)];
+  const pt=(d,t,s)=>[A[0]+d[0]*t,A[1]+d[1]*t,A[2]+s];
+  const hex=d=>({B:pt(d,0,a),C:pt(d,h/2,1.5*a),D:pt(d,h,a),E:pt(d,h,0),F:pt(d,h/2,-a/2)});
+  const H1=hex(d1),H2=hex(d2),B=pt(d1,0,a);baseAxis(fig,-140,70);
+  ptHF(fig,ch,A,'A',0,null,[-1.6,4.5]);fig.pt(ch.p('F',B),[['B','F']],0,[-1.6,-1.8]);fig.seg(ch.p('F',A),ch.p('F',B),'pv',0);fig.lab(ch.p('H',A),[['A','H'],['B','H']],0,[-1.6,4.5]);
+  // helper hexagon
+  const O2=[62,70];const hx=k=>add(O2,[a*Math.cos(Math.PI/6+k*Math.PI/3),a*Math.sin(Math.PI/6+k*Math.PI/3)]);
+  fig.poly([0,1,2,3,4,5].map(hx),'pv',1);fig.seg(hx(0),hx(3),'redl',1);fig.seg(hx(1),hx(4),'redl',1);fig.seg(hx(2),hx(5),'redl',1);fig.seg(hx(5),hx(3),'bluel',1);
+  fig.text(add(mul(add(hx(5),hx(3)),.5),[0,-1.6]),'h = a√3','ang',1,'middle');fig.text(add(mul(add(hx(4),hx(5)),.5),[3,-1]),'a','ang',1);
+  const hA=ch.p('H',A);fig.seg([0,15],[0,110],'thin',2);
+  [H1,H2].forEach((X,i)=>{fig.seg(hA,ch.p('H',X.D),'bluel',2);});
+  [H1.D,H2.D].forEach(X=>{const p=ch.p('H',X);fig.seg(add(p,[0,-14]),add(p,[0,14]),'thin',2);});fig.angle(ch.p('H',H1.D),[0,1],sub(hA,ch.p('H',H1.D)),11,'60°',2);fig.angle(ch.p('H',H2.D),[0,-1],sub(hA,ch.p('H',H2.D)),11,'60°',2);
+  fig.pt(ch.p('H',H1.C),[['C₁','H'],['F₁','H']],2,[-1,-2]);fig.pt(ch.p('H',H1.D),[['D₁','H'],['E₁','H']],2,[1.6,-1.8]);
+  fig.pt(ch.p('H',H2.C),[['C₂','H'],['F₂','H']],2,[-1,5]);fig.pt(ch.p('H',H2.D),[['D₂','H'],['E₂','H']],2,[1.6,4.5]);
+  [H1.C,H1.D,H1.E,H1.F].forEach(X=>fig.seg(ch.p('H',X),ch.p('F',X),'ord',3));
+  fig.poly([A,B,H1.C,H1.D,H1.E,H1.F].map(X=>ch.p('F',X)),'obj',3);fig.seg(ch.p('F',H1.C),ch.p('F',H1.F),'redl',3);fig.seg(ch.p('F',H1.D),ch.p('F',H1.E),'pv',3);
+  fig.lab(ch.p('F',H1.C),[['C₁','F'],['C₂','F']],3,[1.6,-1.8]);fig.lab(ch.p('F',H1.D),[['D₁','F'],['D₂','F']],3,[1.6,-1.8]);fig.lab(ch.p('F',H1.E),[['E₁','F'],['E₂','F']],3,[1.6,4.5]);fig.lab(ch.p('F',H1.F),[['F₁','F'],['F₂','F']],3,[1.6,4.5]);
+  [H1.C,H1.D,H1.E,H1.F].forEach(X=>fig.dot(ch.p('F',X),3));
+  return ['AB je vertikalna (a = 50 mm): u F u PV, u H tačka.','Sa strane nacrtaj pomoćni šestougao u pravoj veličini. Treba ti mala dijagonala h = a√3 (plavo) i velika dijagonala 2a (crveno).','U H su zračne P (vertikalna linija kroz O), F i oba šestougla. Šestougao se u H vidi kao mala dijagonala h, pod 60° prema P.','U F se oba šestougla poklapaju. Visine temena čitaš iz pomoćnog šestougla: C je a/2 iznad B, F je a/2 ispod A. U PV su vertikalne stranice i velika dijagonala CF.'];
+});
+
+// minis for segment types
+(function(){
+  const box=$('#minis');if(!box)return;const ch=new Chain();
+  const data=[['Horizontalna','PV u H, u F paralelna osi',[80,15,40],[25,60,40]],['Frontalna','PV u F, u H paralelna osi',[85,30,10],[30,30,55]],['Profilna','upravna na osu u H i F',[55,10,55],[55,60,10]],['Vertikalna','tačka u H, PV u F',[55,35,10],[55,35,60]],['Upravna na F','tačka u F, PV u H',[55,10,40],[55,60,40]],['Opšta','kosa u obe, PV nigde',[85,10,15],[25,55,55]]];
+  data.forEach(([t,s,A,B])=>{const f=document.createElement('figure');f.innerHTML=`<svg class="fig mini"></svg><figcaption>${t}<small>${s}</small></figcaption>`;box.appendChild(f);
+    const fig=new Fig(f.querySelector('svg'));fig.seg([-100,0],[8,0],'ax',0);fig.seg([0,-3],[0,3],'ax',0);
+    ['A','B'].forEach((n,i)=>{const X=i?B:A;fig.seg(ch.p('H',X),ch.p('F',X),'ord',0);});
+    const same=(v)=>len(sub(ch.p(v,A),ch.p(v,B)))<.01;
+    ['F','H'].forEach(v=>{if(same(v)){fig.dot(ch.p(v,A),0);fig.lab(ch.p(v,A),[['A',v],['B',v]],0,[1.6,v==='H'?4.5:-1.8]);}
+      else{const isPV=(v==='H'&&A[2]===B[2])||(v==='F'&&A[1]===B[1]);fig.seg(ch.p(v,A),ch.p(v,B),isPV?'pv':'obj',0);fig.pt(ch.p(v,A),[['A',v]],0);fig.pt(ch.p(v,B),[['B',v]],0);}});
+    fig.ext([-104,-62]);fig.ext([12,66]);fig.render();fig.svg.style.minWidth='0';fig.show(0);});
+})();
+
+/* ---------- transformations ---------- */
+stepper('c-tduz','Transformacija duži: prava veličina i zračna projekcija','A (20; 20; 20), B (100; 50; 80). Prvu ravan transformacije postavi upravno na H. Nađi PV, ugao sa H i zračnu projekciju. (Rešeni zadatak „Transformacija duži H“)',fig=>{
+  const ch=new Chain();const A=[20,20,20],B=[100,50,80];baseAxis(fig,-115,8);
+  ptHF(fig,ch,A,'A',0,[1.6,4.5]);ptHF(fig,ch,B,'B',0,[-1.6,4.5]);fig.seg(ch.p('H',A),ch.p('H',B),'obj',0);fig.seg(ch.p('F',A),ch.p('F',B),'obj',0);
+  ch.add('1','H',sub(ch.p('H',B),ch.p('H',A)),[A,B],{gap:16});drawAxis(fig,ch,'1',[ch.p('H',A),ch.p('H',B),ch.p('1',A),ch.p('1',B)],1);
+  [A,B].forEach(X=>ordTo(fig,ch,'1',X,2));transfer(fig,ch,'1',A,'t1',2);transfer(fig,ch,'1',B,'t2',2);fig.pt(ch.p('1',A),[['A','1']],2);fig.pt(ch.p('1',B),[['B','1']],2);
+  const a1=ch.p('1',A),b1=ch.p('1',B);fig.seg(a1,b1,'pv',3);const ax=ch.ax['1'];
+  const sgn=dot(sub(b1,a1),ax.u)>0?1:-1;fig.seg(a1,add(a1,mul(ax.u,sgn*30)),'thin',3);fig.angle(a1,mul(ax.u,sgn),sub(b1,a1),18,'α',3);
+  fig.text(add(mul(add(a1,b1),.5),mul(ax.n,5)),'PV','ang',3,'middle');
+  ch.add('2','1',perp(sub(b1,a1)),[A,B],{gap:12});drawAxis(fig,ch,'2',[a1,b1,ch.p('2',A)],4);
+  [A,B].forEach(X=>ordTo(fig,ch,'2',X,5));transfer(fig,ch,'2',A,'t1',5);transfer(fig,ch,'2',B,'t2',5);fig.dot(ch.p('2',A),5);fig.lab(ch.p('2',A),[['A','2'],['B','2']],5);
+  const L=Math.hypot(80,30,60);
+  return ['Duž je opšteg položaja: kosa i u H i u F, nigde u PV.',`Prva ravan je upravna na H i paralelna sa duži, zato je osa H/1 <b>paralelna</b> sa A<sup>H</sup>B<sup>H</sup>.`,'Ordinale iz A<sup>H</sup> i B<sup>H</sup> upravno na osu H/1. Preskočena projekcija je F: preneseš z koordinate (crvena i plava rastojanja od ose H/F) od nove ose.',`A<sup>1</sup>B<sup>1</sup> je prava veličina (≈ ${fmt(L)} mm). Ugao α između nje i ose H/1 je ugao duži sa H, jer je H u projekciji 1 zračna.`,'Za zračnu projekciju druga osa 1/2 ide <b>upravno</b> na A<sup>1</sup>B<sup>1</sup>.','Preskočena projekcija je sada H: preneseš rastojanja A<sup>H</sup> i B<sup>H</sup> od ose H/1. Ona su ista, pa se tačke poklapaju: A<sup>2</sup> = B<sup>2</sup>.'];
+});
+
+stepper('c-kv60P','Kvadrat 60° sa P, vertikalna dijagonala, pa PV transformacijom','O<sub>4</sub> (220; 150), dijagonala AC vertikalna: A (80; 40; 15), C (?; ?; 60). Prva ravan transformacije upravna na H. (Isti tip kao Domaći 1, grupa 2, zadatak 4)',fig=>{
+  const ch=new Chain();const d=45,hd=d/2,c30=Math.cos(Math.PI/6),s30=.5;const A=[80,40,15],C=[80,40,60],M=[80,40,37.5];
+  const B=[80+hd*c30,40-hd*s30,37.5],D=[80-hd*c30,40+hd*s30,37.5];baseAxis(fig,-120,15);
+  ptHF(fig,ch,A,'A',0,null,[1.6,4.5]);fig.pt(ch.p('F',C),[['C','F']],0);fig.seg(ch.p('F',A),ch.p('F',C),'redl',0);fig.lab(ch.p('H',A),[['A','H'],['C','H']],0,[-2,5]);
+  const bH=ch.p('H',B),dH=ch.p('H',D);fig.seg(bH,dH,'redl',1);fig.seg([0,10],[0,70],'thin',1);fig.text([1.5,68],'P','lab axl',1);fig.seg(add(dH,[0,-16]),add(dH,[0,8]),'thin',1);
+  fig.angle(dH,[0,-1],sub(bH,dH),10,'60°',1);
+  fig.pt(bH,[['B','H']],1,[-1.6,-1.8]);fig.pt(dH,[['D','H']],1,[1.6,4.5]);
+  [B,D].forEach(X=>fig.seg(ch.p('H',X),ch.p('F',X),'ord',2));fig.poly([A,B,C,D].map(X=>ch.p('F',X)),'obj',2);fig.seg(ch.p('F',B),ch.p('F',D),'obj',2);fig.pt(ch.p('F',B),[['B','F']],2,[-1.6,-1.8]);fig.pt(ch.p('F',D),[['D','F']],2);
+  ch.add('1','H',sub(dH,bH),[A,B,C,D],{gap:10});const p1=[A,B,C,D].map(X=>ch.p('1',X));drawAxis(fig,ch,'1',[bH,dH,...p1],3);
+  [A,B,C,D].forEach(X=>ordTo(fig,ch,'1',X,4));transfer(fig,ch,'1',A,'t1',4);transfer(fig,ch,'1',B,'t2',4);transfer(fig,ch,'1',C,'t3',4);
+  fig.poly(p1,'pv',4);fig.seg(p1[0],p1[2],'redl',4);fig.seg(p1[1],p1[3],'redl',4);fig.poly(p1,'fillP',4);
+  ['A','B','C','D'].forEach((n,i)=>fig.pt(p1[i],[[n,'1']],4));
+  return ['AC je vertikalna dijagonala (45 mm): u F u PV, u H tačka.','U H su zračni i kvadrat i P. Kvadrat se vidi kao druga dijagonala BD (45 mm), pod 60° prema P (vertikalna linija kroz O).','U F se vidi deformisano, kao romb: B i D su na visini sredine AC.','Za PV ravan 1 mora biti paralelna kvadratu: osa H/1 ∥ B<sup>H</sup>D<sup>H</sup>.','Preneseš z koordinate iz F. U projekciji 1 je kvadrat u pravoj veličini, sa ivicama i dijagonalama nedeformisanim.'];
+});
+
+stepper('c-kv45H','Kvadrati 45° sa H na horizontalnoj ivici','O<sub>1</sub> (190; 150), A (80; 40; 40), B (40; 60; ?). Kvadrati ABCD i ABEF zaklapaju 45° sa H, temena C, D, E, F su bliža H. (Praktikum grupa II, primer 1)',fig=>{
+  const ch=new Chain();const A=[80,40,40],B=[40,60,40];const ab=sub3(B,A),a=len3(ab);const h0=norm3([-ab[1],ab[0],0]);const k=Math.SQRT1_2;
+  const w1=add3(mul3(h0,k),[0,0,-k]),w2=add3(mul3(h0,-k),[0,0,-k]);const C=add3(B,mul3(w1,a)),D=add3(A,mul3(w1,a)),E=add3(B,mul3(w2,a)),F=add3(A,mul3(w2,a));
+  baseAxis(fig,-120,15);ptHF(fig,ch,A,'A',0,[1.6,-1.8],[-1.6,-1.8]);ptHF(fig,ch,B,'B',0,[1.6,4.5],[1.6,-1.8]);fig.seg(ch.p('H',A),ch.p('H',B),'pv',0);fig.seg(ch.p('F',A),ch.p('F',B),'obj',0);
+  ch.add('1','H',perp(sub(ch.p('H',B),ch.p('H',A))),[A,B,C,D,E,F],{gap:10});drawAxis(fig,ch,'1',[A,B,C,D,E,F].map(X=>ch.p('H',X)).concat([A,C,E].map(X=>ch.p('1',X))),1);
+  [A,B].forEach(X=>ordTo(fig,ch,'1',X,2));transfer(fig,ch,'1',A,'t1',2);fig.dot(ch.p('1',A),2);fig.lab(ch.p('1',A),[['A','1'],['B','1']],2);
+  const a1=ch.p('1',A),c1=ch.p('1',C),e1=ch.p('1',E),ax=ch.ax['1'];fig.seg(a1,c1,'pv',3);fig.seg(a1,e1,'pv',3);fig.seg(add(a1,mul(ax.u,-28)),add(a1,mul(ax.u,28)),'thin',3);
+  fig.angle(a1,dot(sub(c1,a1),ax.u)>0?ax.u:mul(ax.u,-1),sub(c1,a1),12,'45°',3);fig.angle(a1,dot(sub(e1,a1),ax.u)>0?ax.u:mul(ax.u,-1),sub(e1,a1),12,'45°',3);
+  fig.lab(c1,[['C','1'],['D','1']],3);fig.dot(c1,3);fig.lab(e1,[['E','1'],['F','1']],3);fig.dot(e1,3);
+  [C,D,E,F].forEach(X=>fig.seg(ch.p('1',X),ch.p('H',X),'ord',4));
+  const sq1={V:{A,B,C,D},F:[['A','B','C','D']]},sq2={V:{A,B,E,F},F:[['A','B','E','F']]},both={V:{A,B,C,D,E,F},F:[['A','B','C','D'],['A','B','E','F']]};
+  drawSolid(fig,ch,'H',both,4);[['C',C],['D',D],['E',E],['F',F]].forEach(([n,X])=>fig.pt(ch.p('H',X),[[n,'H']],4));
+  [C,D,E,F].forEach(X=>fig.seg(ch.p('H',X),ch.p('F',X),'ord',5));transfer(fig,ch,'1',C,'t2',5);drawSolid(fig,ch,'F',both,5);[['C',C],['D',D],['E',E],['F',F]].forEach(([n,X])=>fig.pt(ch.p('F',X),[[n,'F']],5,[1.6,4.5]));
+  return ['AB je horizontalna (z = 40), pa je u H u pravoj veličini a = |A<sup>H</sup>B<sup>H</sup>|. Ugao sa H se ne vidi ni u H ni u F.','Treba projekcija gde su i ravni kvadrata i H zračne. Ravan 1 je upravna na H i na AB, pa je osa H/1 <b>upravna</b> na A<sup>H</sup>B<sup>H</sup>.','U projekciji 1 je AB tačka (A<sup>1</sup> = B<sup>1</sup>, na visini z = 40 od ose).','Kvadrati su sada linije. Nanesi 45° prema osi (osa je H), nadole ka H, i odmeri a. Dobiješ C<sup>1</sup>=D<sup>1</sup> i E<sup>1</sup>=F<sup>1</sup>.','Vrati u H ordinalama: CD i EF su paralelne sa AB i iste dužine a.','U F preneseš rastojanja tačaka od ose H/1 iz projekcije 1 kao z. Vidljivost: zadnji kvadrat je delom sakriven iza prednjeg.'];
+});
+
+stepper('c-ugao','Ugao između ravni dva trougla','A (60; 30; 15), B (10; 10; 35), C (25; 50; 0), D (45; 0; 0). Prvu ravan transformacije postavi upravno na F. (Rešeni zadatak „Ugao između dva trougla“, isti tip kao Domaći)',fig=>{
+  const ch=new Chain();const A=[60,30,15],B=[10,10,35],C=[25,50,0],D=[45,0,0];baseAxis(fig,-75,10);
+  ['F','H'].forEach(v=>{fig.poly([A,B,C].map(X=>ch.p(v,X)),'fillF',0);fig.poly([A,B,D].map(X=>ch.p(v,X)),'fillH',0);fig.poly([A,B,C].map(X=>ch.p(v,X)),'obj',0);fig.poly([A,B,D].map(X=>ch.p(v,X)),'obj',0);});
+  [['A',A],['B',B],['C',C],['D',D]].forEach(([n,X])=>ptHF(fig,ch,X,n,0,[1.4,4.2],[1.4,-1.6]));
+  ch.add('1','F',sub(ch.p('F',B),ch.p('F',A)),[A,B,C,D],{gap:10});const P1=[A,B,C,D].map(X=>ch.p('1',X));drawAxis(fig,ch,'1',[A,B,C,D].map(X=>ch.p('F',X)).concat(P1),1);
+  [A,B,C,D].forEach(X=>ordTo(fig,ch,'1',X,2));transfer(fig,ch,'1',A,'t1',2);transfer(fig,ch,'1',B,'t2',2);
+  fig.poly([P1[0],P1[1],P1[2]],'fillF',2);fig.poly([P1[0],P1[1],P1[3]],'fillH',2);fig.poly([P1[0],P1[1],P1[2]],'obj',2);fig.poly([P1[0],P1[1],P1[3]],'obj',2);fig.seg(P1[0],P1[1],'pv',2);
+  ['A','B','C','D'].forEach((n,i)=>fig.pt(P1[i],[[n,'1']],2));
+  ch.add('2','1',perp(sub(P1[1],P1[0])),[A,B,C,D],{gap:10});const P2=[A,B,C,D].map(X=>ch.p('2',X));drawAxis(fig,ch,'2',P1.concat(P2),3);
+  [A,B,C,D].forEach(X=>ordTo(fig,ch,'2',X,4));transfer(fig,ch,'2',A,'t1',4);
+  fig.seg(P2[0],P2[2],'bluel',4);fig.seg(P2[0],P2[3],'redl',4);fig.dot(P2[0],4);fig.lab(P2[0],[['A','2'],['B','2']],4);fig.pt(P2[2],[['C','2']],4);fig.pt(P2[3],[['D','2']],4);
+  const ang=deg(Math.acos(dot(norm(sub(P2[2],P2[0])),norm(sub(P2[3],P2[0])))));
+  fig.angle(P2[0],sub(P2[2],P2[0]),sub(P2[3],P2[0]),10,'φ',5);
+  return ['Dva trougla imaju zajedničku ivicu AB. Ugao između ravni vidiš kad su obe ravni zračne, a to je kad je AB tačka.','Prvo AB u PV. Prva ravan je upravna na F, pa je osa F/1 paralelna sa A<sup>F</sup>B<sup>F</sup>.','Preskočena je H: preneseš y koordinate (rastojanja tačaka u H od ose H/F). A<sup>1</sup>B<sup>1</sup> je u PV.','Osa 1/2 upravna na A<sup>1</sup>B<sup>1</sup>.','Preneseš rastojanja iz F od ose F/1. AB je tačka, a oba trougla su linije kroz nju.',`Ugao φ između te dve linije je traženi ugao između ravni (ovde ≈ ${fmt(ang)}°, odnosno ${fmt(180-ang)}° ako se traži oštar ugao).`];
+});
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+
+stepper('c-zrak','Nova projekcija tela u pravcu zraka ST','Prizma (Domaći 2, grupa 2, zadatak 1): A (60; 40; 0), C (120; 40; 0), H = 60, S (40; 20; 0), T (0; 0; 40). Piramida (rešeni zadatak): A (60; 10; 0), C (60; 60; 0), V (60; 35; 70), S (0; 25; 0), T (20; 0; 25).',(fig,vi)=>{
+  const ch=new Chain();let solid,S,T;
+  if(vi===0){const A=[60,40,0],C=[120,40,0],B=[90,10,0],D=[90,70,0];const up=X=>[X[0],X[1],60];
+    solid={V:{A,B,C,D,'A₁':up(A),'B₁':up(B),'C₁':up(C),'D₁':up(D)},F:[['A','B','C','D'],['A₁','B₁','C₁','D₁'],['A','B','B₁','A₁'],['B','C','C₁','B₁'],['C','D','D₁','C₁'],['D','A','A₁','D₁']]};S=[40,20,0];T=[0,0,40];}
+  else{const A=[60,10,0],C=[60,60,0],B=[85,35,0],D=[35,35,0],V=[60,35,70];solid={V:{A,B,C,D,V},F:[['A','B','C','D'],['A','B','V'],['B','C','V'],['C','D','V'],['D','A','V']]};S=[0,25,0];T=[20,0,25];}
+  const keys=Object.keys(solid.V),pts=keys.map(k=>solid.V[k]);baseAxis(fig,-135,30);
+  drawSolid(fig,ch,'H',solid,0);drawSolid(fig,ch,'F',solid,0);keys.forEach(k=>{const X=solid.V[k];fig.seg(ch.p('H',X),ch.p('F',X),'ord',0);});
+  const arrow=(v,step,cls)=>{const s=ch.p(v,S),t=ch.p(v,T);fig.seg(s,t,cls||'vio',step);const d=norm(sub(t,s));fig.poly([t,add(t,add(mul(d,-3.2),mul(perp(d),1.3))),add(t,add(mul(d,-3.2),mul(perp(d),-1.3)))],'vio',step);};
+  arrow('H',0);arrow('F',0);fig.seg(ch.p('H',S),ch.p('F',S),'ord',0);fig.seg(ch.p('H',T),ch.p('F',T),'ord',0);
+  fig.lab(ch.p('H',S),[['S','H']],0);fig.lab(ch.p('H',T),[['T','H']],0);fig.lab(ch.p('F',S),[['S','F']],0);fig.lab(ch.p('F',T),[['T','F']],0);
+  const all=pts.concat([S,T]);
+  ch.add('1','H',sub(ch.p('H',T),ch.p('H',S)),all,{gap:12});drawAxis(fig,ch,'1',all.map(X=>ch.p('H',X)).concat(all.map(X=>ch.p('1',X))),1);
+  all.forEach(X=>ordTo(fig,ch,'1',X,1));drawSolid(fig,ch,'1',solid,1);arrow('1',1);fig.lab(ch.p('1',S),[['S','1']],1);fig.lab(ch.p('1',T),[['T','1']],1);
+  ch.add('2','1',perp(sub(ch.p('1',T),ch.p('1',S))),all,{gap:12});drawAxis(fig,ch,'2',all.map(X=>ch.p('1',X)).concat(all.map(X=>ch.p('2',X))),2);
+  all.forEach(X=>ordTo(fig,ch,'2',X,3));drawSolid(fig,ch,'2',solid,3);fig.dot(ch.p('2',S),3);fig.lab(ch.p('2',S),[['S','2'],['T','2']],3);
+  keys.forEach(k=>fig.lab(ch.p('2',solid.V[k]),[[k,'2']],3,[1.2,-1.4]));
+  return ['Telo i zrak ST u H i F. Vidljivost u H: vidi se ono što je više (veći z). U F: ono što je ispred (veći y).','Da bi pogled bio u pravcu ST, ST mora prvo u PV: osa H/1 ∥ S<sup>H</sup>T<sup>H</sup>. Preneseš z iz F. Vidljivost u 1 gledaš preko udaljenosti od ose H/1 u H.','Osa 1/2 upravna na S<sup>1</sup>T<sup>1</sup>, jer u 2 zrak mora biti tačka.','Preneseš rastojanja iz H od ose H/1. Ovo je pogled u pravcu zraka. Vidljivo je ono što je u projekciji 1 dalje od ose 1/2.'];
+},['Prizma (Domaći 2)','Piramida (rešeni zadatak)']);
+
+/* ---------- rotation slider ---------- */
+(function(){
+  const svg=$('#rotsvg'),sl=$('#rotr'),out=$('#rotv'),cap=$('#rotcap');if(!svg)return;
+  const ch=new Chain();const A=[70,10,10],B=[70,50,70];const target=90;
+  function draw(deg){
+    const fig=new Fig(svg);baseAxis(fig,-135,8);
+    const aF=ch.p('F',A),bF=ch.p('F',B);const r=len(sub(bF,aF));const th=deg*Math.PI/180;
+    const bFr=add(aF,rot(sub(bF,aF),th));const B0=[-bFr[0],B[1],-bFr[1]];
+    fig.path(`M${bF[0]},${bF[1]} A${r},${r} 0 0 1 ${aF[0]+r},${aF[1]}`,'thin hid',0,[bF,[aF[0]+r,aF[1]]]);
+    fig.seg([aF[0]-3,aF[1]],[aF[0]+3,aF[1]],'thin',0);
+    ptHF(fig,ch,A,'A',0,[-1.6,4.5],[-1.6,-1.8]);ptHF(fig,ch,B,'B',0,[-1.6,4.5],[-1.6,-1.8]);fig.seg(aF,bF,'obj',0);fig.seg(ch.p('H',A),ch.p('H',B),'obj',0);
+    fig.seg(ch.p('H',B),[ch.p('H',B)[0]+r+5,ch.p('H',B)[1]],'thin hid',0);
+    const done=deg>=target-.01;
+    if(deg>0){fig.seg(aF,bFr,done?'pv':'vio',0);fig.dot(bFr,0);fig.lab(bFr,[['B₀','F']],0,[1.6,-1.8]);const bH0=ch.p('H',B0);fig.seg(bFr,bH0,'ord',0);fig.seg(ch.p('H',A),bH0,done?'pv':'vio',0);fig.dot(bH0,0);fig.lab(bH0,[['B₀','H']],0,[1.6,4.5]);}
+    const L=len3(sub3(B,A)),angF=deg2(Math.atan2(B[1]-A[1],Math.hypot(B[0]-A[0],B[2]-A[2])));
+    if(done){const aH=ch.p('H',A),bH0=ch.p('H',B0);fig.seg(aH,add(aH,[22,0]),'thin',0);fig.angle(aH,[1,0],sub(bH0,aH),14,'β',0);
+      const m0=add(aH,mul(sub(bH0,aH),.25));fig.pt(m0,[['M₀','H']],0,[-1.6,4.5]);const M=lerp3(A,B,.25);fig.seg(m0,[m0[0],ch.p('H',M)[1]],'thin hid',0);ptHF(fig,ch,M,'M',0,[1.6,-1.2],[1.6,-1.2]);}
+    fig.render();fig.show(0);
+    out.textContent=Math.round(deg)+'°';
+    cap.innerHTML=done?`<b>Prava veličina.</b> B<sub>0</sub> je na istoj visini kao A, pa je A B<sub>0</sub> horizontalna i u H u PV: |AB| ≈ ${fmt(L)} mm. Ugao β sa osom je ugao duži sa F (≈ ${fmt(angF)}°), jer je F u H zračna. M<sub>0</sub> je na četvrtini A<sup>H</sup>B<sub>0</sub><sup>H</sup> (AM : MB = 1 : 3), a nazad ga vratiš paralelno osi do A<sup>H</sup>B<sup>H</sup>.`
+      :`<b>Rotiraj.</b> Osa prolazi kroz A i upravna je na F. U F tačka B ide po krugu oko A<sup>F</sup>. U H se B kreće samo paralelno osi, jer y ostaje isti. Cilj: da B<sub>0</sub><sup>F</sup> bude na visini A<sup>F</sup>.`;
+  }
+  function deg2(r){return r*180/Math.PI}
+  sl.addEventListener('input',()=>draw(+sl.value));
+  let anim=null;$('#rotgo').addEventListener('click',()=>{cancelAnimationFrame(anim);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){sl.value=90;draw(90);return;}
+    const s0=+sl.value,t0=performance.now();const stepf=t=>{const k=Math.min(1,(t-t0)/1200);const v=s0+(90-s0)*(1-Math.pow(1-k,3));sl.value=v;draw(v);if(k<1)anim=requestAnimationFrame(stepf);};anim=requestAnimationFrame(stepf);});
+  draw(0);
+})();
+
+/* rotacija trougla (Domaci 3, G1, Z3) - metod iz snimka */
+stepper('c-rottrougao','Prava veličina trougla rotacijom (kao na snimku)','O<sub>3</sub> (200; 100), A (50; 75; 15), B (10; 0; 15), C (110; 40; 75). Nađi PV trougla i ugao sa H. (Domaći 3, grupa 1, zadatak 3)',fig=>{
+  const ch=new Chain();const A=[50,75,15],B=[10,0,15],C=[110,40,75];baseAxis(fig,-125,15);
+  ['F','H'].forEach(v=>{fig.poly([A,B,C].map(X=>ch.p(v,X)),'fillF',0);fig.poly([A,B,C].map(X=>ch.p(v,X)),'obj',0);});
+  ptHF(fig,ch,A,'A',0,[1.6,4.5],[-1.6,-1.8]);ptHF(fig,ch,B,'B',0,[1.6,-1.6],[1.6,-1.8]);ptHF(fig,ch,C,'C',0,[-1.6,4.5]);
+  fig.seg(ch.p('F',A),ch.p('F',B),'bluel',1);fig.seg(ch.p('H',A),ch.p('H',B),'pv',1);fig.text(add(mul(add(ch.p('H',A),ch.p('H',B)),.5),[3,0]),'h','ang',1);
+  ch.add('1','H',perp(sub(ch.p('H',B),ch.p('H',A))),[A,B,C],{gap:12});const ax=ch.ax['1'];
+  const P1=[A,B,C].map(X=>ch.p('1',X));drawAxis(fig,ch,'1',[A,B,C].map(X=>ch.p('H',X)).concat(P1),2);
+  [A,B,C].forEach(X=>ordTo(fig,ch,'1',X,3));transfer(fig,ch,'1',A,'t1',3);transfer(fig,ch,'1',C,'t2',3);
+  fig.seg(P1[0],P1[2],'obj',3);fig.dot(P1[0],3);fig.lab(P1[0],[['A','1'],['B','1'],['h','1']],3,[1.6,4.5]);fig.pt(P1[2],[['C','1']],3);
+  const sg=dot(sub(P1[2],P1[0]),ax.u)>0?1:-1;fig.seg(P1[0],add(P1[0],mul(ax.u,sg*40)),'thin',3);fig.angle(P1[0],mul(ax.u,sg),sub(P1[2],P1[0]),12,'α',3);
+  const r=len(sub(P1[2],P1[0]));const c01=add(P1[0],mul(ax.u,sg*r));
+  const a0=Math.atan2(P1[2][1]-P1[0][1],P1[2][0]-P1[0][0]);const a1=Math.atan2(c01[1]-P1[0][1],c01[0]-P1[0][0]);let dl=a1-a0;while(dl>Math.PI)dl-=2*Math.PI;while(dl<-Math.PI)dl+=2*Math.PI;
+  fig.path(`M${P1[2][0]},${P1[2][1]} A${r},${r} 0 0 ${dl>0?1:0} ${c01[0]},${c01[1]}`,'redl',4,[c01]);fig.pt(c01,[['C₀','1']],4);
+  const cH=ch.p('H',C);const s=dot(sub(c01,ax.q),ax.u)-dot(sub(cH,ax.q),ax.u);const c0H=add(cH,mul(ax.u,s));
+  fig.seg(c01,c0H,'ord',5);fig.seg(cH,c0H,'thin hid',5);fig.pt(c0H,[['C₀','H']],5,[-1.6,-1.8]);
+  fig.poly([ch.p('H',A),ch.p('H',B),c0H],'pv',5);fig.poly([ch.p('H',A),ch.p('H',B),c0H],'fillP',5);
+  const n=norm3(cross(sub3(B,A),sub3(C,A)));const al=deg(Math.acos(Math.abs(n[2])));
+  return ['Trougao ABC u paru projekcija. Ni jedna stranica ne izgleda kao PV na prvi pogled, ali pogledaj z koordinate.','A i B imaju isti z = 15, pa je AB <b>horizontala</b> trougla (u F je paralelna osi). U H je h<sup>H</sup> = A<sup>H</sup>B<sup>H</sup> u PV. Oko nje se rotira.','Ravan 1 upravna na h: osa H/1 ⊥ A<sup>H</sup>B<sup>H</sup>.',`Preneseš z iz F. Ceo trougao je u 1 duž (zračno), a h je tačka. Ugao α sa osom je ugao trougla sa H (≈ ${fmt(al)}°).`,'Zarotiraj liniju A<sup>1</sup>C<sup>1</sup> oko h<sup>1</sup> dok ne postane paralelna sa osom H/1. Tako C dolazi u ravan paralelnu sa H.','Vrati C<sub>0</sub> u H: ordinala iz C<sub>0</sub><sup>1</sup> seče pravu kroz C<sup>H</sup> paralelnu osi (upravnu na h). Trougao A<sup>H</sup>B<sup>H</sup>C<sub>0</sub><sup>H</sup> je prava veličina.'];
+});
+
+/* mimoilazne (Domaci 3 G1 Z1) */
+stepper('c-mimo','Najkraće rastojanje mimoilaznih duži','O<sub>1</sub> (90; 140), A (80; 40; 20), B (20; 10; 40), C (80; 0; 20), D (20; 30; 0). Prvu ravan transformacije postavi upravno na F. Rastojanje l prikaži kao duž MN u svim projekcijama. (Domaći 3, grupa 1, zadatak 1)',fig=>{
+  const ch=new Chain();const A=[80,40,20],B=[20,10,40],C=[80,0,20],D=[20,30,0];
+  const d1=sub3(B,A),d2=sub3(D,C),w=sub3(A,C);const a=dot3(d1,d1),b=dot3(d1,d2),c=dot3(d2,d2),dd=dot3(d1,w),e=dot3(d2,w);const den=a*c-b*b;const s=(b*e-c*dd)/den,t=(a*e-b*dd)/den;
+  const M=add3(A,mul3(d1,s)),N=add3(C,mul3(d2,t));const l=len3(sub3(M,N));
+  baseAxis(fig,-95,10);
+  fig.seg(ch.p('F',A),ch.p('F',B),'redl',0);fig.seg(ch.p('H',A),ch.p('H',B),'redl',0);fig.seg(ch.p('F',C),ch.p('F',D),'bluel',0);fig.seg(ch.p('H',C),ch.p('H',D),'bluel',0);
+  ptHF(fig,ch,A,'A',0,[1.4,4.2],null);ptHF(fig,ch,C,'C',0,[1.4,4.2],null);fig.lab(ch.p('F',A),[['A','F'],['C','F']],0,[-1.4,-1.6]);ptHF(fig,ch,B,'B',0,[1.4,4.2],[1.4,-1.6]);ptHF(fig,ch,D,'D',0,[1.4,4.2],[1.4,-1.6]);
+  ch.add('1','F',sub(ch.p('F',B),ch.p('F',A)),[A,B,C,D],{gap:10});const v1=X=>ch.p('1',X);drawAxis(fig,ch,'1',[A,B,C,D].map(X=>ch.p('F',X)).concat([A,B,C,D].map(v1)),1);
+  [A,B,C,D].forEach(X=>ordTo(fig,ch,'1',X,1));transfer(fig,ch,'1',A,'t1',1);transfer(fig,ch,'1',C,'t2',1);
+  fig.seg(v1(A),v1(B),'pv',1);fig.seg(v1(C),v1(D),'bluel',1);[['A',A],['B',B],['C',C],['D',D]].forEach(([n,X])=>fig.pt(v1(X),[[n,'1']],1));
+  ch.add('2','1',perp(sub(v1(B),v1(A))),[A,B,C,D],{gap:10});const v2=X=>ch.p('2',X);drawAxis(fig,ch,'2',[A,B,C,D].map(v1).concat([A,B,C,D].map(v2)),2);
+  [A,B,C,D].forEach(X=>ordTo(fig,ch,'2',X,2));transfer(fig,ch,'2',A,'t1',2);
+  fig.dot(v2(A),2);fig.lab(v2(A),[['A','2'],['B','2']],2);fig.seg(v2(C),v2(D),'bluel',2);fig.pt(v2(C),[['C','2']],2);fig.pt(v2(D),[['D','2']],2);
+  fig.seg(v2(M),v2(N),'pv',3);fig.right(v2(N),sub(v2(C),v2(N)),sub(v2(M),v2(N)),3,3);fig.dot(v2(N),3);fig.lab(v2(N),[['N','2']],3,[1.6,4.5]);
+  fig.text(add(mul(add(v2(M),v2(N)),.5),[2.5,0]),'l','ang',3);
+  fig.seg(v2(N),v1(N),'ord',4);fig.seg(v1(M),v1(N),'vio',4);fig.pt(v1(N),[['N','1']],4);fig.pt(v1(M),[['M','1']],4,[-1.6,-1.8]);
+  [M,N].forEach(X=>fig.seg(v1(X),ch.p('F',X),'ord',4));['F','H'].forEach(v=>{fig.seg(ch.p(v,M),ch.p(v,N),'vio',4);});ptHF(fig,ch,M,'M',4,[-1.6,4.5],[-1.6,-1.8]);ptHF(fig,ch,N,'N',4,[1.6,4.5],[1.6,4.5]);
+  return ['Duži se ne seku: tačke preseka njihovih projekcija u H i F nisu na istoj ordinali. To su mimoilazne duži.','Prva ravan je upravna na F: osa F/1 ∥ A<sup>F</sup>B<sup>F</sup>. Preskočena projekcija je H, pa preneseš y koordinate. AB je sada u PV.','Osa 1/2 upravna na A<sup>1</sup>B<sup>1</sup>. Preneseš rastojanja iz F od ose F/1. AB je tačka (princip 8).',`Najkraće rastojanje je normala iz tačke A<sup>2</sup>=B<sup>2</sup> na C<sup>2</sup>D<sup>2</sup>. To je l ≈ ${fmt(l)} mm u pravoj veličini, a N<sup>2</sup> je podnožje.`,'Vraćanje: N<sup>1</sup> je na C<sup>1</sup>D<sup>1</sup> ordinalom. MN je u 2 u PV, pa je u 1 paralelna sa osom 1/2, tj. M<sup>1</sup>N<sup>1</sup> ⊥ A<sup>1</sup>B<sup>1</sup>. Dalje ordinalama u F i H.'];
+});
+
+/* PV trougla transformacijom (Domaci 3 G1 Z2) */
+stepper('c-pvtrougla','Prava veličina trougla i ugao sa H (transformacija)','O<sub>2</sub> (410; 90), A (0; 0; 30), B (30; 60; 70), C (90; 20; 10). (Domaći 3, grupa 1, zadatak 2)',fig=>{
+  const ch=new Chain();const A=[0,0,30],B=[30,60,70],C=[90,20,10];const tK=(70-30)/(70-10);const K=lerp3(B,C,tK);baseAxis(fig,-110,15);
+  ['F','H'].forEach(v=>{fig.poly([A,B,C].map(X=>ch.p(v,X)),'fillF',0);fig.poly([A,B,C].map(X=>ch.p(v,X)),'obj',0);});
+  ptHF(fig,ch,A,'A',0,[1.6,7],[1.6,-1.8]);ptHF(fig,ch,B,'B',0,[1.6,4.5],[1.6,-1.8]);ptHF(fig,ch,C,'C',0,[-1.6,4.5],[-1.6,-1.8]);
+  fig.seg(ch.p('F',A),ch.p('F',K),'bluel',1);fig.pt(ch.p('F',K),[['K','F']],1);fig.seg(ch.p('F',K),ch.p('H',K),'ord',1);fig.seg(ch.p('H',A),ch.p('H',K),'pv',1);fig.pt(ch.p('H',K),[['K','H']],1,[1.6,4.5]);
+  fig.text(add(mul(add(ch.p('H',A),ch.p('H',K)),.5),[2,-1.5]),'h','ang',1);
+  ch.add('1','H',perp(sub(ch.p('H',K),ch.p('H',A))),[A,B,C],{gap:22});const P1=[A,B,C].map(X=>ch.p('1',X));drawAxis(fig,ch,'1',[A,B,C,K].map(X=>ch.p('H',X)).concat(P1),2);
+  [A,B,C].forEach(X=>ordTo(fig,ch,'1',X,3));transfer(fig,ch,'1',B,'t1',3);transfer(fig,ch,'1',C,'t2',3);
+  const ax=ch.ax['1'];const lo=P1.reduce((m,p)=>dot(p,ax.u)<dot(m,ax.u)?p:m),hi=P1.reduce((m,p)=>dot(p,ax.u)>dot(m,ax.u)?p:m);
+  fig.seg(lo,hi,'obj',3);['A','B','C'].forEach((n,i)=>fig.pt(P1[i],[[n,'1']],3));
+  const dir=norm(sub(hi,lo));const vtx=P1[1];const sg=dot(dir,ax.u)>0?1:-1;fig.seg(lo,add(lo,mul(ax.u,sg*30)),'thin',3);fig.angle(lo,mul(ax.u,sg),dir,14,'α',3);
+  ch.add('2','1',sub(hi,lo),[A,B,C],{gap:18});const P2=[A,B,C].map(X=>ch.p('2',X));drawAxis(fig,ch,'2',P1.concat(P2),4);
+  [A,B,C].forEach(X=>ordTo(fig,ch,'2',X,5));transfer(fig,ch,'2',A,'t1',5);transfer(fig,ch,'2',B,'t2',5);transfer(fig,ch,'2',C,'t3',5);
+  fig.poly(P2,'fillP',5);fig.poly(P2,'pv',5);['A','B','C'].forEach((n,i)=>fig.pt(P2[i],[[n,'2']],5));
+  const n=norm3(cross(sub3(B,A),sub3(C,A)));const al=deg(Math.acos(Math.abs(n[2])));
+  return ['Trougao opšteg položaja. Cilj: ravan trougla zračna (za ugao sa H), pa onda paralelna sa novom ravni (za PV).','Horizontala h: u F kroz A<sup>F</sup> paralelno osi do B<sup>F</sup>C<sup>F</sup>, to je K<sup>F</sup>. Ordinalom K<sup>H</sup> na B<sup>H</sup>C<sup>H</sup>. h<sup>H</sup> = A<sup>H</sup>K<sup>H</sup> je u PV.','Osa H/1 <b>upravna</b> na h<sup>H</sup>. Tada je h u projekciji 1 tačka, a ceo trougao linija.',`Preneseš z iz F. Trougao je linija, a ugao α između nje i ose H/1 je ugao ravni trougla sa H (≈ ${fmt(al)}°).`,'Osa 1/2 <b>paralelna</b> sa tom linijom.','Preneseš rastojanja tačaka u H od ose H/1. U projekciji 2 je trougao u pravoj veličini.'];
+});
+
+/* ---------- hero 3D ---------- */
+(function(){
+  const svg=$('#hero3d');const L=110;
+  const st={yaw:.62,pitch:.42,t:0,mode:'tacka',pt:[60,40,55]};
+  const objs={
+    vert:{P:{A:[70,45,15],B:[70,45,75]},E:[['A','B']]},
+    front:{P:{C:[90,30,15],D:[40,30,75]},E:[['C','D']]},
+    horiz:{P:{E:[85,20,50],F:[30,75,50]},E:[['E','F']]},
+    prof:{P:{G:[60,15,75],H:[60,80,20]},E:[['G','H']]},
+    opsta:{P:{A:[90,15,20],B:[30,70,80]},E:[['A','B']]},
+    trougao:{P:{A:[50,35,15],B:[50,35,65],C:[93.3,35,40]},E:[['A','B'],['B','C'],['C','A']],face:['A','B','C']},
+    kvadrat:{P:{A:[75,20,45],B:[35,20,45],C:[35,60,45],D:[75,60,45]},E:[['A','B'],['B','C'],['C','D'],['D','A']],face:['A','B','C','D']}
+  };
+  const W=X=>[-X[0],X[2],X[1]];
+  const ang=()=>st.t*Math.PI/2;
+  const uH=w=>{const a=ang();return [w[0],-w[2]*Math.sin(a),w[2]*Math.cos(a)]};
+  const uP=w=>{const a=ang();return [w[2]*Math.sin(a),w[1],w[2]*Math.cos(a)]};
+  function cam(w){const kk=1-st.t;w=[w[0]+L*.5*kk,w[1]-L*.45*kk,w[2]-L*.5*kk];const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw);const x=w[0]*cy+w[2]*sy,z=-w[0]*sy+w[2]*cy,y=w[1];const cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);const y2=y*cp-z*sp,z2=y*sp+z*cp;return [x+50*(1-st.t)*0+ -0, -y2, z2];}
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function render(){
+    const c={ink:css('--ink'),h:css('--h'),f:css('--f'),p:css('--p'),muted:css('--muted'),sheet:css('--sheet'),ht:css('--h-t'),ft:css('--f-t'),pt:css('--p-t'),mark:css('--mark')};
+    const k=1-st.t;let out='';const S=w=>{const p=cam(w);return p;};
+    const planes=[
+      {n:'F',pts:[[-L,0,0],[0,0,0],[0,L,0],[-L,L,0]],fill:c.ft,stroke:c.f},
+      {n:'H',pts:[[-L,0,0],[0,0,0],[0,0,L],[-L,0,L]].map(uH),fill:c.ht,stroke:c.h},
+      {n:'P',pts:[[0,0,0],[0,L,0],[0,L,L],[0,0,L]].map(uP),fill:c.pt,stroke:c.p}
+    ];
+    planes.forEach(pl=>{pl.s=pl.pts.map(S);pl.d=pl.s.reduce((a,p)=>a+p[2],0)/4;});
+    planes.sort((a,b)=>a.d-b.d).forEach(pl=>{out+=`<polygon points="${pl.s.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${pl.fill}" stroke="${pl.stroke}" stroke-width="0.8"/>`;});
+    const lbl=(w,txt,col,sup,dx,dy)=>{const p=S(w);out+=`<text x="${(p[0]+(dx||0)).toFixed(1)}" y="${(p[1]+(dy||0)).toFixed(1)}" font-size="9" font-weight="600" fill="${col}">${txt}${sup?`<tspan font-size="6" dy="-3.5">${sup}</tspan>`:''}</text>`;};
+    lbl([-L+4,L-12,0],'F',c.f);lbl(uH([-L+4,0,L-4]),'H',c.h,'',0,0);lbl(uP([0,L-12,L-10]),'P',c.p);
+    // axes
+    const ln=(a,b,col,w,dash,op)=>{const p=S(a),q=S(b);out+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} opacity="${op===undefined?1:op}" stroke-linecap="round"/>`;};
+    ln([-L-8,0,0],[0,0,0],c.ink,1.1);lbl([-L-6,0,0],'x',c.ink,'',-6,4);lbl([0,0,0],'O',c.ink,'',3,9);
+    // object
+    let P={},E=[],face=null;
+    if(st.mode==='tacka'){P={A:st.pt.slice()};}else{const o=objs[st.mode];P=o.P;E=o.E;face=o.face;}
+    const names=Object.keys(P);
+    const proj={};names.forEach(n=>{const X=P[n];proj[n]={w:W(X),F:[-X[0],X[2],0],H:uH([-X[0],0,X[1]]),P:uP([0,X[2],X[1]]),X:X};});
+    // fills of projections for faces
+    if(face){[['F',c.ft],['H',c.ht],['P',c.pt]].forEach(([v,col])=>{out+=`<polygon points="${face.map(n=>{const p=S(proj[n][v]);return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')}" fill="${col}" stroke="none"/>`;});}
+    // ordinal/fold lines
+    names.forEach(n=>{const X=P[n],q=proj[n];
+      ln(q.F,[-X[0],0,0],c.muted,.6,'2 2');ln(uH([-X[0],0,0]),q.H,c.muted,.6,'2 2');
+      ln(q.F,[0,X[2],0],c.muted,.6,'2 2');ln(uP([0,X[2],0]),q.P,c.muted,.6,'2 2');
+      ln(q.H,uH([0,0,X[1]]),c.muted,.6,'2 2');ln(uP([0,0,X[1]]),q.P,c.muted,.6,'2 2');
+      if(st.t>.97){const y=X[1];const a=S([0,-y,0]),b=S([y,0,0]);out+=`<path d="M${a[0]},${a[1]} A${y},${y} 0 0 0 ${b[0]},${b[1]}" fill="none" stroke="${c.muted}" stroke-width=".6" stroke-dasharray="2 2"/>`;}
+      if(k>0.02){ln(q.w,q.F,c.f,.7,'1.5 2',k);ln(q.w,q.H,c.h,.7,'1.5 2',k);ln(q.w,q.P,c.p,.7,'1.5 2',k);}
+    });
+    // projected edges
+    const e2=(v,col,w)=>E.forEach(([a,b])=>ln(proj[a][v],proj[b][v],col,w));
+    e2('F',c.f,2);e2('H',c.h,2);e2('P',c.p,2);
+    if(k>0.02){if(face){out+=`<polygon points="${face.map(n=>{const p=S(proj[n].w);return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')}" fill="${c.mark}" fill-opacity="${.25*k}" stroke="none"/>`;}
+      E.forEach(([a,b])=>ln(proj[a].w,proj[b].w,c.ink,2.6,'',k));}
+    names.forEach(n=>{['F','H','P'].forEach(v=>{const p=S(proj[n][v]);const col=v==='F'?c.f:v==='H'?c.h:c.p;out+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="${c.sheet}" stroke="${col}" stroke-width="1.2"/>`;lbl(proj[n][v],n,col,v,3,-3);});
+      if(k>0.02){const p=S(proj[n].w);out+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="${c.ink}" opacity="${k}"/>`;out+=`<text x="${(p[0]+4).toFixed(1)}" y="${(p[1]-4).toFixed(1)}" font-size="10" font-weight="700" fill="${c.ink}" opacity="${k}">${n}</text>`;}});
+    svg.innerHTML=out;
+    const r=$('#read');
+    if(st.mode==='tacka'){const [x,y,z]=st.pt;r.innerHTML=`A (${x}; ${y}; ${z})<br><span class="cH">A<sup>H</sup> (x; y) = (${x}; ${y})</span> · <span class="cF">A<sup>F</sup> (x; z) = (${x}; ${z})</span> · <span class="cP">A<sup>P</sup> (y; z) = (${y}; ${z})</span>`;}
+    else{r.innerHTML=names.map(n=>`${n} (${P[n].map(v=>fmt(v)).join('; ')})`).join('<br>');}
+  }
+  // interactions
+  let drag=null;svg.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;st.yaw+=(e.clientX-drag[0])*.008;st.pitch=Math.max(-.3,Math.min(1.45,st.pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];render();});
+  svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('pointercancel',()=>drag=null);
+  const unf=$('#unf');unf.addEventListener('input',()=>{st.t=unf.value/100;render();});
+  let anim=null;
+  function go(tT,yaw,pitch){cancelAnimationFrame(anim);const s={t:st.t,yaw:st.yaw,pitch:st.pitch};const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const t0=performance.now(),D=reduce?1:1500;
+    const f=now=>{const q=Math.min(1,(now-t0)/D),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;st.t=s.t+(tT-s.t)*e;st.yaw=s.yaw+(yaw-s.yaw)*e;st.pitch=s.pitch+(pitch-s.pitch)*e;unf.value=st.t*100;render();if(q<1)anim=requestAnimationFrame(f);};anim=requestAnimationFrame(f);}
+  $('#bUnf').onclick=()=>go(1,0,0);$('#b3d').onclick=()=>go(0,.62,.42);
+  const mode=$('#mode');mode.onchange=()=>{st.mode=mode.value;$('#sliders').style.display=st.mode==='tacka'?'':'none';render();};
+  ['x','y','z'].forEach((a,i)=>{const s=$('#s'+a);s.addEventListener('input',()=>{st.pt[i]=+s.value;$('#v'+a).textContent=s.value;render();});});
+  document.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>{mode.value=b.dataset.show;mode.onchange();go(0,.62,.42);document.querySelector('header.hero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+  render();
+})();
+
+/* plan persistence */
+(function(){const items=[...document.querySelectorAll('#planlist input')];let saved=[];try{saved=JSON.parse(localStorage.getItem('kgg-plan')||'[]');}catch(e){}
+  items.forEach((c,i)=>{c.checked=!!saved[i];c.closest('li').classList.toggle('done',c.checked);c.addEventListener('change',()=>{c.closest('li').classList.toggle('done',c.checked);try{localStorage.setItem('kgg-plan',JSON.stringify(items.map(x=>x.checked)));}catch(e){}});});})();
+
+/* quiz */
+(function(){
+  const Q=[
+    ['Vertikalna duž se u horizontalnoj projekciji vidi kao:',['tačka (zračno)','duž u pravoj veličini','skraćena duž','duž paralelna osi'],0,'Vertikalna duž je upravna na H, pa se poklapa sa pravcem projektovanja: A<sup>H</sup> = B<sup>H</sup>.'],
+    ['Za horizontalnu duž važi:',['x<sub>A</sub> = x<sub>B</sub>','y<sub>A</sub> = y<sub>B</sub>','z<sub>A</sub> = z<sub>B</sub>','sve koordinate različite'],2,'Horizontalna je paralelna sa H, sve tačke su na istoj visini. Zato je u F paralelna osi, a u H u PV.'],
+    ['Frontalna duž se u pravoj veličini vidi u:',['H','F','P','nigde bez transformacije'],1,'Paralelna je sa F (isti y), pa je u F neskraćena.'],
+    ['Da bi se ugao između dve ravni video u pravoj veličini, potrebno je da:',['obe ravni budu u PV','obe ravni budu zračne','jedna bude zračna','presečna prava bude u PV'],1,'Princip 7: obe ravni kao linije, tj. presečna prava kao tačka.'],
+    ['Rastojanje tačke od prave vidi se u PV u projekciji gde je prava:',['u PV','paralelna osi','zračna','horizontalna'],2,'Princip 6: prava je tačka, pa je rastojanje samo duž između dve tačke.'],
+    ['Pravi ugao se u projekciji vidi kao 90° ako:',['su oba kraka u PV','je bar jedan krak u PV','je ravan ugla zračna','to nikad nije moguće'],1,'Princip 9: „Samo prava veličina može da se seče pod pravim uglom.“'],
+    ['Kad praviš projekciju 1 iz H (ravan 1 ⊥ H), koja rastojanja prenosiš?',['y iz H','z iz F','x iz F','rastojanja od ose H/1'],1,'Preskačeš F: z su rastojanja tačaka u F od ose H/F, i nanosiš ih od ose H/1.'],
+    ['Za PV duži opšteg položaja, osa H/1 se postavlja:',['upravno na A<sup>H</sup>B<sup>H</sup>','paralelno sa A<sup>H</sup>B<sup>H</sup>','pod 45°','paralelno sa osom H/F'],1,'Ravan 1 mora biti paralelna sa duži, pa je njen trag u H paralelan sa A<sup>H</sup>B<sup>H</sup>.'],
+    ['Koliko transformacija treba da duž opšteg položaja bude zračna?',['1','2','3','nijedna'],1,'Prvo je dobiješ u PV, pa osa upravna na PV daje tačku.'],
+    ['Ugao duži sa H čitaš u projekciji u kojoj je:',['duž zračna','duž u PV i H zračna','H u PV','duž paralelna osi'],1,'Princip 7: prava u PV, ravan zračna. To je F za frontalnu duž ili projekcija 1 ⊥ H.'],
+    ['U H projekciji vidljivo je ono što je:',['bliže H (manji z)','dalje od H (veći z)','ispred F (veći y)','levo (veći x)'],1,'Princip 10: vidi se ono što je dalje od projekcijske ravni. Proveravaš u susednoj projekciji F.'],
+    ['„U paru ortogonalnih projekcija“ znači da crtaš:',['H, F i P','H i F','F i P','samo F'],1,'Par je H i F. Za tri projekcije u zadatku piše „u sve tri ortogonalne projekcije“.'],
+    ['Pri rotaciji oko ose upravne na F, šta se ne menja?',['x','y','z','ništa'],1,'Tačka se kreće u ravni paralelnoj sa F, pa joj y ostaje isti. U H se kreće paralelno osi.'],
+    ['Da bi trougao postao zračan jednom transformacijom iz H, prvo crtaš:',['visinu trougla','horizontalu h trougla','težišnicu','frontalnu duž van trougla'],1,'h je u H u PV. Osa H/1 ⊥ h<sup>H</sup> čini h tačkom, a ravan linijom.'],
+    ['Najkraće rastojanje mimoilaznih pravih vidiš u projekciji gde je:',['jedna prava zračna','obe prave u PV','jedna prava u PV','obe paralelne osi'],0,'Princip 8: jedna prava zračna, rastojanje je normala na drugu.']
+  ];
+  const box=$('#quiz');let i=0,score=0,answered=false;
+  function show(){if(i>=Q.length){box.innerHTML=`<div class="meta"><span>Gotovo</span></div><p class="q">Rezultat: ${score} / ${Q.length}</p><p>${score>=13?'Odlično, teorija je spremna. Sad ruka na papir.':score>=9?'Dobro. Vrati se na principe i transformaciju, pa pokušaj ponovo.':'Prođi ponovo 11 principa i tabelu položaja duži, pa ponovi kviz.'}</p><button class="btn primary" id="qr">Ponovi kviz</button>`;$('#qr').onclick=()=>{i=0;score=0;show();};return;}
+    const [q,o,c,e]=Q[i];answered=false;
+    box.innerHTML=`<div class="meta"><span>Pitanje ${i+1} / ${Q.length}</span><span>Tačno: ${score}</span></div><p class="q">${q}</p><div class="opts">${o.map((t,k)=>`<button data-k="${k}">${t}</button>`).join('')}</div><div class="ex"></div><div class="btns"><button class="btn primary" id="qn" disabled>Sledeće pitanje</button></div>`;
+    box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const k=+b.dataset.k;if(k===c)score++;box.querySelectorAll('.opts button').forEach(x=>{const kk=+x.dataset.k;if(kk===c)x.classList.add('ok');else if(kk===k)x.classList.add('bad');});
+      box.querySelector('.ex').innerHTML=(k===c?'<b>Tačno.</b> ':'<b>Netačno.</b> ')+e;$('#qn').disabled=false;$('#qn').focus();});
+    $('#qn').onclick=()=>{i++;show();};}
+  show();
+})();
+})();
+</script>
+</body>
+</html>
