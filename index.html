@@ -382,6 +382,11 @@ document.getElementById('date').textContent=new Date().toLocaleDateString('sr-La
 
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+if(!ld('bambi.mig13',0)){try{const D='Sun Dec 13 2026',T0=new Date(2026,11,13).getTime(),T1=T0+864e5,inD=t=>t>=T0&&t<T1;
+['bambi.tr.supd','bambi.tr.pu','bambi.tr.pr','bambi.tr.st','bambi.tr.kc','bambi.tr.meals','bambi.d.shift','bambi.d.blk','bambi.d.done','bambi.d.hide','bambi.d.rev','bambi.d.score','bambi.d.habd','bambi.d.stu'].forEach(k=>{const o=ld(k,null);if(o&&typeof o=='object'&&D in o){delete o[D];sv(k,o)}});
+[['bambi.tr.log','d'],['bambi.tr.w','d'],['bambi.log','end'],['bambi.u.ses','s']].forEach(([k,f])=>{const a=ld(k,null);if(Array.isArray(a)){const b=a.filter(x=>!inD(+x[f]));if(b.length!=a.length)sv(k,b)}});
+const tk=ld('bambi.d.tasks',null);if(Array.isArray(tk)){const nd=new Date(2026,11,14).toDateString();sv('bambi.d.tasks',tk.filter(t=>t.done!=D).map(t=>t.d==D?{...t,d:nd}:t))}
+}catch(e){}sv('bambi.mig13',1)}
 let T=ld('bambi.timers',[]),L=ld('bambi.log',[]);
 const save=()=>{sv('bambi.timers',T);sv('bambi.log',L)};
 const act=()=>T.length;
