@@ -567,7 +567,7 @@ const tsave=()=>{sv('bambi.tr.w',TW);sv('bambi.tr.log',TL);sv('bambi.tr.sup',SUP
 const lastOf=(ex)=>{for(let i=TL.length-1;i>=0;i--){const x=TL[i].ex[ex];if(x&&x.length)return x}return null};
 const fmtD=t=>new Date(t).toLocaleDateString('sr-Latn',{day:'numeric',month:'short'});
 const upper=rp=>{const m=String(rp).match(/(\d+)\D*$/);return m?+m[1]:0};
-const START={'Bench press šipkom':[[80,8],[80,8],[90,6],[90,6]]};
+const START={'Bench press šipkom':[[80,8],[80,8],[90,6],[90,6]],'Kosi potisak bučicama':[[25,''],[25,''],[25,'']]};
 const BW=/visu|Propadanja/,DB=/bučic|Čekić|Afrikanci|Odručenje bučicama/;
 const fk=x=>String(Math.round(x*10)/10).replace('.',',');
 const sugg=(n,st,rp)=>{const l=lastOf(n),u=upper(rp),lo=+(String(rp).match(/^(\d+)/)||[0,0])[1],S=START[n];
