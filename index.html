@@ -570,7 +570,7 @@ const upper=rp=>{const m=String(rp).match(/(\d+)\D*$/);return m?+m[1]:0};
 const START={'Bench press šipkom':[[80,8],[80,8],[90,6],[90,6]],'Kosi potisak bučicama':[[25,''],[25,''],[25,'']]};
 const BW=/visu|Propadanja/,DB=/bučic|Čekić|Afrikanci|Odručenje bučicama/;
 const fk=x=>String(Math.round(x*10)/10).replace('.',',');
-const sugg=(n,st,rp)=>{const l=lastOf(n),u=upper(rp),lo=+(String(rp).match(/^(\d+)/)||[0,0])[1],S=START[n];
+const sugg=(n,st,rp)=>{const l0=lastOf(n),l=l0&&l0.some(x=>parseFloat(String(x[0]).replace(',','.'))>0)?l0:(START[n]?null:l0),u=upper(rp),lo=+(String(rp).match(/^(\d+)/)||[0,0])[1],S=START[n];
 if(!l){if(S)return{kgs:S.map(x=>x[0]),reps:S.map(x=>x[1]),why:'tvoja početna težina'};return{kgs:Array(st).fill(''),reps:[],why:'upiši početnu težinu, posle je aplikacija vodi sama'}}
 const pk=x=>parseFloat(String(x).replace(',','.'))||0,legs=/Leg press|mrtvo|Pregib nogu/.test(n),inc=legs?5:DB.test(n)?2:2.5,kg=Array.from({length:st},(_,i)=>pk((l[i]||l[l.length-1])[0])),reps=S&&!ready(n,st,rp)?S.map(x=>x[1]):[];
 if(ready(n,st,rp))return{kgs:kg.map(x=>x+inc),reps:[],why:`sve serije na ${u}, dodato +${fk(inc)} kg`};
