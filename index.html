@@ -393,6 +393,7 @@ if(!ld('bambi.mig13',0)){try{const D='Sun Dec 13 2026',T0=new Date(2026,11,13).g
 [['bambi.tr.log','d'],['bambi.tr.w','d'],['bambi.log','end'],['bambi.u.ses','s']].forEach(([k,f])=>{const a=ld(k,null);if(Array.isArray(a)){const b=a.filter(x=>!inD(+x[f]));if(b.length!=a.length)sv(k,b)}});
 const tk=ld('bambi.d.tasks',null);if(Array.isArray(tk)){const nd=new Date(2026,11,14).toDateString();sv('bambi.d.tasks',tk.filter(t=>t.done!=D).map(t=>t.d==D?{...t,d:nd}:t))}
 }catch(e){}sv('bambi.mig13',1)}
+if(!ld('bambi.mig15d1',0)){try{const a=ld('bambi.tr.log',null),T0=new Date(2026,11,15).getTime(),CUT=Date.UTC(2026,11,15,10,5);if(Array.isArray(a)){const b=a.filter(x=>!(x.day=='D1'&&x.d>=T0&&x.d<CUT));if(b.length!=a.length)sv('bambi.tr.log',b)}}catch(e){}sv('bambi.mig15d1',1)}
 let T=ld('bambi.timers',[]),L=ld('bambi.log',[]);
 const save=()=>{sv('bambi.timers',T);sv('bambi.log',L)};
 const act=()=>T.length;
@@ -577,7 +578,7 @@ if(ready(n,st,rp))return{kgs:kg.map(x=>x+inc),reps:[],why:`sve serije na ${u}, d
 return{kgs:kg,reps,why:l.slice(0,st).some(x=>(+x[1]||0)<lo)?`ista težina, cilj ${rp} u svim serijama`:`ista težina, dodaj ponavljanje do ${u}`}};
 const ready=(n,st,rp,day)=>{const l=lastOf(n),u=upper(rp);return l&&u&&!/m$/.test(rp)&&l.length>=st&&l.slice(0,st).every(x=>+x[1]>=u)};
 const avg7=()=>{const c=Date.now()-7*864e5,a=TW.filter(x=>x.d>=c);return a.length?a.reduce((s,x)=>s+ +x.kg,0)/a.length:null};
-let openDay=null,editM=null;let ML=ld('bambi.tr.meals',{});
+let openDay=null,editM=null,trDelAsk=null;let ML=ld('bambi.tr.meals',{});
 const tot=k=>{const m=ML[k]||[];return{kc:m.reduce((a,x)=>a+(+x.kc||0),0)+(KC[k]||0),pr:m.reduce((a,x)=>a+(+x.pr||0),0)+(PR[k]||0)}};
 const dayKeys=()=>{const S=new Set();[TL,TW].forEach(A=>A.forEach(x=>S.add(new Date(x.d||x.end).toDateString())));[PR,KC,STP,PU].forEach(O=>Object.keys(O).forEach(k=>{if(O[k])S.add(k)}));Object.keys(SD).forEach(k=>{if(SD[k].length)S.add(k)});Object.keys(ML).forEach(k=>{if(ML[k].length)S.add(k)});return [...S].sort((a,b)=>new Date(b)-new Date(a))};
 const dnev=()=>{const ks=dayKeys();if(!ks.length)return '<p class="empty">Još nema upisanih dana. Sve što upišeš ovde se čuva po datumu.</p>';
@@ -585,7 +586,7 @@ const fd=k=>new Date(k).toLocaleDateString('sr-Latn',{weekday:'short',day:'numer
 return '<ul class="dn">'+ks.map(k=>{const tr=TL.filter(x=>new Date(x.d).toDateString()==k),o=openDay==k,sup=(SD[k]||[]),wt=TW.filter(x=>new Date(x.d).toDateString()==k).pop();
 const tt=tot(k),sum=[tr.length?tr.map(x=>x.day+' '+(PL[x.day]?.[0]||'')).join(', '):'bez treninga',tt.kc?tt.kc+' kcal':'',tt.pr?tt.pr+' g prot.':''].filter(Boolean).join(' · ');
 let det='';if(o){det='<div class="dd">';
-tr.forEach(x=>{det+=`<h4>${esc(x.day)} ${esc(PL[x.day]?.[0]||'')} <span class="mute">${hm(x.d)}</span></h4><ul>`+Object.entries(x.ex).map(([n,a])=>`<li><span>${esc(n)}</span><span class="mute">${a.map(z=>esc((z[0]||'0')+'×'+(z[1]||'–'))).join(', ')}</span></li>`).join('')+'</ul>'});
+tr.forEach(x=>{det+=`<h4 style="display:flex;align-items:center;gap:8px">${esc(x.day)} ${esc(PL[x.day]?.[0]||'')} <span class="mute">${hm(x.d)}</span><button data-a="trdel" data-v="${x.d}" style="margin-left:auto;min-height:34px;padding:2px 10px;font-size:13px">${trDelAsk==x.d?'Sigurno? Tapni opet':'Obriši trening'}</button></h4><ul>`+Object.entries(x.ex).map(([n,a])=>`<li><span>${esc(n)}</span><span class="mute">${a.map(z=>esc((z[0]||'0')+'×'+(z[1]||'–'))).join(', ')}</span></li>`).join('')+'</ul>'});
 det+='<div class="dg">'+[['Kalorije',tt.kc?tt.kc+' / 2.700':'—'],['Proteini',tt.pr?tt.pr+' / 220 g':'—'],['Koraci',STP[k]?STP[k].toLocaleString('sr-Latn'):'—'],['Kilaža',wt?fk(wt.kg)+' kg':'—'],['Sklekovi',PU[k]||'—'],['Suplementi',sup.length?sup.map(id=>esc((SUP.find(x=>x.id==id)||{name:id}).name)).join(', '):'—']].map(r=>`<div><span class="mute">${r[0]}</span><b>${r[1]}</b></div>`).join('')+'</div>';
 if((ML[k]||[]).length)det+='<h4>Obroci</h4><ul>'+ML[k].map(m=>`<li><span>${esc(m.name||'Obrok')} <span class="mute">${hm(m.t)}</span></span><span class="mute">${esc(m.kc)} kcal · ${esc(m.pr)} g</span></li>`).join('')+'</ul>';
 det+='</div>'}
@@ -679,6 +680,7 @@ if(a=='pu'){PU[dk()]=Math.max(0,(PU[dk()]||0)+ +v);tsave();render()}
 if(a=='sup'){const l=SD[dk()]=SD[dk()]||[];const i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);tsave();render()}
 if(a=='supdel'){SUP=SUP.filter(x=>x.id!=v);tsave();render()}
 if(a=='supadd'){const n=document.getElementById('sn').value.trim();if(!n)return;SUP.push({id:Date.now().toString(36),name:n,dose:document.getElementById('sdz').value.trim()});tsave();render()}
+if(a=='trdel'){if(trDelAsk!=+v){trDelAsk=+v;render();return}TL=TL.filter(t=>t.d!=+v);trDelAsk=null;tsave();render();return}
 if(a=='wadd'){const kg=parseFloat(document.getElementById('wkg').value.replace(',','.'));if(!(kg>30&&kg<300))return;TW.push({d:dts(),kg});tsave();render()}});
 const SUBJ=[['mat','Matematika 1'],['fiz','Fizika'],['meh','Mehanika 1'],['eng','Engleski 1'],['kgg','Konstruktivna grafika sa geometrijom'],['prog','Programiranje'],['men','Inženjerski menadžment']];
 const SN=id=>(SUBJ.find(x=>x[0]==id)||[0,'Ostalo'])[1];
