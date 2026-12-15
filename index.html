@@ -311,6 +311,12 @@ input[type=number]{-moz-appearance:textfield}input[type=number]::-webkit-inner-s
 .row>div{display:flex;flex-direction:column;justify-content:flex-end}
 .row{align-items:end}
 .dsw input[type=date]{height:42px;min-height:42px}.tpl input[type=time]{height:40px;min-height:40px}.vzf input{height:46px;min-height:46px}
+.dbar{display:grid;gap:8px}
+.dbc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px}
+.dbc button{min-height:38px;padding:4px 6px;font-size:14px;border:0;border-radius:11px;background:transparent}
+.dbc button.on{background:var(--acc);color:#111}
+.dbn{background:color-mix(in srgb,#ffc94d 16%,var(--card));border:1px solid #ffc94d;border-radius:16px;padding:12px 14px;font-size:14px;display:grid;gap:8px}
+.dbn button{background:#ffc94d;color:#1a1405;border-color:#ffc94d;min-height:40px}
 /* ===== iPhone ===== */
 .cts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
 .cts button{min-width:0;padding-left:6px;padding-right:6px;overflow-wrap:anywhere}
@@ -546,7 +552,12 @@ D5:['Ramena + ruke','volumen',[['Potisak na mašini za ramena',3,'10–12','Sedi
 ['6a Podizanje trapeza (šrug)',3,'12–15','Teške bučice ili šipka u rukama, stoj uspravno, ruke opuštene. Podigni ramena pravo gore ka ušima, zadrži 1–2 s, spusti polako. Bez kruženja ramenima. Drži čvrsto, radi i stisak šake. U paru sa 6b.','shrug'],
 ['6b Pregib zglobova iza leđa',3,'15–20','Šipka iza butina, dlanovi ka nazad, pusti šipku u prste pa savij zglobove gore.','wrist']]]};
 const WEEK=[['Pon','D1'],['Uto','D2'],['Sre','D3'],['Čet','Odmor: šetnja, ~50 sklekova lagano'],['Pet','D4'],['Sub','D5'],['Ned','Odmor: šetnja']];
-const dk=()=>new Date().toDateString();
+let DOFF=0;
+const dk=()=>{const d=new Date();if(!DOFF)return d.toDateString();d.setHours(12,0,0,0);d.setDate(d.getDate()+DOFF);return d.toDateString()};
+const dts=()=>{if(!DOFF)return Date.now();const d=new Date();d.setDate(d.getDate()+DOFF);d.setHours(20,0,0,0);return d.getTime()};
+const dayBar=()=>{const lb=o=>{const d=new Date();d.setDate(d.getDate()+o);return o==0?'Danas':o==-1?'Juče':d.toLocaleDateString('sr-Latn',{weekday:'short',day:'numeric',month:'numeric'})};const d=new Date();d.setDate(d.getDate()+DOFF);
+return `<div class="dbar ${DOFF?'past':''}"><div class="dbc">${[-3,-2,-1,0].map(o=>`<button class="${DOFF==o?'on':''}" data-a="dofs" data-v="${o}" aria-pressed="${DOFF==o}">${lb(o)}</button>`).join('')}</div>${DOFF?`<div class="dbn">✎ Upisuješ za <b>${d.toLocaleDateString('sr-Latn',{weekday:'long',day:'numeric',month:'long'})}</b>. Sve što sad uneseš ide u taj dan.<button data-a="dofs" data-v="0">Nazad na danas</button></div>`:''}</div>`};
+document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('button[data-a="dofs"]');if(!b)return;DOFF=+b.dataset.v;try{yOff=DOFF}catch(_){}render()});
 const SUPDEF=[{id:'kr',name:'Kreatin',dose:'10 g, svaki dan'},{id:'c3',name:'Triple C (vitamin C)',dose:'svaki dan'},{id:'mgb',name:'Magnezijum + B vitamin',dose:'svaki dan'},{id:'zn',name:'Cink',dose:'svaki dan'}];
 let TW=ld('bambi.tr.w',[]),TL=ld('bambi.tr.log',[]),SUP=ld('bambi.tr.sup',SUPDEF),SD=ld('bambi.tr.supd',{}),PU=ld('bambi.tr.pu',{}),PR=ld('bambi.tr.pr',{}),STP=ld('bambi.tr.st',{}),KC=ld('bambi.tr.kc',{}),TD=ld('bambi.tr.draft',{});
 if(!ld('bambi.tr.v4',0)){SUP=SUPDEF.slice();sv('bambi.tr.sup',SUP);sv('bambi.tr.v4',1)}
@@ -620,7 +631,7 @@ hit.addEventListener('pointermove',pick);hit.addEventListener('pointerdown',pick
 let wro=null;
 const trening=()=>{const P=PL[tday],dr=TD[tday]||{},done=(SD[dk()]||[]),pu=PU[dk()]||0,w=TW[TW.length-1],w0=TW[0],a7=avg7();
 return `<div class="stack2">
-${goalCard()}
+${dayBar()}${goalCard()}
 <div class="card"><h2>Današnji trening</h2><div class="days">${Object.entries(PL).map(([k,v])=>`<button data-a="tday" data-v="${k}" class="${k==tday?'on':''}">${k}<small>${v[0]}</small></button>`).join('')}</div>
 <p class="mute" style="margin:10px 0 0"><b style="color:var(--ink)">${tday}: ${P[0]}</b> (${P[1]}). Tapni vežbu za uputstvo i skicu.</p>
 ${P[2].map(([n,st,rp,how,skk])=>{const l=lastOf(n),d=dr[n]||[],sg=sugg(n,st,rp),legs=tday=='D2',o=openEx==n,bw=BW.test(n),dbl=DB.test(n),tr=upper(rp);return `<div class="ex"><h3><button class="exn" data-a="exi" data-v="${esc(n)}" aria-expanded="${o}">${esc(n)} <span aria-hidden="true">${o?'▴':'▾'}</span></button><span class="mute">${st}×${esc(rp)}</span></h3>
@@ -660,7 +671,7 @@ if(a=='dday'){openDay=openDay==v?null:v;render()}
 if(a=='godn'){const d=document.getElementById('dnevnik');if(d)d.scrollIntoView({behavior:'smooth'})}
 if(a=='exi'){openEx=openEx==v?null:v;render()}
 if(a=='setok'){const r=view.querySelector(`input[data-f="1"][data-i="${b.dataset.i}"][data-ex="${CSS.escape(v)}"]`),k=view.querySelector(`input[data-f="0"][data-i="${b.dataset.i}"][data-ex="${CSS.escape(v)}"]`);if(r){if(r.value===''){r.value=b.dataset.r||''}else{r.value=''}const d=TD[tday]=TD[tday]||{},a2=d[v]=d[v]||[],i=+b.dataset.i;a2[i]=[k?k.value:'',r.value];tsave();b.classList.toggle('on',r.value!=='')}}
-if(a=='tsave'){const ex={};view.querySelectorAll('input[data-f="1"][data-ex]').forEach(r=>{if(r.value==='')return;const n=r.dataset.ex,i=+r.dataset.i,k=view.querySelector(`input[data-f="0"][data-i="${i}"][data-ex="${CSS.escape(n)}"]`);(ex[n]=ex[n]||[])[i]=[k?k.value:'',r.value]});for(const k in ex)ex[k]=ex[k].filter(Boolean);if(!Object.keys(ex).length)return;TL.push({d:Date.now(),day:tday,ex});TD[tday]={};tsave();render()}
+if(a=='tsave'){const ex={};view.querySelectorAll('input[data-f="1"][data-ex]').forEach(r=>{if(r.value==='')return;const n=r.dataset.ex,i=+r.dataset.i,k=view.querySelector(`input[data-f="0"][data-i="${i}"][data-ex="${CSS.escape(n)}"]`);(ex[n]=ex[n]||[])[i]=[k?k.value:'',r.value]});for(const k in ex)ex[k]=ex[k].filter(Boolean);if(!Object.keys(ex).length)return;TL.push({d:dts(),day:tday,ex});TD[tday]={};tsave();render()}
 if(a=='pr'){PR[dk()]=Math.max(0,(PR[dk()]||0)+ +v);tsave();render()}
 if(a=='kc'){KC[dk()]=Math.max(0,(KC[dk()]||0)+ +v);tsave();render()}
 if(a=='stsave'){STP[dk()]=parseInt(document.getElementById('stp').value.replace(/\D/g,''))||0;tsave();render()}
@@ -668,7 +679,7 @@ if(a=='pu'){PU[dk()]=Math.max(0,(PU[dk()]||0)+ +v);tsave();render()}
 if(a=='sup'){const l=SD[dk()]=SD[dk()]||[];const i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);tsave();render()}
 if(a=='supdel'){SUP=SUP.filter(x=>x.id!=v);tsave();render()}
 if(a=='supadd'){const n=document.getElementById('sn').value.trim();if(!n)return;SUP.push({id:Date.now().toString(36),name:n,dose:document.getElementById('sdz').value.trim()});tsave();render()}
-if(a=='wadd'){const kg=parseFloat(document.getElementById('wkg').value.replace(',','.'));if(!(kg>30&&kg<300))return;TW.push({d:Date.now(),kg});tsave();render()}});
+if(a=='wadd'){const kg=parseFloat(document.getElementById('wkg').value.replace(',','.'));if(!(kg>30&&kg<300))return;TW.push({d:dts(),kg});tsave();render()}});
 const SUBJ=[['mat','Matematika 1'],['fiz','Fizika'],['meh','Mehanika 1'],['eng','Engleski 1'],['kgg','Konstruktivna grafika sa geometrijom'],['prog','Programiranje'],['men','Inženjerski menadžment']];
 const SN=id=>(SUBJ.find(x=>x[0]==id)||[0,'Ostalo'])[1];
 const SS=id=>({mat:'Mat 1',fiz:'Fizika',meh:'Meh 1',eng:'Eng 1',kgg:'KGG',prog:'Prog',men:'Menadžment'})[id]||'Ostalo';
@@ -840,16 +851,16 @@ const yProg=b=>{const s=yM(b.s),e=yM(b.e),len=(e-s+1440)%1440||1,el=(yNow()-s+14
 const yDur=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
 const yHabOn=(id,k)=>(YHD[k]||[]).includes(id)||(id=='kor'&&(STP[k]||0)>=10000);
 const yStreak=id=>{let n=0;for(let i=yHabOn(id,yKey(0))?0:1;i<400;i++){if(yHabOn(id,yKey(-i)))n++;else break}return n};
-const yScore=P=>{const k=dk(),bl=P.filter(b=>b.c!='san'&&b.c!='put'),dn=YDN[k]||[],bd=bl.length?bl.filter(b=>dn.includes(b.k)).length/bl.length:0,hb=YHB.length?YHB.filter(h=>yHabOn(h.id,k)).length/YHB.length:0,t0=tot(k),pr=Math.min(1,t0.pr/220),sp=SUP.length?Math.min(1,(SD[k]||[]).length/SUP.length):0,trn=yTr(0)?(yTrDone()?1:0):Math.min(1,(STP[k]||0)/10000);
+const yScore=P=>{const k=dk(),bl=P.filter(b=>b.c!='san'&&b.c!='put'),dn=YDN[k]||[],bd=bl.length?bl.filter(b=>dn.includes(b.k)).length/bl.length:0,hb=YHB.length?YHB.filter(h=>yHabOn(h.id,k)).length/YHB.length:0,t0=tot(k),pr=Math.min(1,t0.pr/220),sp=SUP.length?Math.min(1,(SD[k]||[]).length/SUP.length):0,trn=yTr(DOFF)?(yTrDone()?1:0):Math.min(1,(STP[k]||0)/10000);
 return Math.round(100*(bd*.35+hb*.2+pr*.2+sp*.1+trn*.15))};
 const yTasks=()=>{const k=dk(),t0=d0(Date.now());return YTK.filter(t=>(!t.done&&new Date(t.d).getTime()<=t0)||t.done==k).sort((a,b)=>(!!a.done-!!b.done)||(!!b.p-!!a.p)||a.id.localeCompare(b.id))};
 const yMood=['😣','😕','😐','🙂','😄'];
-const dayOS=()=>{const k=dk(),P=yPlan(0),[cur,nx]=yCur(P),dn=YDN[k]||[],sh=yShift(0),sc=yScore(P),t0=tot(k),st=STP[k]||0,sd=SD[k]||[],tr=yTr(0),rv=YRV[k]||{},n=yNow();
+const dayOS=()=>{const k=dk(),P=yPlan(0),[cur,nx]=yCur(P),dn=YDN[k]||[],sh=yShift(0),sc=yScore(DOFF?yPlan(DOFF):P),t0=tot(k),st=STP[k]||0,sd=SD[k]||[],tr=yTr(DOFF),rv=YRV[k]||{},n=yNow();
 YSC[k]=sc;sv('bambi.d.score',YSC);
 const ex=UE.filter(x=>daysTo(x.d)>=0).sort((a,b)=>a.d.localeCompare(b.d)),ob=UO.filter(x=>!x.done&&x.d&&daysTo(x.d)<=21).sort((a,b)=>a.d.localeCompare(b.d)),nxE=ex[0];
 const C=2*Math.PI*40,ring=`<div class="scr" role="img" aria-label="Skor dana ${sc} od 100"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sc/100)}"/></svg><b><span>${sc}<small>skor dana</small></span></b></div>`;
 const shB=(off)=>{const s=yShift(off),set=YSH[yKey(off)]!=null;return `<div class="shf" role="group" aria-label="Smena">${[['1','1. smena','6–14'],['2','2. smena','14–22'],['0','Slobodan','']].map(([v,t,h])=>`<button class="${s==v?'on':''}" data-a="d_sh" data-v="${v}" data-o="${off}" aria-pressed="${s==v}">${t}${h?' <small style="opacity:.75">'+h+'</small>':''}</button>`).join('')}</div>${!set&&s?`<div class="mute" style="margin-top:4px">Pretpostavio sam po prethodnim danima, promeni ako nije tako.</div>`:''}`};
-let o='<div class="dos">';
+let o='<div class="dos">'+dayBar();
 // NOW
 o+=`<div class="card">${sh==null?'<h2>Koja smena danas?</h2>':''}${shB(0)}<div class="nowc" style="margin-top:16px"><div>`;
 if(cur){o+=`<div class="lbl">Sada</div><div class="nt">${esc(cur.t)}</div><div class="mute">${cur.s}–${cur.e} · još ${yDur(yLeft(cur))}</div><div class="bar" style="--cc:${YC[cur.c]}"><i style="width:${Math.round(yProg(cur)*100)}%"></i></div>`}
