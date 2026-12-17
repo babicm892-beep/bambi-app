@@ -19,7 +19,7 @@ let applied=false;
 async function sync(){if(!on()||!sess||busy)return;if(!navigator.onLine){emit('offline');return}busy=true;emit('sync');
  try{
   // 1) povuci sve (malo podataka)
-  const rows=await api('GET','?select=k,v,updated_at');const remote={};rows.forEach(r=>remote[r.k]=r);
+  const rows=await api('GET','?select=k,v,updated_at&k=like.bambi.*');const remote={};rows.forEach(r=>remote[r.k]=r);
   const first=!g('done1');
   for(const r of rows){const m=meta[r.k];if(m===r.updated_at)continue;
     if(dirty[r.k]&&!first)continue; // lokalna izmena pobeđuje, šalje se gore
