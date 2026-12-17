@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BAMBI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbf8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0b10" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<script src="../config.js"></script>
+<script src="../sync.js"></script>
+<title>BAMBI</title>
+<meta name="claude:search" content="Lični planer dana BAMBI: vremenska linija dana sa fiksnim smenama na poslu i obavezama koje korisnik sam ubacuje iz biblioteke (predavanje, učenje, trening, auto škola). Minimalistički izgled u Apple stilu sa malim lanetom kao maskotom, pregled nedelje i statistika. Daily planner, time blocking app similar to Structured.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8fb,#0d0b10);--card:light-dark(#fff,#1d1a21);--card2:light-dark(#f5f0f5,#2b2730);
+--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#86868b,#98989d);--line:light-dark(#e5e5ea,#38383a);
+--acc:#f4a7c0;--acci:#4a2233;--red:#ff6b81}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+.wrap{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
+header{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
+header h1{font-size:34px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+header p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.fawn{width:100px;height:100px;flex:none}
+header .bub{background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:0 2px 12px rgb(180 120 150/.08);position:relative}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.days button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:14px;min-height:62px}
+.days small{font-size:12px;color:var(--mute);font-weight:600}
+.days b{font-size:18px;font-weight:600;width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.days i{width:5px;height:5px;border-radius:50%;background:transparent}
+.days .today b{color:#e0789b}
+.days .sel b{background:var(--acc);color:var(--acci)}
+.days .has i{background:var(--mute)}
+.card{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 12px rgb(180 120 150/.07)}
+.shift{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.shift h3{margin:0;font-size:15px;font-weight:600}
+.shift p{margin:0;color:var(--mute);font-size:14px}
+.pill{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card2);min-height:36px}
+.inbox{margin-bottom:12px}
+.inbox h3,.sec h2{font-size:13px;color:var(--mute);font-weight:600;margin:0 0 8px}
+.chipt{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:14px;background:var(--card2);margin-top:6px;text-align:start;min-height:48px}
+.chipt .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.chipt span{flex:1}
+.chipt em{font-style:normal;font-size:13px;color:var(--mute)}
+
+.tl{background:var(--card);border-radius:24px;padding:14px 12px;box-shadow:0 2px 12px rgb(180 120 150/.07)}
+.it{display:grid;grid-template-columns:46px 56px minmax(0,1fr) 40px;gap:0 10px;align-items:start;width:100%;text-align:start;position:relative}
+.it .t{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:4px;text-align:end}
+.cap{width:56px;border-radius:28px;display:flex;justify-content:center;padding-top:15px;position:relative;z-index:1}
+.cap svg{width:24px;height:24px}
+.it .tx{padding-top:3px;text-align:start;width:100%}
+.it .tx b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.it .tx small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ck{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--c);margin-top:6px;display:grid;place-items:center}
+.ck svg{width:16px;height:16px;opacity:0}
+.it.done .ck{background:var(--c)}.it.done .ck svg{opacity:1}
+.it.done .tx b{text-decoration:line-through;color:var(--mute)}
+.it.miss .tx small{color:var(--red)}
+.gap{display:grid;grid-template-columns:46px 56px minmax(0,1fr);gap:0 10px;min-height:34px;align-items:center}
+.gap i{justify-self:center;width:0;height:100%;border-left:2.5px dotted var(--line)}
+.gap span{font-size:13px;color:var(--mute)}
+.gap.nw span{color:var(--red);font-weight:600}
+.gap.nw i{border-left-color:var(--red)}
+
+.hr{position:relative;height:var(--h);border-top:1px solid var(--line);margin-left:52px}
+.hr:first-child{border-top-color:transparent}
+.hr span{position:absolute;left:-46px;top:-9px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.blocks{position:absolute;left:58px;right:10px;top:8px;bottom:8px}
+.blk{position:absolute;border-radius:12px;padding:6px 10px;overflow:hidden;text-align:start;display:flex;gap:8px;align-items:flex-start;border:1.5px solid transparent;transition:transform .15s}
+.blk:active{transform:scale(.98)}
+.ic{color:#3b2b3a}
+.blk .ic svg{width:15px;height:15px}
+.blk b{display:block;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk small{display:block;font-size:12px;opacity:.75;white-space:nowrap}
+.blk.done{opacity:.55}.blk.done b{text-decoration:line-through}
+.blk.miss{border-style:dashed;border-color:var(--red)}
+.blk.fix{cursor:default}
+.blk .lock{margin-left:auto;opacity:.6;width:14px;flex:none}
+.now{position:absolute;left:52px;right:0;height:2px;background:var(--red);z-index:3}
+.now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.fab{position:fixed;right:max(20px,calc(50% - 300px));bottom:calc(env(safe-area-inset-bottom) + 86px);width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--acci);display:grid;place-items:center;box-shadow:0 8px 24px rgb(244 167 192/.55);z-index:20}
+.fab svg{width:26px;height:26px}
+nav{position:fixed;inset:auto 0 0;z-index:15;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 7px;color:var(--mute);font-size:11px;font-weight:600;min-height:56px}
+nav svg{width:24px;height:24px}
+nav [aria-current]{color:#e0789b}
+.view{display:none}.view.on{display:block}
+.sec{margin-bottom:18px}
+.wk{display:grid;gap:8px}
+.wr{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:12px;text-align:start;min-height:60px}
+.wr .dn b{display:block;font-size:15px}.wr .dn small{color:var(--mute);font-size:12px}
+.wr.today{outline:2px solid var(--acc)}
+.wr,.stat,.set{box-shadow:0 2px 12px rgb(180 120 150/.07)}
+.bar{position:relative;height:22px;border-radius:7px;background:var(--card2);overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:5px}
+.wr .ct{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:end;min-width:34px}
+.big{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.statg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border-radius:20px;padding:16px}
+.stat p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.stat.hero{grid-column:1/-1;display:flex;align-items:center;gap:16px}
+.cb{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:8px 0;font-size:15px}
+.cb .bar{height:12px}
+.cb b{text-align:end;font-variant-numeric:tabular-nums}
+.set{background:var(--card);border-radius:20px;padding:4px 16px;margin-bottom:18px}
+.set .r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);min-height:52px;flex-wrap:wrap}
+.set .r:first-child{border-top:0}
+.seg{display:inline-flex;background:var(--card2);border-radius:10px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg button{padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;min-height:36px}
+.seg button.on{background:var(--acc);color:var(--acci)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.opt{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--card2);font-size:14px;min-height:36px}
+.opt.on{background:var(--acc);color:var(--acci)}
+.opt.add{border:1.5px dashed var(--line);background:none;color:var(--mute)}
+.opt .x{opacity:.5;font-size:16px;padding-left:4px}
+input[type=text],input[type=time],select{font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:var(--card2);min-height:44px;width:100%}
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 20px);max-height:90vh;overflow-y:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h2{font-size:22px;margin:0 0 14px}
+.sheet label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:var(--card);font-size:13px;font-weight:600;border:2px solid transparent;min-height:84px}
+.cat .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center}
+.cat .ic svg{width:20px;height:20px}
+.cat.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{display:block;width:100%;padding:14px;border-radius:16px;background:var(--acc);color:var(--acci);font-weight:600;font-size:17px;margin-top:18px;min-height:50px}
+.btn.ghost{background:var(--card);color:var(--ink);margin-top:8px}
+.btn.del{background:none;color:var(--red);margin-top:4px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.empty{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:15px;padding:6px 4px 12px}
+.empty svg{width:56px;height:56px;flex:none}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:18px 0 0}
+
+/* animacije */
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes cheer{0%,100%{transform:none}12%,38%{transform:translateY(-4px) scale(1.06)}25%{transform:translateY(0) scale(1)}50%,76%{transform:translateY(-4px) scale(1.06)}63%{transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(255 107 129/.55)}100%{box-shadow:0 0 0 9px rgb(255 107 129/0)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(var(--r));opacity:0}}
+.view.on{animation:fadeup .35s cubic-bezier(.2,.8,.2,1)}
+header .fawn{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+header .fawn.cheer{animation:cheer 1.6s ease-in-out}
+header .fawn .pB{opacity:0}
+header .fawn.cheer .pA{animation:pA 1.6s steps(1) both}
+header .fawn.cheer .pB{animation:pB 1.6s steps(1) both}
+@keyframes pA{0%{opacity:1}12%{opacity:0}38%{opacity:1}50%{opacity:0}76%{opacity:1}}
+@keyframes pB{0%{opacity:0}12%{opacity:1}38%{opacity:0}50%{opacity:1}76%{opacity:0}}
+
+.anim .it,.anim .gap,.wr,.stat,.chipt,.cb{animation:fadeup .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*50ms)}
+.bar i{transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*50ms + 150ms)}
+.scrim.on{animation:fade .2s ease}
+.days b{transition:background .25s,color .25s,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.days .sel b{transform:scale(1.1)}
+.cap,.ck,.cat,.opt,.pill,.btn,.chipt,.wr,.days button,nav button,.fab{transition:transform .18s cubic-bezier(.3,1.5,.5,1),background .2s,opacity .3s,filter .3s}
+.cap:active,.ck:active,.cat:active,.opt:active,.pill:active,.btn:active,.chipt:active,.wr:active,.days button:active,nav button:active{transform:scale(.94)}
+.fab:active{transform:scale(.9)}
+body.sh .fab{transform:rotate(45deg)}
+.ck.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.ck svg{transition:opacity .2s}
+.it.done .cap{filter:saturate(.55);opacity:.6}
+.gap.nw span:last-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px;animation:pulse 1.8s infinite}
+nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.cf{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:60;animation:fly .75s cubic-bezier(.2,.8,.3,1) forwards}
+.cf.h{border-radius:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="fawnBody" viewBox="0 0 120 120">
+ <ellipse cx="60" cy="115" rx="34" ry="4" fill="currentColor" opacity=".08"/>
+ <path d="M47 92l-6 21M73 92l6 21" stroke="#8a5a34" stroke-width="9" stroke-linecap="round"/>
+ <path d="M44 90h32l2 8H42z" fill="#b9a6ff"/>
+ <path d="M30 62c4-6 14-9 30-9s26 3 30 9l-8 30H38z" fill="#c8844e"/>
+ <path d="M44 63c4 5 11 6 16 2 5 4 12 3 16-2M60 66v22M51 74h-6M69 74h6M51 81h-5M69 81h5" stroke="#8a5a34" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ <path d="M34 12c-12-4-20 2-21 9 9 3 17 1 23-3z" fill="#c8844e"/><path d="M31 15c-7-1-11 2-13 5 6 1 11 0 14-2z" fill="#f2c9a8"/>
+ <path d="M86 12c12-4 20 2 21 9-9 3-17 1-23-3z" fill="#c8844e"/><path d="M89 15c7-1 11 2 13 5-6 1-11 0-14-2z" fill="#f2c9a8"/>
+ <path d="M60 2c14 0 24 10 24 23 0 11-6 18-13 23-3 2-7 3-11 3s-8-1-11-3c-7-5-13-12-13-23C36 12 46 2 60 2z" fill="#d6935c"/>
+ <path d="M37 15c14-5 32-5 46 0v6c-14-5-32-5-46 0z" fill="#ffb3c9"/>
+ <path d="M82 17l9 4-3 7M84 19l5 9" stroke="#ffb3c9" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M60 26c7 0 12 5 12 12 0 6-5 12-12 12s-12-6-12-12c0-7 5-12 12-12z" fill="#f6e3cf"/>
+ <ellipse cx="60" cy="38" rx="4.2" ry="3" fill="#3b2617"/>
+ <ellipse cx="48" cy="28" rx="6" ry="6.5" fill="#2b1b10"/><ellipse cx="72" cy="28" rx="6" ry="6.5" fill="#2b1b10"/>
+ <circle cx="50" cy="25.5" r="2.4" fill="#fff"/><circle cx="74" cy="25.5" r="2.4" fill="#fff"/>
+ <path d="M41 18.5l11 2.5M79 18.5l-11 2.5" stroke="#3b2617" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M55 43q5 4 10 0" stroke="#3b2617" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+ <ellipse cx="41" cy="36" rx="4.5" ry="3" fill="#ff8fab" opacity=".5"/><ellipse cx="79" cy="36" rx="4.5" ry="3" fill="#ff8fab" opacity=".5"/>
+ <path d="M52 51h16l-2 4h-12z" fill="#d6935c"/><circle cx="37" cy="66" r="1.8" fill="#fff" opacity=".8"/><circle cx="83" cy="66" r="1.8" fill="#fff" opacity=".8"/><circle cx="41" cy="70" r="1.3" fill="#fff" opacity=".8"/><circle cx="79" cy="70" r="1.3" fill="#fff" opacity=".8"/>
+</symbol>
+<symbol id="fawnArms" viewBox="0 0 120 120">
+ <path d="M30 62c-9 2-14 9-13 17 1 6 6 9 11 7l6-3" fill="#d6935c"/>
+ <path d="M90 62c9 2 14 9 13 17-1 6-6 9-11 7l-6-3" fill="#d6935c"/>
+ <path d="M20 72q4-6 10-4M100 72q-4-6-10-4" stroke="#8a5a34" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+ <rect x="16" y="83" width="24" height="4" rx="2" fill="#7a7f94"/><rect x="13" y="77" width="7" height="16" rx="2.5" fill="#9fc3ff"/><rect x="36" y="77" width="7" height="16" rx="2.5" fill="#9fc3ff"/><circle cx="28" cy="85" r="5.5" fill="#c8844e"/><rect x="80" y="83" width="24" height="4" rx="2" fill="#7a7f94"/><rect x="77" y="77" width="7" height="16" rx="2.5" fill="#9fc3ff"/><rect x="100" y="77" width="7" height="16" rx="2.5" fill="#9fc3ff"/><circle cx="92" cy="85" r="5.5" fill="#c8844e"/></symbol>
+<symbol id="fawnCurl" viewBox="0 0 120 120"><g><path d="M32 61L15 67" stroke="#c8844e" stroke-width="12" stroke-linecap="round"/><ellipse cx="24" cy="58" rx="8" ry="6.5" fill="#d6935c"/><path d="M18 60q6-6 12-2" stroke="#8a5a34" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15 67L17 46" stroke="#d6935c" stroke-width="10" stroke-linecap="round"/><rect x="5" y="41" width="24" height="4" rx="2" fill="#7a7f94"/><rect x="2" y="35" width="7" height="16" rx="2.5" fill="#9fc3ff"/><rect x="25" y="35" width="7" height="16" rx="2.5" fill="#9fc3ff"/><circle cx="17" cy="43" r="5.5" fill="#c8844e"/></g><g transform="translate(120 0) scale(-1 1)"><path d="M32 61L15 67" stroke="#c8844e" stroke-width="12" stroke-linecap="round"/><ellipse cx="24" cy="58" rx="8" ry="6.5" fill="#d6935c"/><path d="M18 60q6-6 12-2" stroke="#8a5a34" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15 67L17 46" stroke="#d6935c" stroke-width="10" stroke-linecap="round"/><rect x="5" y="41" width="24" height="4" rx="2" fill="#7a7f94"/><rect x="2" y="35" width="7" height="16" rx="2.5" fill="#9fc3ff"/><rect x="25" y="35" width="7" height="16" rx="2.5" fill="#9fc3ff"/><circle cx="17" cy="43" r="5.5" fill="#c8844e"/></g></symbol>
+<symbol id="fawn" viewBox="0 0 120 120"><use href="#fawnBody"/><use href="#fawnArms"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h18v11H3zM8 8V5h8v3M3 13h18"/></symbol>
+  <symbol id="i-lect" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-study" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></symbol>
+  <symbol id="i-gym" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 16V11l2-5h10l2 5v5zM3 16h18M7 16v2M17 16v2M5 11h14"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="n-day" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h10M4 18h13"/></symbol>
+  <symbol id="n-week" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="n-stat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 20V12M12 20V5M19 20v-9"/></symbol>
+  <symbol id="n-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+ </defs>
+</svg>
+
+<div class="wrap">
+ <header>
+  <svg class="fawn" viewBox="0 0 120 120" aria-hidden="true"><use href="#fawnBody"/><g class="pA"><use href="#fawnArms"/></g><g class="pB"><use href="#fawnCurl"/></g></svg>
+  <div><h1 id="hTitle">Danas</h1><p id="hSub">Učitavam…</p></div>
+ </header>
+
+ <section class="view on" id="v-day">
+  <div class="days" id="days"></div>
+  <div class="card shift" id="shift"></div>
+  <div class="card inbox" id="inbox"></div>
+  <div class="tl" id="tl"></div>
+ </section>
+
+ <section class="view" id="v-week">
+  <div class="sec"><h2 id="wkT">Ova nedelja</h2><div class="wk" id="wk"></div></div>
+  <div class="seg" id="wkNav"><button data-w="-1">Prethodna</button><button data-w="0" class="on">Ova</button><button data-w="1">Sledeća</button></div>
+ </section>
+
+ <section class="view" id="v-stat">
+  <div class="statg" id="stats"></div>
+  <div class="sec"><h2>Urađeno ove nedelje po kategoriji</h2><div class="card" id="catbars"></div></div>
+ </section>
+
+ <section class="view" id="v-set">
+  <div class="sec"><h2>Posao</h2><div class="set">
+   <div class="r"><span>Ove nedelje radim</span><div class="seg" id="sAnchor"><button data-s="1">Prva smena</button><button data-s="2">Druga smena</button></div></div>
+   <div class="r"><span>Radni dani</span><div class="seg" id="sDays"></div></div>
+   <div class="r"><span style="color:var(--mute);font-size:14px">Prva 06:00–14:00 · Druga 13:45–21:45 · smenjuju se svake nedelje</span></div>
+  </div></div>
+  <div class="sec"><h2>Biblioteka obaveza</h2><div class="set" id="sLib"></div></div>
+  <div class="sec"><h2>Podsetnik</h2><div class="set">
+   <div class="r"><span>Podseti me da uđem u aplikaciju</span><div class="seg" id="sRem"><button data-r="0">Isklj.</button><button data-r="2">2 h</button><button data-r="3">3 h</button><button data-r="4">4 h</button></div></div>
+   <div class="r"><span class="hint" style="margin:0">Automatska obaveštenja na svaka 3 sata stižu u sledećoj verziji. Za sada se čuva podešavanje.</span></div>
+  </div></div>
+  <div class="sec"><h2>Nalog i sinhronizacija</h2><div class="set" id="sAcc"></div></div>
+  <div class="sec"><h2>Podaci</h2><div class="set">
+   <div class="r"><span>Obriši sve</span><button class="pill" id="sReset" style="color:var(--red)">Obriši</button></div>
+  </div></div>
+ </section>
+</div>
+
+<button class="fab" id="fab" aria-label="Dodaj obavezu"><svg><use href="#i-plus"/></svg></button>
+
+<nav id="nav">
+ <button data-v="day" aria-current="page"><svg><use href="#n-day"/></svg>Dan</button>
+ <button data-v="week"><svg><use href="#n-week"/></svg>Nedelja</button>
+ <button data-v="stat"><svg><use href="#n-stat"/></svg>Statistika</button>
+ <button data-v="set"><svg><use href="#n-set"/></svg>Podešavanja</button>
+</nav>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const KEY='bambi.dan.v2';
+const CATS={
+ posao:{n:'Posao',c:'#9fc3ff',i:'i-work'},
+ pred:{n:'Predavanje',c:'#c9b3ff',i:'i-lect',q:'Predmet'},
+ uci:{n:'Učenje',c:'#9fe3c9',i:'i-study',q:'Predmet'},
+ trening:{n:'Trening',c:'#ffb3a3',i:'i-gym',q:'Split'},
+ auto:{n:'Auto škola',c:'#ffd98f',i:'i-car',q:'Vrsta'},
+ ostalo:{n:'Ostalo',c:'#ffbfd9',i:'i-star',q:'Šta'}
+};
+const DEF={
+ v:2,anchor:null,anchorS:1,work:[1,2,3,4,5],rem:3,ov:{},wd:{},tasks:[],
+ lib:{
+  pred:{o:['Matematika 1','Konstruktivna grafika sa geometrijom','Programiranje','Inženjerski menadžment','Mehanika 1','Engleski 1','Fizika'],d:90,big:false},
+  uci:{o:['Matematika 1','Konstruktivna grafika sa geometrijom','Programiranje','Inženjerski menadžment','Mehanika 1','Engleski 1','Fizika'],d:90,big:true},
+  trening:{o:['Push','Pull','Legs','Upper','Lower','Full body','Kardio'],d:75,big:false},
+  auto:{o:['Teorija','Vožnja'],d:60,big:true},
+  ostalo:{o:['Kupovina','Šetnja','Čišćenje'],d:30,big:false}
+ }
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return add(x,-((x.getDay()+6)%7))};
+const tm=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const ts=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const DN=['Ned','Pon','Uto','Sre','Čet','Pet','Sub'];
+const DL=['Nedelja','Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota'];
+const MN=['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'];
+const H0=5,H1=24,PH=64;
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==2)S=structuredClone(DEF);S.wd=S.wd||{};
+['pred','uci'].forEach(c=>{const o=S.lib[c].o,i=o.indexOf('Engleski');if(i>=0)o[i]='Engleski 1'});S.tasks.forEach(x=>{if(x.o==='Engleski')x.o='Engleski 1'});
+const today=()=>dk(new Date());
+if(!S.anchor)S.anchor=dk(mon(new Date()));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let sel=today(),view='day',wOff=0,A=true;
+
+/* smene */
+function shiftOf(k){
+ const o=S.ov[k];
+ if(o){if(o.t==='s')return null;if(o.t==='1')return{n:'Prva smena',s:360,e:840,m:1};if(o.t==='2')return{n:'Druga smena',s:825,e:1305,m:1};return{n:'Smena (ručno)',s:tm(o.s),e:tm(o.e),m:1}}
+ const d=pd(k);if(!S.work.includes(d.getDay()))return null;
+ const w=Math.round((mon(d)-pd(S.anchor))/6048e5);
+ const first=(((w%2)+2)%2===0)===(S.anchorS===1);
+ return first?{n:'Prva smena',s:360,e:840}:{n:'Druga smena',s:825,e:1305};
+}
+
+/* prenos: velike nedovršene idu na danas, male ostaju kao nedovršene */
+function carry(){
+ const t=today();
+ S.tasks.forEach(x=>{if(x.d<t&&!x.done&&!x.miss){if(x.big){x.from=x.from||x.d;x.d=t;x.st=null}else x.miss=true}});
+ save();
+}
+const dayTasks=k=>S.tasks.filter(x=>x.d===k);
+const label=x=>CATS[x.c].n+(x.o?' · '+x.o:'');
+const icon=(c,sz)=>`<span class="ic" style="background:${CATS[c].c}"><svg><use href="#${CATS[c].i}"/></svg></span>`;
+
+/* zaglavlje */
+function head(){
+ const d=pd(sel),t=today(),h=new Date().getHours();
+ const g=h<12?'Dobro jutro':h<18?'Dobar dan':'Dobro veče';
+ if(view==='day'){
+  $('hTitle').textContent=sel===t?'Danas':sel===dk(add(new Date(),1))?'Sutra':DL[d.getDay()];
+  const next=sel===t?nextItem():null;
+  $('hSub').textContent=sel===t?(g+(next?' · sledeće: '+next:' · slobodno do kraja dana')):(d.getDate()+'. '+MN[d.getMonth()]);
+ }else{
+  $('hTitle').textContent={week:'Nedelja',stat:'Statistika',set:'Podešavanja'}[view];
+  $('hSub').textContent=g+', Bambi';
+ }
+}
+function nextItem(){
+ const n=new Date(),m=n.getHours()*60+n.getMinutes(),k=today();
+ const it=[];const sh=shiftOf(k);if(sh&&sh.s>m)it.push([sh.s,'posao u '+ts(sh.s)]);
+ dayTasks(k).forEach(x=>{if(x.st!=null&&!x.done&&x.st>m)it.push([x.st,CATS[x.c].n.toLowerCase()+' u '+ts(x.st)])});
+ it.sort((a,b)=>a[0]-b[0]);return it[0]&&it[0][1];
+}
+
+/* dan */
+function rDays(){
+ const m=mon(pd(sel)),t=today();
+ $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=add(m,i),k=dk(d);
+  return `<button data-k="${k}" class="${k===sel?'sel ':''}${k===t?'today ':''}${dayTasks(k).length||shiftOf(k)?'has':''}" aria-label="${DL[d.getDay()]} ${d.getDate()}."><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><i></i></button>`}).join('');
+}
+function rShift(){
+ const sh=shiftOf(sel);
+ $('shift').innerHTML=`<div><h3>${sh?esc(sh.n):'Slobodan dan'}</h3><p>${sh?ts(sh.s)+'–'+ts(sh.e)+(sh.m?' · promenjeno ručno':' · po rasporedu'):'Nema posla danas'}</p></div><button class="pill" id="chShift">Promeni</button>`;
+}
+function rInbox(){
+ const l=dayTasks(sel).filter(x=>x.st==null);
+ const el=$('inbox');
+ if(!l.length){el.style.display='none';return}
+ el.style.display='';
+ el.innerHTML=`<h3>Bez vremena · ubaci u dan</h3>`+l.map(x=>`<button class="chipt" data-id="${x.id}"><span class="dot" style="background:${CATS[x.c].c}"></span><span>${esc(label(x))}</span><em>${x.from?'prebačeno':x.dur+' min'}</em></button>`).join('');
+}
+function lanes(items){
+ items.sort((a,b)=>a.s-b.s);const ends=[];
+ items.forEach(it=>{let l=ends.findIndex(e=>e<=it.s);if(l<0){l=ends.length;ends.push(0)}ends[l]=it.e;it.l=l});
+ items.forEach(it=>{it.n=Math.max(...items.filter(o=>o.s<it.e&&o.e>it.s).map(o=>o.l))+1});
+ return items;
+}
+function rTl(){
+ const items=[];const sh=shiftOf(sel);
+ if(sh)items.push({s:sh.s,e:sh.e,fix:1,c:'posao',t:sh.n});
+ dayTasks(sel).filter(x=>x.st!=null).forEach(x=>items.push({s:x.st,e:x.st+x.dur,x,c:x.c,t:label(x)}));
+ items.sort((a,b)=>a.s-b.s);
+ const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+ const isT=sel===today(),n=new Date(),nm=n.getHours()*60+n.getMinutes();
+ let out='',last=null,nowDone=!isT,idx=0;
+ const nowRow=()=>{nowDone=true;return `<div class="gap nw" id="nowRow"><span></span><i></i><span>Sada · ${ts(nm)}</span></div>`};
+ items.forEach(it=>{
+  if(!nowDone&&nm<it.s)out+=nowRow();
+  if(last!=null&&it.s-last>=30)out+=`<div class="gap"><span></span><i></i><span>Slobodno ${dur(it.s-last)}</span></div>`;
+  else if(last!=null)out+=`<div class="gap" style="min-height:14px"><span></span><i></i><span></span></div>`;
+  const h=Math.max(58,Math.min(220,(it.e-it.s)/60*30)),cc=CATS[it.c].c,x=it.x;
+  const cls='it'+((x?x.done:S.wd[sel])?' done':'')+(x&&x.miss?' miss':'');
+  out+=`<div class="${cls}" style="--c:${cc};--i:${idx++}"><span class="t">${ts(it.s)}</span><button class="cap ic" ${x?`data-id="${x.id}"`:'data-fix="1"'} style="height:${h}px;background:${cc}" aria-label="${esc(it.t)}"><svg><use href="#${CATS[it.c].i}"/></svg></button><button class="tx" ${x?`data-id="${x.id}"`:'data-fix="1"'}><b>${esc(it.t)}</b><small>${ts(it.s)}–${ts(it.e)} (${dur(it.e-it.s)})${x&&x.big?' · velika':''}${x&&x.miss?' · nedovršeno':''}${it.fix?' · fiksno':''}</small></button>${x?`<button class="ck" data-ck="${x.id}" aria-label="Označi kao urađeno"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#3b2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:`<button class="ck" data-wk="1" aria-label="Označi smenu kao odrađenu"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#3b2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}</div>`;
+  if(!nowDone&&nm<it.e&&nm>=it.s)nowDone=true;
+  last=Math.max(last??0,it.e);
+ });
+ if(!nowDone)out+=nowRow();
+ if(!items.length)out=`<div class="empty"><svg aria-hidden="true"><use href="#fawn"/></svg>Dan je prazan. Dodaj nešto na +, ili se samo odmori.</div>`;
+ $('tl').innerHTML=out;$('tl').classList.toggle('anim',A);A=false;
+}
+function rDay(){rDays();rShift();rInbox();rTl();head()}
+
+/* nedelja */
+function rWeek(){
+ const m=add(mon(new Date()),wOff*7),t=today();
+ $('wkT').textContent=wOff===0?'Ova nedelja':(m.getDate()+'. '+MN[m.getMonth()]+' – '+add(m,6).getDate()+'. '+MN[add(m,6).getMonth()]);
+ const span=(H1-H0)*60,pos=v=>Math.min(100,Math.max(0,(v-H0*60)/span*100));
+ $('wk').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=add(m,i),k=dk(d),sh=shiftOf(k),ts_=dayTasks(k);
+  const segs=(sh?[{s:sh.s,e:sh.e,c:'posao'}]:[]).concat(ts_.filter(x=>x.st!=null).map(x=>({s:x.st,e:x.st+x.dur,c:x.c,o:x.done?1:.55})));
+  const done=ts_.filter(x=>x.done).length;
+  return `<button class="wr${k===t?' today':''}" style="--i:${i}" data-k="${k}"><span class="dn"><b>${DN[d.getDay()]} ${d.getDate()}.</b><small>${sh?(sh.s<600?'Prva':'Druga'):'Slobodan'}</small></span><span class="bar">${segs.map(s=>`<i style="left:${pos(s.s)}%;width:${pos(s.e)-pos(s.s)}%;background:${CATS[s.c].c};opacity:${s.o||1}"></i>`).join('')}</span><span class="ct">${ts_.length?done+'/'+ts_.length:'—'}</span></button>`}).join('');
+ head();
+}
+
+/* statistika */
+function rStat(){
+ const M=mon(new Date()),m=dk(M),e=dk(add(M,7));
+ const w=S.tasks.filter(x=>(x.done?x.dd||x.d:x.d)>=m&&(x.done?x.dd||x.d:x.d)<e);
+ const done=w.filter(x=>x.done),miss=S.tasks.filter(x=>x.miss&&x.d>=m&&x.d<e).length;
+ const wdays=[0,1,2,3,4,5,6].map(i=>dk(add(M,i))).filter(k=>shiftOf(k));
+ const wdone=wdays.filter(k=>S.wd[k]).length;
+ const tot=w.length+wdays.length,dn=done.length+wdone;
+ const pct=tot?Math.round(dn/tot*100):0;
+ const P=(d,t)=>t?Math.round(d/t*100)+'%':'—';
+ const gT=w.filter(x=>x.c==='trening'),gD=gT.filter(x=>x.done).length;
+ const oT=w.filter(x=>x.c!=='trening'),oD=oT.filter(x=>x.done).length;
+ $('stats').innerHTML=`
+  <div class="stat hero"><svg class="fawn" aria-hidden="true"><use href="#fawn"/></svg><div><div class="big">${pct}%</div><p>ukupno urađeno ove nedelje (${dn} od ${tot})</p></div></div>
+  <div class="stat"><div class="big" style="color:#f08a74">${P(gD,gT.length)}</div><p>treninzi · ${gD} od ${gT.length}</p></div>
+  <div class="stat"><div class="big" style="color:#6f9cf0">${P(wdone,wdays.length)}</div><p>smene · ${wdone} od ${wdays.length}</p></div>
+  <div class="stat" style="grid-column:1/-1"><div class="big" style="color:#a98ae8">${P(oD,oT.length)}</div><p>obaveze · ${oD} od ${oT.length}${miss?` · <span style="color:var(--red)">${miss} nedovršeno</span>`:''}</p></div>`;
+ const cs=Object.keys(CATS).map(c=>[c,c==='posao'?wdone:done.filter(x=>x.c===c).length]);
+ const mx=Math.max(1,...cs.map(x=>x[1]));
+ document.querySelectorAll('#stats .stat').forEach((e,i)=>e.style.setProperty('--i',i));countUp();
+ $('catbars').innerHTML=cs.map(([c,n],i)=>`<div class="cb" style="--i:${i}"><span>${CATS[c].n}</span><span class="bar"><i style="left:0;width:${n/mx*100}%;background:${CATS[c].c}"></i></span><b>${n}</b></div>`).join('');
+ head();
+}
+
+/* podešavanja */
+function rSet(){
+ rAcc();
+ document.querySelectorAll('#sAnchor button').forEach(b=>{const cur=(()=>{const w=Math.round((mon(new Date())-pd(S.anchor))/6048e5);return(((w%2)+2)%2===0)===(S.anchorS===1)?1:2})();b.classList.toggle('on',+b.dataset.s===cur)});
+ $('sDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${S.work.includes(d)?'on':''}">${DN[d]}</button>`).join('');
+ document.querySelectorAll('#sRem button').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.rem));
+ $('sLib').innerHTML=Object.keys(S.lib).map(c=>`<div class="r"><span style="display:flex;align-items:center;gap:10px;font-weight:600">${CATS[c].n}</span><div class="seg" data-big="${c}"><button data-b="0" class="${S.lib[c].big?'':'on'}">Mala</button><button data-b="1" class="${S.lib[c].big?'on':''}">Velika</button></div><div class="opts">${S.lib[c].o.map((o,i)=>`<span class="opt">${esc(o)}<button class="x" data-c="${c}" data-i="${i}" aria-label="Ukloni ${esc(o)}">×</button></span>`).join('')}<button class="opt add" data-addc="${c}">+ dodaj</button></div></div>`).join('')+`<div class="r"><span class="hint" style="margin:0">Velike obaveze koje ne završiš prelaze na sledeći dan. Male ostaju označene kao nedovršene.</span></div>`;
+ head();
+}
+
+function rAcc(){
+ const B=window.BSync,el=$('sAcc');
+ if(!B||!B.enabled()){el.innerHTML='<div class="r"><span class="hint" style="margin:0">Sinhronizacija nije podešena.</span></div>';return}
+ const u=B.user(),st=B.status()||'';
+ const msg=st==='sync'?'Sinhronizujem…':st==='ok'?'Sve je sinhronizovano':st==='offline'?'Nema interneta, čuvam na uređaju':st.startsWith('err:')?'Greška: '+st.slice(4):'';
+ el.innerHTML=u?`<div class="r"><span>Prijavljen kao<br><b>${esc(u)}</b></span><button class="pill" id="aOut">Odjavi se</button></div><div class="r"><span class="hint" style="margin:0">${esc(msg)}</span><button class="pill" id="aSync">Sinhronizuj</button></div>`
+ :`<div class="r" style="display:block"><p class="hint" style="margin:0 0 8px">Prijavi se istim nalogom kao u staroj Bambi aplikaciji, pa će sve biti isto na iPhone-u, iPad-u i Mac-u.</p><input type="email" id="aEm" autocomplete="username" placeholder="Mejl" style="font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:var(--card2);min-height:44px;width:100%;margin-bottom:8px"><input type="password" id="aPw" autocomplete="current-password" placeholder="Lozinka" style="font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:var(--card2);min-height:44px;width:100%"><button class="btn" id="aIn" style="margin-top:10px">Prijavi se</button><p class="hint" id="aErr" style="color:var(--red)"></p></div>`;
+ if(u){$('aOut').onclick=()=>{B.signOut();rAcc()};$('aSync').onclick=()=>B.sync()}
+ else $('aIn').onclick=async()=>{$('aErr').textContent='';$('aIn').textContent='Prijavljujem…';try{await B.signIn($('aEm').value.trim(),$('aPw').value);rAcc()}catch(e){$('aErr').textContent=e.message;$('aIn').textContent='Prijavi se'}};
+}
+if(window.BSync)BSync.onStatus(()=>{if(view==='set'&&!document.querySelector('#sAcc input:focus'))rAcc()});
+function render(){({day:rDay,week:rWeek,stat:rStat,set:rSet})[view]()}
+function go(v){view=v;A=true;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));$('fab').style.display=v==='set'?'none':'';render();scrollTo(0,0);if(v==='day')toNow()}
+function toNow(){}
+
+/* efekti */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=Object.values(CATS).map(c=>c.c);
+ for(let i=0;i<14;i++){const d=document.createElement('i'),a=Math.PI*2*i/14+Math.random()*.4,R=30+Math.random()*34;d.className='cf'+(i%3?'':' h');d.style.cssText=`left:${cx-4}px;top:${cy-4}px;background:${cols[i%cols.length]};--dx:${Math.cos(a)*R}px;--dy:${Math.sin(a)*R}px;--r:${Math.random()*360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),800)}}
+function cheer(){const f=document.querySelector('header .fawn');if(!f||RM)return;f.classList.remove('cheer');void f.getBBox;requestAnimationFrame(()=>f.classList.add('cheer'));setTimeout(()=>f.classList.remove('cheer'),1650)}
+function countUp(){if(RM)return;document.querySelectorAll('#stats .big').forEach(e=>{const m=e.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700),v=Math.round(n*(1-Math.pow(1-k,3)));e.textContent=v+m[2];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function afterCheck(sel_,on){const b=document.querySelector(sel_);if(!b)return;b.classList.add('pop');if(on){burst(b);cheer()}}
+
+/* sheet */
+const open=h=>{$('sheet').innerHTML='<div class="grab"></div>'+h;$('scrim').classList.add('on');document.body.classList.add('sh')};
+const close=()=>{$('scrim').classList.remove('on');document.body.classList.remove('sh')};
+$('scrim').addEventListener('click',e=>{if(e.target.id==='scrim')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+let draft=null;
+function addSheet(){
+ const edit=!!draft.id;
+ const c=draft.c,L=c&&S.lib[c];
+ open(`<h2>${edit?'Izmeni obavezu':'Nova obaveza'}</h2>
+  <div class="cats">${Object.keys(S.lib).map(k=>`<button class="cat${k===c?' on':''}" data-cat="${k}">${icon(k)}${CATS[k].n}</button>`).join('')}</div>
+  ${c?`<label>${CATS[c].q}</label><div class="opts">${L.o.map(o=>`<button class="opt${o===draft.o?' on':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}<button class="opt add" data-addc="${c}">+ novo</button></div>
+  <div class="row2"><div><label for="fSt">Početak</label><input type="time" id="fSt" value="${draft.st!=null?ts(draft.st):''}"></div><div><label for="fDur">Trajanje</label><select id="fDur">${[15,30,45,60,75,90,120,150,180,240].map(m=>`<option value="${m}"${m===draft.dur?' selected':''}>${m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')}</option>`).join('')}</select></div></div>
+  <p class="hint">Ostavi početak prazan da obaveza čeka u "Bez vremena" dok je ne ubaciš.</p>
+  <label>Vrsta</label><div class="seg" id="fBig"><button data-b="0" class="${draft.big?'':'on'}">Mala · ostaje nedovršena</button><button data-b="1" class="${draft.big?'on':''}">Velika · prelazi na sutra</button></div>
+  <button class="btn" id="fSave">${edit?'Sačuvaj':'Dodaj u dan'}</button>`:'<p class="hint">Izaberi šta ubacuješ.</p>'}`);
+}
+function taskSheet(x){
+ open(`<h2>${esc(label(x))}</h2><p class="hint">${x.st!=null?ts(x.st)+'–'+ts(x.st+x.dur):'Bez vremena'} · ${x.big?'velika':'mala'} obaveza${x.from?' · prebačeno sa '+pd(x.from).getDate()+'.'+(pd(x.from).getMonth()+1)+'.':''}${x.miss?' · nedovršeno':''}</p>
+  <button class="btn" id="tDone">${x.done?'Vrati kao neurađeno':'Urađeno'}</button>
+  ${!x.done&&x.d<=today()?'<button class="btn ghost" id="tTom">Prebaci na sutra</button>':''}
+  <button class="btn ghost" id="tEdit">Izmeni</button>
+  <button class="btn del" id="tDel">Obriši</button>`);
+ $('tDone').onclick=()=>{x.done=!x.done;x.dd=x.done?today():null;if(x.done)x.miss=false;save();close();render();afterCheck(`[data-ck="${x.id}"]`,x.done)};
+ if($('tTom'))$('tTom').onclick=()=>{x.d=dk(add(pd(x.d),1));x.st=null;x.miss=false;save();close();render()};
+ $('tEdit').onclick=()=>{draft={...x};addSheet()};
+ $('tDel').onclick=()=>{S.tasks=S.tasks.filter(t=>t!==x);save();close();render()};
+}
+function shiftSheet(){
+ const o=S.ov[sel]||{};
+ open(`<h2>Smena za ${pd(sel).getDate()}. ${MN[pd(sel).getMonth()]}</h2>
+  <div class="opts" id="shO"><button class="opt${!S.ov[sel]?' on':''}" data-t="">Po rasporedu</button><button class="opt${o.t==='1'?' on':''}" data-t="1">Prva 06–14</button><button class="opt${o.t==='2'?' on':''}" data-t="2">Druga 13:45–21:45</button><button class="opt${o.t==='s'?' on':''}" data-t="s">Slobodan</button><button class="opt${o.t==='r'?' on':''}" data-t="r">Ručno</button></div>
+  <div class="row2" id="shR" style="${o.t==='r'?'':'display:none'}"><div><label for="shS">Od</label><input type="time" id="shS" value="${o.s||'08:00'}"></div><div><label for="shE">Do</label><input type="time" id="shE" value="${o.e||'16:00'}"></div></div>
+  <button class="btn" id="shSave">Sačuvaj</button>`);
+ let t=o.t||'';
+ $('shO').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;t=b.dataset.t;$('shO').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('shR').style.display=t==='r'?'':'none'};
+ $('shSave').onclick=()=>{if(!t)delete S.ov[sel];else S.ov[sel]=t==='r'?{t,s:$('shS').value||'08:00',e:$('shE').value||'16:00'}:{t};save();close();render()};
+}
+function addOpt(c,after){
+ open(`<h2>Novo u "${CATS[c].n}"</h2><input type="text" id="nOpt" placeholder="${c==='trening'?'npr. Ruke i ramena':c==='ostalo'?'npr. Zubar':'npr. Mehanika fluida'}"><button class="btn" id="nSave">Dodaj</button>`);
+ setTimeout(()=>$('nOpt').focus(),50);
+ const f=()=>{const v=$('nOpt').value.trim();if(v&&!S.lib[c].o.includes(v))S.lib[c].o.push(v);save();after(v)};
+ $('nSave').onclick=f;$('nOpt').onkeydown=e=>{if(e.key==='Enter')f()};
+}
+
+$('sheet').addEventListener('click',e=>{
+ const grab=()=>{const f=$('fSt'),g=$('fDur');if(f)draft.st=f.value?tm(f.value):null;if(g)draft.dur=+g.value};
+ const cat=e.target.closest('[data-cat]');
+ if(cat){grab();const k=cat.dataset.cat;Object.assign(draft,{c:k,o:null,dur:S.lib[k].d,big:S.lib[k].big});addSheet();return}
+ const op=e.target.closest('[data-o]');if(op){draft.o=op.dataset.o;$('sheet').querySelectorAll('[data-o]').forEach(b=>b.classList.toggle('on',b===op));return}
+ const ad=e.target.closest('[data-addc]');if(ad){grab();const d=draft;addOpt(ad.dataset.addc,v=>{draft=d;if(v)draft.o=v;addSheet()});return}
+ const bg=e.target.closest('#fBig [data-b]');if(bg){draft.big=bg.dataset.b==='1';$('fBig').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===bg));return}
+ if(e.target.id==='fSave'){
+  const st=$('fSt').value;draft.st=st?tm(st):null;draft.dur=+$('fDur').value;
+  if(draft.id){const t=S.tasks.find(x=>x.id===draft.id);if(t){Object.assign(t,draft);t.miss=false}}
+  else S.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:draft.d,c:draft.c,o:draft.o,st:draft.st,dur:draft.dur,big:draft.big,done:false});
+  save();close();render();
+ }
+});
+/* događaji */
+$('days').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;A=true;rDay()}};
+$('shift').onclick=e=>{if(e.target.id==='chShift')shiftSheet()};
+$('inbox').onclick=e=>{const b=e.target.closest('[data-id]');if(b)taskSheet(S.tasks.find(x=>x.id===b.dataset.id))};
+$('tl').onclick=e=>{if(e.target.closest('[data-wk]')){if(S.wd[sel])delete S.wd[sel];else S.wd[sel]=1;save();rTl();afterCheck('[data-wk]',!!S.wd[sel]);return}const c=e.target.closest('[data-ck]');if(c){const x=S.tasks.find(t=>t.id===c.dataset.ck);x.done=!x.done;x.dd=x.done?today():null;if(x.done)x.miss=false;save();rTl();head();afterCheck(`[data-ck="${x.id}"]`,x.done);return}const b=e.target.closest('[data-id]');if(b)taskSheet(S.tasks.find(x=>x.id===b.dataset.id));else if(e.target.closest('[data-fix]'))shiftSheet()};
+$('wk').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;go('day')}};
+$('wkNav').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wOff=+b.dataset.w;$('wkNav').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));rWeek()};
+$('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+$('fab').onclick=()=>{draft={c:null,o:null,st:null,dur:60,big:false,d:sel};addSheet()};
+$('sAnchor').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.anchor=dk(mon(new Date()));S.anchorS=+b.dataset.s;save();rSet()};
+$('sDays').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;S.work=S.work.includes(d)?S.work.filter(x=>x!==d):[...S.work,d];save();rSet()};
+$('sRem').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;S.rem=+b.dataset.r;save();rSet()};
+$('sLib').onclick=e=>{
+ const x=e.target.closest('.x');if(x){S.lib[x.dataset.c].o.splice(+x.dataset.i,1);save();rSet();return}
+ const a=e.target.closest('[data-addc]');if(a){addOpt(a.dataset.addc,()=>{close();rSet()});return}
+ const b=e.target.closest('[data-big] [data-b]');if(b){S.lib[b.closest('[data-big]').dataset.big].big=b.dataset.b==='1';save();rSet()}
+};
+$('sReset').onclick=()=>{open(`<h2>Obrisati sve?</h2><p class="hint">Brišu se sve obaveze i podešavanja na ovom uređaju.</p><button class="btn" id="rY" style="background:var(--red)">Obriši sve</button><button class="btn ghost" id="rN">Odustani</button>`);$('rY').onclick=()=>{S=structuredClone(DEF);S.anchor=dk(mon(new Date()));save();close();go('day')};$('rN').onclick=close};
+
+carry();
+go('day');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+setInterval(()=>{if(view==='day'&&sel===today())rTl()},60000);
+}
+</script>
+</body>
+</html>
