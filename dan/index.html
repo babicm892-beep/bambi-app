@@ -178,6 +178,18 @@ body.sh .fab{transform:rotate(45deg)}
 nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 .cf{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:60;animation:fly .75s cubic-bezier(.2,.8,.3,1) forwards}
 .cf.h{border-radius:2px}
+.sup{margin-bottom:12px}
+.sup .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sup h3{font-size:13px;color:var(--mute);font-weight:600;margin:0}
+.sup .hd b{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sups{display:flex;flex-wrap:wrap;gap:8px}
+.sp{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card2);font-size:15px;font-weight:500;min-height:44px;transition:transform .18s cubic-bezier(.3,1.5,.5,1),background .25s}
+.sp:active{transform:scale(.94)}
+.sp i{width:26px;height:26px;border-radius:50%;border:2.5px solid #9fe3c9;display:grid;place-items:center;transition:background .25s}
+.sp i svg{width:14px;height:14px;opacity:0;transition:opacity .2s}
+.sp.on{background:color-mix(in srgb,#9fe3c9 35%,var(--card))}
+.sp.on i{background:#9fe3c9}.sp.on i svg{opacity:1}
+.sp.pop i{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -236,6 +248,7 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
  <section class="view on" id="v-day">
   <div class="days" id="days"></div>
   <div class="card shift" id="shift"></div>
+  <div class="card sup" id="sup"></div>
   <div class="card inbox" id="inbox"></div>
   <div class="tl" id="tl"></div>
  </section>
@@ -257,6 +270,7 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
    <div class="r"><span style="color:var(--mute);font-size:14px">Prva 06:00–14:00 · Druga 13:45–21:45 · smenjuju se svake nedelje</span></div>
   </div></div>
   <div class="sec"><h2>Biblioteka obaveza</h2><div class="set" id="sLib"></div></div>
+  <div class="sec"><h2>Suplementi</h2><div class="set" id="sSup"></div></div>
   <div class="sec"><h2>Podsetnik</h2><div class="set">
    <div class="r"><span>Podseti me da uđem u aplikaciju</span><div class="seg" id="sRem"><button data-r="0">Isklj.</button><button data-r="2">2 h</button><button data-r="3">3 h</button><button data-r="4">4 h</button></div></div>
    <div class="r"><span class="hint" style="margin:0">Automatska obaveštenja na svaka 3 sata stižu u sledećoj verziji. Za sada se čuva podešavanje.</span></div>
@@ -315,7 +329,7 @@ const MN=['januar','februar','mart','april','maj','jun','jul','avgust','septemba
 const H0=5,H1=24,PH=64;
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==2)S=structuredClone(DEF);S.wd=S.wd||{};
+if(!S||S.v!==2)S=structuredClone(DEF);S.wd=S.wd||{};S.sup=S.sup||['Kreatin','Protein','Vitamin D','Omega-3','Magnezijum'];S.supd=S.supd||{};
 ['pred','uci'].forEach(c=>{const o=S.lib[c].o,i=o.indexOf('Engleski');if(i>=0)o[i]='Engleski 1'});S.tasks.forEach(x=>{if(x.o==='Engleski')x.o='Engleski 1'});
 const today=()=>dk(new Date());
 if(!S.anchor)S.anchor=dk(mon(new Date()));
@@ -408,7 +422,12 @@ function rTl(){
  if(!items.length)out=`<div class="empty"><svg aria-hidden="true"><use href="#fawn"/></svg>Dan je prazan. Dodaj nešto na +, ili se samo odmori.</div>`;
  $('tl').innerHTML=out;$('tl').classList.toggle('anim',A);A=false;
 }
-function rDay(){rDays();rShift();rInbox();rTl();head()}
+function rSup(){
+ const el=$('sup');if(!S.sup.length){el.style.display='none';return}el.style.display='';
+ const d=S.supd[sel]||[],n=S.sup.filter(x=>d.includes(x)).length;
+ el.innerHTML=`<div class="hd"><h3>Suplementi</h3><b>${n}/${S.sup.length}</b></div><div class="sups">${S.sup.map((x,i)=>`<button class="sp${d.includes(x)?' on':''}" data-sp="${i}"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#3b2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>${esc(x)}</button>`).join('')}</div>`;
+}
+function rDay(){rDays();rShift();rSup();rInbox();rTl();head()}
 
 /* nedelja */
 function rWeek(){
@@ -447,7 +466,9 @@ function rStat(){
 }
 
 /* podešavanja */
+function rSupSet(){$('sSup').innerHTML=`<div class="r"><div class="opts">${S.sup.map((o,i)=>`<span class="opt">${esc(o)}<button class="x" data-si="${i}" aria-label="Ukloni ${esc(o)}">×</button></span>`).join('')}<button class="opt add" id="supAdd">+ dodaj</button></div></div>`}
 function rSet(){
+ rSupSet();
  rAcc();
  document.querySelectorAll('#sAnchor button').forEach(b=>{const cur=(()=>{const w=Math.round((mon(new Date())-pd(S.anchor))/6048e5);return(((w%2)+2)%2===0)===(S.anchorS===1)?1:2})();b.classList.toggle('on',+b.dataset.s===cur)});
  $('sDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${S.work.includes(d)?'on':''}">${DN[d]}</button>`).join('');
@@ -541,6 +562,7 @@ $('sheet').addEventListener('click',e=>{
 });
 /* događaji */
 $('days').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;A=true;rDay()}};
+$('sup').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;const x=S.sup[+b.dataset.sp],d=S.supd[sel]=S.supd[sel]||[],i=d.indexOf(x);if(i>=0)d.splice(i,1);else d.push(x);if(!d.length)delete S.supd[sel];save();rSup();const nb=document.querySelector(`[data-sp="${b.dataset.sp}"]`);nb.classList.add('pop');if(i<0){burst(nb.querySelector('i'));if(S.sup.every(y=>(S.supd[sel]||[]).includes(y)))cheer()}};
 $('shift').onclick=e=>{if(e.target.id==='chShift')shiftSheet()};
 $('inbox').onclick=e=>{const b=e.target.closest('[data-id]');if(b)taskSheet(S.tasks.find(x=>x.id===b.dataset.id))};
 $('tl').onclick=e=>{if(e.target.closest('[data-wk]')){if(S.wd[sel])delete S.wd[sel];else S.wd[sel]=1;save();rTl();afterCheck('[data-wk]',!!S.wd[sel]);return}const c=e.target.closest('[data-ck]');if(c){const x=S.tasks.find(t=>t.id===c.dataset.ck);x.done=!x.done;x.dd=x.done?today():null;if(x.done)x.miss=false;save();rTl();head();afterCheck(`[data-ck="${x.id}"]`,x.done);return}const b=e.target.closest('[data-id]');if(b)taskSheet(S.tasks.find(x=>x.id===b.dataset.id));else if(e.target.closest('[data-fix]'))shiftSheet()};
@@ -551,6 +573,8 @@ $('fab').onclick=()=>{draft={c:null,o:null,st:null,dur:60,big:false,d:sel};addSh
 $('sAnchor').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.anchor=dk(mon(new Date()));S.anchorS=+b.dataset.s;save();rSet()};
 $('sDays').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;S.work=S.work.includes(d)?S.work.filter(x=>x!==d):[...S.work,d];save();rSet()};
 $('sRem').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;S.rem=+b.dataset.r;save();rSet()};
+$('sSup').onclick=e=>{const x=e.target.closest('[data-si]');if(x){S.sup.splice(+x.dataset.si,1);save();rSupSet();return}
+ if(e.target.id==='supAdd'){open(`<h2>Novi suplement</h2><input type="text" id="nSup" placeholder="npr. Cink"><button class="btn" id="nSupS">Dodaj</button>`);setTimeout(()=>$('nSup').focus(),50);const f=()=>{const v=$('nSup').value.trim();if(v&&!S.sup.includes(v))S.sup.push(v);save();close();rSupSet()};$('nSupS').onclick=f;$('nSup').onkeydown=e=>{if(e.key==='Enter')f()}}};
 $('sLib').onclick=e=>{
  const x=e.target.closest('.x');if(x){S.lib[x.dataset.c].o.splice(+x.dataset.i,1);save();rSet();return}
  const a=e.target.closest('[data-addc]');if(a){addOpt(a.dataset.addc,()=>{close();rSet()});return}
