@@ -302,11 +302,6 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
  </section>
 
  <section class="view" id="v-set">
-  <div class="sec"><h2>Posao</h2><div class="set">
-   <div class="r"><span>Ove nedelje radim</span><div class="seg" id="sAnchor"><button data-s="1">Prva smena</button><button data-s="2">Druga smena</button></div></div>
-   <div class="r"><span>Radni dani</span><div class="seg" id="sDays"></div></div>
-   <div class="r"><span style="color:var(--mute);font-size:14px">Prva 06:00–14:00 · Druga 13:45–21:45 · smenjuju se svake nedelje</span></div>
-  </div></div>
   <div class="sec"><h2>Biblioteka obaveza</h2><div class="set" id="sLib"></div></div>
   <div class="sec"><h2>Suplementi</h2><div class="set" id="sSup"></div></div>
   <div class="sec"><h2>Nalog i sinhronizacija</h2><div class="set" id="sAcc"></div></div>
@@ -330,9 +325,9 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 
 <script>
 {
-const KEY='bambi.dan.v2';
+const KEY='bambi.dan.v3';
 const CATS={
- posao:{n:'Posao',c:'#9fc3ff',i:'i-work'},
+ posao:{n:'Posao',c:'#9fc3ff',i:'i-work',q:'Smena'},
  pred:{n:'Predavanje',c:'#c9b3ff',i:'i-lect',q:'Predmet'},
  uci:{n:'Učenje',c:'#9fe3c9',i:'i-study',q:'Predmet'},
  trening:{n:'Trening',c:'#ffb3a3',i:'i-gym',q:'Split'},
@@ -340,13 +335,14 @@ const CATS={
  ostalo:{n:'Ostalo',c:'#ffbfd9',i:'i-star',q:'Šta'}
 };
 const DEF={
- v:2,anchor:null,anchorS:1,work:[1,2,3,4,5],rem:3,ov:{},wd:{},tasks:[],
+ v:3,anchor:null,anchorS:1,work:[1,2,3,4,5],rem:3,ov:{},wd:{},tasks:[],
  lib:{
   pred:{o:['Matematika 1','Konstruktivna grafika sa geometrijom','Programiranje','Inženjerski menadžment','Mehanika 1','Engleski 1','Fizika'],d:90,big:false},
   uci:{o:['Matematika 1','Konstruktivna grafika sa geometrijom','Programiranje','Inženjerski menadžment','Mehanika 1','Engleski 1','Fizika'],d:90,big:true},
   trening:{o:['Push','Pull','Legs','Upper','Lower','Full body','Kardio'],d:75,big:false},
   auto:{o:['Teorija','Vožnja'],d:60,big:true},
-  ostalo:{o:['Kupovina','Šetnja','Čišćenje'],d:30,big:false}
+  ostalo:{o:['Kupovina','Šetnja','Čišćenje'],d:30,big:false},
+  posao:{o:['Prva smena','Druga smena','Ručno'],d:480,big:false}
  }
 };
 const $=id=>document.getElementById(id);
@@ -364,7 +360,7 @@ const MN=['januar','februar','mart','april','maj','jun','jul','avgust','septemba
 const H0=5,H1=24,PH=64;
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==2)S=structuredClone(DEF);S.wd=S.wd||{};S.fx=S.fx||[];const SUP0=['Kreatin 10 g','Triple C vitamin','Magnezijum + B vitamin','Cink'];if(!S.sup||S.sup.join()==='Kreatin,Protein,Vitamin D,Omega-3,Magnezijum')S.sup=SUP0.slice();S.supd=S.supd||{};
+if(!S||S.v!==3)S=structuredClone(DEF);S.wd=S.wd||{};S.fx=S.fx||[];const SUP0=['Kreatin 10 g','Triple C vitamin','Magnezijum + B vitamin','Cink'];if(!S.sup||S.sup.join()==='Kreatin,Protein,Vitamin D,Omega-3,Magnezijum')S.sup=SUP0.slice();S.supd=S.supd||{};
 ['pred','uci'].forEach(c=>{const o=S.lib[c].o,i=o.indexOf('Engleski');if(i>=0)o[i]='Engleski 1'});S.tasks.forEach(x=>{if(x.o==='Engleski')x.o='Engleski 1'});
 const today=()=>dk(new Date());
 if(!S.anchor)S.anchor=dk(mon(new Date()));
@@ -372,14 +368,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let sel=today(),view='day',wOff=0,A=true;
 
 /* smene */
-function shiftOf(k){
- const o=S.ov[k];
- if(o){if(o.t==='s')return null;if(o.t==='1')return{n:'Prva smena',s:360,e:840,m:1};if(o.t==='2')return{n:'Druga smena',s:825,e:1305,m:1};return{n:'Smena (ručno)',s:tm(o.s),e:tm(o.e),m:1}}
- const d=pd(k);if(!S.work.includes(d.getDay()))return null;
- const w=Math.round((mon(d)-pd(S.anchor))/6048e5);
- const first=(((w%2)+2)%2===0)===(S.anchorS===1);
- return first?{n:'Prva smena',s:360,e:840}:{n:'Druga smena',s:825,e:1305};
-}
+function shiftOf(k){return null}
+const SH={'Prva smena':[360,480],'Druga smena':[825,480]};
 
 /* prenos: velike nedovršene idu na danas, male ostaju kao nedovršene */
 function carry(){
@@ -417,10 +407,7 @@ function rDays(){
  $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=add(m,i),k=dk(d);
   return `<button data-k="${k}" class="${k===sel?'sel ':''}${k===t?'today ':''}${dayTasks(k).length||shiftOf(k)?'has':''}" aria-label="${DL[d.getDay()]} ${d.getDate()}."><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><i></i></button>`}).join('');
 }
-function rShift(){
- const sh=shiftOf(sel);
- $('shift').innerHTML=`<div><h3>${sh?esc(sh.n):'Slobodan dan'}</h3><p>${sh?ts(sh.s)+'–'+ts(sh.e)+(sh.m?' · promenjeno ručno':' · po rasporedu'):'Nema posla danas'}</p></div><button class="pill" id="chShift">Promeni</button>`;
-}
+function rShift(){$('shift').style.display='none'}
 function rInbox(){
  const l=dayTasks(sel).filter(x=>x.st==null);
  const el=$('inbox');
@@ -472,7 +459,7 @@ function rWeek(){
  $('wk').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=add(m,i),k=dk(d),sh=shiftOf(k),ts_=dayTasks(k);
   const segs=(sh?[{s:sh.s,e:sh.e,c:'posao'}]:[]).concat(ts_.filter(x=>x.st!=null).map(x=>({s:x.st,e:x.st+x.dur,c:x.c,o:x.done?1:.55})));
   const done=ts_.filter(x=>x.done).length;
-  return `<button class="wr${k===t?' today':''}" style="--i:${i}" data-k="${k}"><span class="dn"><b>${DN[d.getDay()]} ${d.getDate()}.</b><small>${sh?(sh.s<600?'Prva':'Druga'):'Slobodan'}</small></span><span class="bar">${segs.map(s=>`<i style="left:${pos(s.s)}%;width:${pos(s.e)-pos(s.s)}%;background:${CATS[s.c].c};opacity:${s.o||1}"></i>`).join('')}</span><span class="ct">${ts_.length?done+'/'+ts_.length:'—'}</span></button>`}).join('');
+  return `<button class="wr${k===t?' today':''}" style="--i:${i}" data-k="${k}"><span class="dn"><b>${DN[d.getDay()]} ${d.getDate()}.</b><small>${(()=>{const p=ts_.find(x=>x.c==='posao');return p?(p.o==='Prva smena'?'Prva':p.o==='Druga smena'?'Druga':'Posao'):'Slobodan'})()}</small></span><span class="bar">${segs.map(s=>`<i style="left:${pos(s.s)}%;width:${pos(s.e)-pos(s.s)}%;background:${CATS[s.c].c};opacity:${s.o||1}"></i>`).join('')}</span><span class="ct">${ts_.length?done+'/'+ts_.length:'—'}</span></button>`}).join('');
  head();
 }
 
@@ -481,17 +468,17 @@ function rStat(){
  const M=mon(new Date()),m=dk(M),e=dk(add(M,7));
  const w=S.tasks.filter(x=>(x.done?x.dd||x.d:x.d)>=m&&(x.done?x.dd||x.d:x.d)<e);
  const done=w.filter(x=>x.done),miss=S.tasks.filter(x=>x.miss&&x.d>=m&&x.d<e).length;
- const wdays=[0,1,2,3,4,5,6].map(i=>dk(add(M,i))).filter(k=>shiftOf(k));
- const wdone=wdays.filter(k=>S.wd[k]).length;
- const tot=w.length+wdays.length,dn=done.length+wdone;
+ const wT=w.filter(x=>x.c==='posao');
+ const wdone=wT.filter(x=>x.done).length;
+ const tot=w.length,dn=done.length;
  const pct=tot?Math.round(dn/tot*100):0;
  const P=(d,t)=>t?Math.round(d/t*100)+'%':'—';
  const gT=w.filter(x=>x.c==='trening'),gD=gT.filter(x=>x.done).length;
- const oT=w.filter(x=>x.c!=='trening'),oD=oT.filter(x=>x.done).length;
+ const oT=w.filter(x=>x.c!=='trening'&&x.c!=='posao'),oD=oT.filter(x=>x.done).length;
  $('stats').innerHTML=`
   <div class="stat hero"><svg class="fawn" aria-hidden="true"><use href="#fawn"/></svg><div><div class="big">${pct}%</div><p>ukupno urađeno ove nedelje (${dn} od ${tot})</p></div></div>
   <div class="stat"><div class="big" style="color:#f08a74">${P(gD,gT.length)}</div><p>treninzi · ${gD} od ${gT.length}</p></div>
-  <div class="stat"><div class="big" style="color:#6f9cf0">${P(wdone,wdays.length)}</div><p>smene · ${wdone} od ${wdays.length}</p></div>
+  <div class="stat"><div class="big" style="color:#6f9cf0">${P(wdone,wT.length)}</div><p>smene · ${wdone} od ${wT.length}</p></div>
   <div class="stat" style="grid-column:1/-1"><div class="big" style="color:#a98ae8">${P(oD,oT.length)}</div><p>obaveze · ${oD} od ${oT.length}${miss?` · <span style="color:var(--red)">${miss} nedovršeno</span>`:''}</p></div>`;
  const cs=Object.keys(CATS).map(c=>[c,c==='posao'?wdone:done.filter(x=>x.c===c).length]);
  const mx=Math.max(1,...cs.map(x=>x[1]));
@@ -505,10 +492,8 @@ function rSupSet(){$('sSup').innerHTML=`<div class="r"><div class="opts">${S.sup
 function rSet(){
  rSupSet();
  rAcc();
- document.querySelectorAll('#sAnchor button').forEach(b=>{const cur=(()=>{const w=Math.round((mon(new Date())-pd(S.anchor))/6048e5);return(((w%2)+2)%2===0)===(S.anchorS===1)?1:2})();b.classList.toggle('on',+b.dataset.s===cur)});
- $('sDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${S.work.includes(d)?'on':''}">${DN[d]}</button>`).join('');
  
- $('sLib').innerHTML=Object.keys(S.lib).map(c=>`<div class="r"><span style="display:flex;align-items:center;gap:10px;font-weight:600">${CATS[c].n}</span><div class="seg" data-big="${c}"><button data-b="0" class="${S.lib[c].big?'':'on'}">Mala</button><button data-b="1" class="${S.lib[c].big?'on':''}">Velika</button></div><div class="opts">${S.lib[c].o.map((o,i)=>`<span class="opt">${esc(o)}<button class="x" data-c="${c}" data-i="${i}" aria-label="Ukloni ${esc(o)}">×</button></span>`).join('')}<button class="opt add" data-addc="${c}">+ dodaj</button></div></div>`).join('')+`<div class="r"><span class="hint" style="margin:0">Velike obaveze koje ne završiš prelaze na sledeći dan. Male ostaju označene kao nedovršene.</span></div>`;
+ $('sLib').innerHTML=Object.keys(S.lib).filter(c=>c!=='posao').map(c=>`<div class="r"><span style="display:flex;align-items:center;gap:10px;font-weight:600">${CATS[c].n}</span><div class="seg" data-big="${c}"><button data-b="0" class="${S.lib[c].big?'':'on'}">Mala</button><button data-b="1" class="${S.lib[c].big?'on':''}">Velika</button></div><div class="opts">${S.lib[c].o.map((o,i)=>`<span class="opt">${esc(o)}<button class="x" data-c="${c}" data-i="${i}" aria-label="Ukloni ${esc(o)}">×</button></span>`).join('')}<button class="opt add" data-addc="${c}">+ dodaj</button></div></div>`).join('')+`<div class="r"><span class="hint" style="margin:0">Velike obaveze koje ne završiš prelaze na sledeći dan. Male ostaju označene kao nedovršene.</span></div>`;
  head();
 }
 
@@ -599,9 +584,9 @@ function addSheet(){
  const edit=!!draft.id;
  const c=draft.c,L=c&&S.lib[c];
  open(`<h2>${edit?'Izmeni obavezu':'Nova obaveza'}</h2>
-  <div class="cats">${Object.keys(S.lib).map(k=>`<button class="cat${k===c?' on':''}" data-cat="${k}">${icon(k)}${CATS[k].n}</button>`).join('')}</div>
-  ${c?`<label>${CATS[c].q}</label><div class="opts">${L.o.map(o=>`<button class="opt${o===draft.o?' on':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}<button class="opt add" data-addc="${c}">+ novo</button></div>
-  <div class="row2"><div><label for="fSt">Početak</label><input type="time" id="fSt" value="${draft.st!=null?ts(draft.st):''}"></div><div><label for="fDur">Trajanje</label><select id="fDur">${[15,30,45,60,75,90,120,150,180,240].map(m=>`<option value="${m}"${m===draft.dur?' selected':''}>${m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')}</option>`).join('')}</select></div></div>
+  <div class="cats">${['posao',...Object.keys(S.lib).filter(k=>k!=='posao')].map(k=>`<button class="cat${k===c?' on':''}" data-cat="${k}">${icon(k)}${CATS[k].n}</button>`).join('')}</div>
+  ${c?`<label>${CATS[c].q}</label><div class="opts">${L.o.map(o=>`<button class="opt${o===draft.o?' on':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}${c==='posao'?'':`<button class="opt add" data-addc="${c}">+ novo</button>`}</div>
+  <div class="row2"><div><label for="fSt">Početak</label><input type="time" id="fSt" value="${draft.st!=null?ts(draft.st):''}"></div><div><label for="fDur">Trajanje</label><select id="fDur">${[15,30,45,60,75,90,120,150,180,240,300,360,420,480,540,600].map(m=>`<option value="${m}"${m===draft.dur?' selected':''}>${m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')}</option>`).join('')}</select></div></div>
   <p class="hint">Ostavi početak prazan da obaveza čeka u "Bez vremena" dok je ne ubaciš.</p>
   <label>Vrsta</label><div class="seg" id="fBig"><button data-b="0" class="${draft.big?'':'on'}">Mala · ostaje nedovršena</button><button data-b="1" class="${draft.big?'on':''}">Velika · prelazi na sutra</button></div>
   <button class="btn" id="fSave">${edit?'Sačuvaj':'Dodaj u dan'}</button>`:'<p class="hint">Izaberi šta ubacuješ.</p>'}`);
@@ -638,7 +623,7 @@ $('sheet').addEventListener('click',e=>{
  const grab=()=>{const f=$('fSt'),g=$('fDur');if(f)draft.st=f.value?tm(f.value):null;if(g)draft.dur=+g.value};
  const cat=e.target.closest('[data-cat]');
  if(cat){grab();const k=cat.dataset.cat;Object.assign(draft,{c:k,o:null,dur:S.lib[k].d,big:S.lib[k].big});addSheet();return}
- const op=e.target.closest('[data-o]');if(op){draft.o=op.dataset.o;$('sheet').querySelectorAll('[data-o]').forEach(b=>b.classList.toggle('on',b===op));return}
+ const op=e.target.closest('[data-o]');if(op){draft.o=op.dataset.o;if(draft.c==='posao'&&SH[draft.o]){draft.st=SH[draft.o][0];draft.dur=SH[draft.o][1];$('fSt').value=ts(draft.st);$('fDur').value=draft.dur}$('sheet').querySelectorAll('[data-o]').forEach(b=>b.classList.toggle('on',b===op));return}
  const ad=e.target.closest('[data-addc]');if(ad){grab();const d=draft;addOpt(ad.dataset.addc,v=>{draft=d;if(v)draft.o=v;addSheet()});return}
  const bg=e.target.closest('#fBig [data-b]');if(bg){draft.big=bg.dataset.b==='1';$('fBig').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===bg));return}
  if(e.target.id==='fSave'){
@@ -660,8 +645,6 @@ $('wk').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;g
 $('wkNav').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wOff=+b.dataset.w;$('wkNav').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));rWeek()};
 $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
 $('fab').onclick=()=>{if(view==='fax'){fxSheet({d:fxSel,t:'kol',p:null,tm:'',n:''});return}draft={c:null,o:null,st:null,dur:60,big:false,d:sel};addSheet()};
-$('sAnchor').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.anchor=dk(mon(new Date()));S.anchorS=+b.dataset.s;save();rSet()};
-$('sDays').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;S.work=S.work.includes(d)?S.work.filter(x=>x!==d):[...S.work,d];save();rSet()};
 $('sSup').onclick=e=>{const x=e.target.closest('[data-si]');if(x){S.sup.splice(+x.dataset.si,1);save();rSupSet();return}
  if(e.target.id==='supAdd'){open(`<h2>Novi suplement</h2><input type="text" id="nSup" placeholder="npr. Cink"><button class="btn" id="nSupS">Dodaj</button>`);setTimeout(()=>$('nSup').focus(),50);const f=()=>{const v=$('nSup').value.trim();if(v&&!S.sup.includes(v))S.sup.push(v);save();close();rSupSet()};$('nSupS').onclick=f;$('nSup').onkeydown=e=>{if(e.key==='Enter')f()}}};
 $('sLib').onclick=e=>{
