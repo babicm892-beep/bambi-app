@@ -190,6 +190,28 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 .sp.on{background:color-mix(in srgb,#9fe3c9 35%,var(--card))}
 .sp.on i{background:#9fe3c9}.sp.on i svg{opacity:1}
 .sp.pop i{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.cal{margin-bottom:18px}
+.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .ch b{font-size:17px;text-transform:capitalize}
+.cal .ch button{width:40px;height:40px;border-radius:50%;background:var(--card2);font-size:20px;line-height:1}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cg small{font-size:12px;color:var(--mute);font-weight:600;padding:4px 0}
+.cg button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;border-radius:12px;min-height:48px;font-size:15px;font-variant-numeric:tabular-nums}
+.cg button.o{color:var(--mute);opacity:.45}
+.cg button.td{color:#e0789b;font-weight:700}
+.cg button.sl{background:var(--acc);color:var(--acci)}
+.cg .ds{display:flex;gap:2px;height:6px}
+.cg .ds i{width:6px;height:6px;border-radius:50%}
+.fe{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:8px;text-align:start;box-shadow:0 2px 12px rgb(180 120 150/.07);animation:fadeup .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*50ms)}
+.fe>i{align-self:stretch;border-radius:3px}
+.fe b{display:block;font-size:16px;font-weight:600}
+.fe small{display:block;color:var(--mute);font-size:13px}
+.fe .cd{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.fe.dn{opacity:.55}.fe.dn b{text-decoration:line-through}
+.fxt{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;margin-bottom:12px;width:100%;text-align:start;box-shadow:0 2px 12px rgb(180 120 150/.07)}
+.fxt .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none}
+.fxt .ic svg{width:20px;height:20px}
+.fxt b{display:block;font-size:15px}.fxt small{color:var(--mute);font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -248,6 +270,7 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
  <section class="view on" id="v-day">
   <div class="days" id="days"></div>
   <div class="card shift" id="shift"></div>
+  <div id="fxToday"></div>
   <div class="card sup" id="sup"></div>
   <div class="card inbox" id="inbox"></div>
   <div class="tl" id="tl"></div>
@@ -261,6 +284,12 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
  <section class="view" id="v-stat">
   <div class="statg" id="stats"></div>
   <div class="sec"><h2>Urađeno ove nedelje po kategoriji</h2><div class="card" id="catbars"></div></div>
+ </section>
+
+ <section class="view" id="v-fax">
+  <div class="card cal" id="cal"></div>
+  <div class="sec"><h2 id="fxDayT"></h2><div id="fxDay"></div></div>
+  <div class="sec"><h2>Sledi</h2><div id="fxUp"></div></div>
  </section>
 
  <section class="view" id="v-set">
@@ -287,6 +316,7 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 <nav id="nav">
  <button data-v="day" aria-current="page"><svg><use href="#n-day"/></svg>Dan</button>
  <button data-v="week"><svg><use href="#n-week"/></svg>Nedelja</button>
+ <button data-v="fax"><svg><use href="#i-lect"/></svg>Faks</button>
  <button data-v="stat"><svg><use href="#n-stat"/></svg>Statistika</button>
  <button data-v="set"><svg><use href="#n-set"/></svg>Podešavanja</button>
 </nav>
@@ -329,7 +359,7 @@ const MN=['januar','februar','mart','april','maj','jun','jul','avgust','septemba
 const H0=5,H1=24,PH=64;
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==2)S=structuredClone(DEF);S.wd=S.wd||{};const SUP0=['Kreatin 10 g','Triple C vitamin','Magnezijum + B vitamin','Cink'];if(!S.sup||S.sup.join()==='Kreatin,Protein,Vitamin D,Omega-3,Magnezijum')S.sup=SUP0.slice();S.supd=S.supd||{};
+if(!S||S.v!==2)S=structuredClone(DEF);S.wd=S.wd||{};S.fx=S.fx||[];const SUP0=['Kreatin 10 g','Triple C vitamin','Magnezijum + B vitamin','Cink'];if(!S.sup||S.sup.join()==='Kreatin,Protein,Vitamin D,Omega-3,Magnezijum')S.sup=SUP0.slice();S.supd=S.supd||{};
 ['pred','uci'].forEach(c=>{const o=S.lib[c].o,i=o.indexOf('Engleski');if(i>=0)o[i]='Engleski 1'});S.tasks.forEach(x=>{if(x.o==='Engleski')x.o='Engleski 1'});
 const today=()=>dk(new Date());
 if(!S.anchor)S.anchor=dk(mon(new Date()));
@@ -365,7 +395,7 @@ function head(){
   const next=sel===t?nextItem():null;
   $('hSub').textContent=sel===t?(g+(next?' · sledeće: '+next:' · slobodno do kraja dana')):(d.getDate()+'. '+MN[d.getMonth()]);
  }else{
-  $('hTitle').textContent={week:'Nedelja',stat:'Statistika',set:'Podešavanja'}[view];
+  $('hTitle').textContent={week:'Nedelja',fax:'Faks',stat:'Statistika',set:'Podešavanja'}[view];
   $('hSub').textContent=g+', Bambi';
  }
 }
@@ -427,7 +457,7 @@ function rSup(){
  const d=S.supd[sel]||[],n=S.sup.filter(x=>d.includes(x)).length;
  el.innerHTML=`<div class="hd"><h3>Suplementi</h3><b>${n}/${S.sup.length}</b></div><div class="sups">${S.sup.map((x,i)=>`<button class="sp${d.includes(x)?' on':''}" data-sp="${i}"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#3b2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>${esc(x)}</button>`).join('')}</div>`;
 }
-function rDay(){rDays();rShift();rSup();rInbox();rTl();head()}
+function rDay(){rDays();rShift();rFxToday();rSup();rInbox();rTl();head()}
 
 /* nedelja */
 function rWeek(){
@@ -488,7 +518,48 @@ function rAcc(){
  else $('aIn').onclick=async()=>{$('aErr').textContent='';$('aIn').textContent='Prijavljujem…';try{await B.signIn($('aEm').value.trim(),$('aPw').value);rAcc()}catch(e){$('aErr').textContent=e.message;$('aIn').textContent='Prijavi se'}};
 }
 if(window.BSync)BSync.onStatus(()=>{if(view==='set'&&!document.querySelector('#sAcc input:focus'))rAcc()});
-function render(){({day:rDay,week:rWeek,stat:rStat,set:rSet})[view]()}
+/* faks */
+const FT={isp:{n:'Ispit',c:'#ffb3c9'},kol:{n:'Kolokvijum',c:'#c9b3ff'},dom:{n:'Domaći',c:'#9fe3c9'},ost:{n:'Ostalo',c:'#ffd98f'}};
+let fxSel=today(),fxM=null;
+const fxOn=k=>S.fx.filter(x=>x.d===k).sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99'));
+const dLeft=k=>Math.round((pd(k)-pd(today()))/864e5);
+const cdTxt=n=>n===0?'danas':n===1?'sutra':n<0?'prošlo':'za '+n+(n%10===1&&n%100!==11?' dan':' dana');
+const feRow=(x,i,showDate)=>{const n=dLeft(x.d),c=FT[x.t].c;return `<button class="fe${x.done?' dn':''}" style="--i:${i}" data-fx="${x.id}"><i style="background:${c}"></i><span><b>${FT[x.t].n}${x.p?' · '+esc(x.p):''}</b><small>${showDate?pd(x.d).getDate()+'. '+MN[pd(x.d).getMonth()]+(x.tm?' u '+x.tm:''):(x.tm?'u '+x.tm:'ceo dan')}${x.n?' · '+esc(x.n):''}</small></span><span class="cd" style="background:color-mix(in srgb,${c} 45%,var(--card))">${x.done?'gotovo':cdTxt(n)}</span></button>`};
+function rFax(){
+ const base=fxM||pd(fxSel);const y=base.getFullYear(),m=base.getMonth();fxM=new Date(y,m,1);
+ const start=mon(fxM),t=today();
+ let cells='';for(let i=0;i<42;i++){const d=add(start,i),k=dk(d);if(i>=35&&d.getMonth()!==m)break;const ev=fxOn(k);
+  cells+=`<button data-fd="${k}" class="${d.getMonth()!==m?'o ':''}${k===t?'td ':''}${k===fxSel?'sl':''}">${d.getDate()}<span class="ds">${ev.slice(0,3).map(x=>`<i style="background:${FT[x.t].c}"></i>`).join('')}</span></button>`}
+ $('cal').innerHTML=`<div class="ch"><button data-mm="-1" aria-label="Prethodni mesec">‹</button><b>${MN[m]} ${y}</b><button data-mm="1" aria-label="Sledeći mesec">›</button></div><div class="cg">${['Pon','Uto','Sre','Čet','Pet','Sub','Ned'].map(x=>`<small>${x}</small>`).join('')}${cells}</div>`;
+ const sd=pd(fxSel),l=fxOn(fxSel);
+ $('fxDayT').textContent=(fxSel===t?'Danas':DL[sd.getDay()])+', '+sd.getDate()+'. '+MN[sd.getMonth()];
+ $('fxDay').innerHTML=l.length?l.map((x,i)=>feRow(x,i,false)).join(''):'<p class="hint" style="margin:0 0 4px 4px">Ništa za ovaj dan. Dodaj na +.</p>';
+ const up=S.fx.filter(x=>x.d>=t&&!x.done).sort((a,b)=>a.d.localeCompare(b.d)||(a.tm||'99').localeCompare(b.tm||'99')).slice(0,12);
+ $('fxUp').innerHTML=up.length?up.map((x,i)=>feRow(x,i,true)).join(''):'<p class="hint" style="margin:0 0 4px 4px">Nema zakazanih ispita, kolokvijuma ni domaćih.</p>';
+ head();
+}
+function rFxToday(){
+ const t=today(),l=S.fx.filter(x=>!x.done&&x.d>=sel&&dLeft(x.d)<=(sel===t?3:0)&&(sel===t||x.d===sel)).sort((a,b)=>a.d.localeCompare(b.d));
+ $('fxToday').innerHTML=l.map(x=>`<button class="fxt" data-fx="${x.id}"><span class="ic" style="background:${FT[x.t].c}"><svg><use href="#i-lect"/></svg></span><span><b>${FT[x.t].n}${x.p?' · '+esc(x.p):''}</b><small>${x.d===sel?'danas':cdTxt(dLeft(x.d))}${x.tm?' u '+x.tm:''}${x.n?' · '+esc(x.n):''}</small></span></button>`).join('');
+}
+function fxSheet(x){
+ const f={...x},subj=S.lib.pred.o;
+ open(`<h2>${x.id?'Izmeni':'Novo za faks'}</h2>
+  <label>Šta</label><div class="opts" id="fxT">${Object.keys(FT).map(k=>`<button class="opt${k===f.t?' on':''}" data-t="${k}">${FT[k].n}</button>`).join('')}</div>
+  <label>Predmet</label><div class="opts" id="fxP">${subj.map(o=>`<button class="opt${o===f.p?' on':''}" data-p="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+  <div class="row2"><div><label for="fxD">Datum</label><input type="date" id="fxD" value="${f.d}" style="font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:var(--card2);min-height:44px;width:100%"></div><div><label for="fxTm">Vreme</label><input type="time" id="fxTm" value="${f.tm||''}"></div></div>
+  <label for="fxN">Beleška</label><input type="text" id="fxN" value="${esc(f.n||'')}" placeholder="npr. sala 12, gradivo do 5. predavanja">
+  ${x.id?`<button class="btn" id="fxDone">${f.done?'Vrati kao nezavršeno':'Gotovo'}</button>`:''}
+  <button class="btn${x.id?' ghost':''}" id="fxSave">${x.id?'Sačuvaj':'Dodaj'}</button>
+  ${x.id?'<button class="btn del" id="fxDel">Obriši</button>':''}`);
+ $('fxT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;f.t=b.dataset.t;$('fxT').querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o===b))};
+ $('fxP').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;f.p=f.p===b.dataset.p?null:b.dataset.p;$('fxP').querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.dataset.p===f.p))};
+ const read=()=>{f.d=$('fxD').value||f.d;f.tm=$('fxTm').value||'';f.n=$('fxN').value.trim()};
+ const done=()=>{save();close();fxSel=f.d;fxM=null;render()};
+ $('fxSave').onclick=()=>{read();if(x.id)Object.assign(S.fx.find(y=>y.id===x.id),f);else S.fx.push({...f,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),done:false});done()};
+ if(x.id){$('fxDone').onclick=()=>{const o=S.fx.find(y=>y.id===x.id);o.done=!o.done;save();close();render();if(o.done)cheer()};$('fxDel').onclick=()=>{S.fx=S.fx.filter(y=>y.id!==x.id);done()}}
+}
+function render(){({day:rDay,week:rWeek,fax:rFax,stat:rStat,set:rSet})[view]()}
 function go(v){view=v;A=true;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));$('fab').style.display=v==='set'?'none':'';render();scrollTo(0,0);if(v==='day')toNow()}
 function toNow(){}
 
@@ -562,6 +633,8 @@ $('sheet').addEventListener('click',e=>{
 });
 /* događaji */
 $('days').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;A=true;rDay()}};
+$('cal').onclick=e=>{const mm=e.target.closest('[data-mm]');if(mm){fxM=new Date(fxM.getFullYear(),fxM.getMonth()+ +mm.dataset.mm,1);A=true;rFax();return}const b=e.target.closest('[data-fd]');if(b){fxSel=b.dataset.fd;const d=pd(fxSel);if(d.getMonth()!==fxM.getMonth())fxM=null;rFax()}};
+['fxDay','fxUp','fxToday'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('[data-fx]');if(b)fxSheet(S.fx.find(x=>x.id===b.dataset.fx))});
 $('sup').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;const x=S.sup[+b.dataset.sp],d=S.supd[sel]=S.supd[sel]||[],i=d.indexOf(x);if(i>=0)d.splice(i,1);else d.push(x);if(!d.length)delete S.supd[sel];save();rSup();const nb=document.querySelector(`[data-sp="${b.dataset.sp}"]`);nb.classList.add('pop');if(i<0){burst(nb.querySelector('i'));if(S.sup.every(y=>(S.supd[sel]||[]).includes(y)))cheer()}};
 $('shift').onclick=e=>{if(e.target.id==='chShift')shiftSheet()};
 $('inbox').onclick=e=>{const b=e.target.closest('[data-id]');if(b)taskSheet(S.tasks.find(x=>x.id===b.dataset.id))};
@@ -569,7 +642,7 @@ $('tl').onclick=e=>{if(e.target.closest('[data-wk]')){if(S.wd[sel])delete S.wd[s
 $('wk').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;go('day')}};
 $('wkNav').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wOff=+b.dataset.w;$('wkNav').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));rWeek()};
 $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
-$('fab').onclick=()=>{draft={c:null,o:null,st:null,dur:60,big:false,d:sel};addSheet()};
+$('fab').onclick=()=>{if(view==='fax'){fxSheet({d:fxSel,t:'kol',p:null,tm:'',n:''});return}draft={c:null,o:null,st:null,dur:60,big:false,d:sel};addSheet()};
 $('sAnchor').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.anchor=dk(mon(new Date()));S.anchorS=+b.dataset.s;save();rSet()};
 $('sDays').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;S.work=S.work.includes(d)?S.work.filter(x=>x!==d):[...S.work,d];save();rSet()};
 $('sRem').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;S.rem=+b.dataset.r;save();rSet()};
