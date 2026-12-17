@@ -329,7 +329,7 @@ const MN=['januar','februar','mart','april','maj','jun','jul','avgust','septemba
 const H0=5,H1=24,PH=64;
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==2)S=structuredClone(DEF);S.wd=S.wd||{};S.sup=S.sup||['Kreatin','Protein','Vitamin D','Omega-3','Magnezijum'];S.supd=S.supd||{};
+if(!S||S.v!==2)S=structuredClone(DEF);S.wd=S.wd||{};const SUP0=['Kreatin 10 g','Triple C vitamin','Magnezijum + B vitamin','Cink'];if(!S.sup||S.sup.join()==='Kreatin,Protein,Vitamin D,Omega-3,Magnezijum')S.sup=SUP0.slice();S.supd=S.supd||{};
 ['pred','uci'].forEach(c=>{const o=S.lib[c].o,i=o.indexOf('Engleski');if(i>=0)o[i]='Engleski 1'});S.tasks.forEach(x=>{if(x.o==='Engleski')x.o='Engleski 1'});
 const today=()=>dk(new Date());
 if(!S.anchor)S.anchor=dk(mon(new Date()));
