@@ -300,10 +300,6 @@ nav [aria-current] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
   </div></div>
   <div class="sec"><h2>Biblioteka obaveza</h2><div class="set" id="sLib"></div></div>
   <div class="sec"><h2>Suplementi</h2><div class="set" id="sSup"></div></div>
-  <div class="sec"><h2>Podsetnik</h2><div class="set">
-   <div class="r"><span>Podseti me da uđem u aplikaciju</span><div class="seg" id="sRem"><button data-r="0">Isklj.</button><button data-r="2">2 h</button><button data-r="3">3 h</button><button data-r="4">4 h</button></div></div>
-   <div class="r"><span class="hint" style="margin:0">Automatska obaveštenja na svaka 3 sata stižu u sledećoj verziji. Za sada se čuva podešavanje.</span></div>
-  </div></div>
   <div class="sec"><h2>Nalog i sinhronizacija</h2><div class="set" id="sAcc"></div></div>
   <div class="sec"><h2>Podaci</h2><div class="set">
    <div class="r"><span>Obriši sve</span><button class="pill" id="sReset" style="color:var(--red)">Obriši</button></div>
@@ -502,7 +498,7 @@ function rSet(){
  rAcc();
  document.querySelectorAll('#sAnchor button').forEach(b=>{const cur=(()=>{const w=Math.round((mon(new Date())-pd(S.anchor))/6048e5);return(((w%2)+2)%2===0)===(S.anchorS===1)?1:2})();b.classList.toggle('on',+b.dataset.s===cur)});
  $('sDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${S.work.includes(d)?'on':''}">${DN[d]}</button>`).join('');
- document.querySelectorAll('#sRem button').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.rem));
+ 
  $('sLib').innerHTML=Object.keys(S.lib).map(c=>`<div class="r"><span style="display:flex;align-items:center;gap:10px;font-weight:600">${CATS[c].n}</span><div class="seg" data-big="${c}"><button data-b="0" class="${S.lib[c].big?'':'on'}">Mala</button><button data-b="1" class="${S.lib[c].big?'on':''}">Velika</button></div><div class="opts">${S.lib[c].o.map((o,i)=>`<span class="opt">${esc(o)}<button class="x" data-c="${c}" data-i="${i}" aria-label="Ukloni ${esc(o)}">×</button></span>`).join('')}<button class="opt add" data-addc="${c}">+ dodaj</button></div></div>`).join('')+`<div class="r"><span class="hint" style="margin:0">Velike obaveze koje ne završiš prelaze na sledeći dan. Male ostaju označene kao nedovršene.</span></div>`;
  head();
 }
@@ -645,7 +641,6 @@ $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
 $('fab').onclick=()=>{if(view==='fax'){fxSheet({d:fxSel,t:'kol',p:null,tm:'',n:''});return}draft={c:null,o:null,st:null,dur:60,big:false,d:sel};addSheet()};
 $('sAnchor').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.anchor=dk(mon(new Date()));S.anchorS=+b.dataset.s;save();rSet()};
 $('sDays').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;S.work=S.work.includes(d)?S.work.filter(x=>x!==d):[...S.work,d];save();rSet()};
-$('sRem').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;S.rem=+b.dataset.r;save();rSet()};
 $('sSup').onclick=e=>{const x=e.target.closest('[data-si]');if(x){S.sup.splice(+x.dataset.si,1);save();rSupSet();return}
  if(e.target.id==='supAdd'){open(`<h2>Novi suplement</h2><input type="text" id="nSup" placeholder="npr. Cink"><button class="btn" id="nSupS">Dodaj</button>`);setTimeout(()=>$('nSup').focus(),50);const f=()=>{const v=$('nSup').value.trim();if(v&&!S.sup.includes(v))S.sup.push(v);save();close();rSupSet()};$('nSupS').onclick=f;$('nSup').onkeydown=e=>{if(e.key==='Enter')f()}}};
 $('sLib').onclick=e=>{
